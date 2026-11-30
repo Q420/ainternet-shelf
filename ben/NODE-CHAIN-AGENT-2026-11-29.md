@@ -103,6 +103,8 @@ She put four decisions to Ben. He ruled on all four, 2026-11-29 18:20 MST:
 3. **Verdicts do not authorise fixes — AGREED.** Follow-up can say "this failed"; it cannot say "go fix it." Corrective work takes a fresh authorisation and a new work phase.
 4. **The orchestrator cannot bypass the gate — AGREED.** The orchestrator is technically unable to flip the room to Work unless the gate validator's checks pass. The gate is a lock, not a suggestion.
 
+Vane confirmed receipt the same evening: the four rulings are clear and internally consistent, and together they give the architecture a firm authority boundary. One distinction of hers is recorded with the rulings (her examiner's refinement, not a ruling of Ben's): **the gate validator must check authorisation and readiness, not decide whether the proposed work is wise — that judgment belongs in Discussion; the validator enforces the resulting agreement.** The remaining examination points stand as planning input. No build is authorised; the next move is Ben's.
+
 ---
 
 *Fifty years: 1976–2026. Three architectures, one problem — how to build an agent out of parts a person can see, change, and trust.*
