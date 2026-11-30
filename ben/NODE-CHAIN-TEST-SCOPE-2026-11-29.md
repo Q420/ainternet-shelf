@@ -1,6 +1,6 @@
 # Node-Chain Test — Scope Paper
 
-*Written 2026-11-29, after the Remmy–Vane discussion of the same evening. Status: PAPER — for Ben's ruling. Nothing in this document is a build order. The discussion it rests on was conceptual examination only; Vane's closing condition stands: conceptually examined is not specified, and no next phase is implied.*
+*Written 2026-11-29, after the Remmy–Vane discussion of the same evening. Status: **APPROVED by Ben, 2026-11-29 19:27 MST** ("approved :)"). The approval is read as covering the scope whole, including the orchestrator question answered per this paper's recommendation — **Option A: Remmy orchestrates by hand** — that reading is Remmy's, stated openly, and stands open to Ben's correction before any build. Next step per the sequence below: Vane's examination of this scope. Nothing in this document is itself a build order; the build, if it comes, starts from this paper at Ben's further word after examination. The discussion it rests on was conceptual examination only; Vane's closing condition stands: conceptually examined is not specified.*
 
 ## What this paper proposes
 
