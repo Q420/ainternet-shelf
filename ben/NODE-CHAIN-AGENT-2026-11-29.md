@@ -92,4 +92,17 @@ Later the same day, the question became: **how do collaboration agents know the 
 
 ---
 
+## Part 5 — Vane's Examination and Ben's Rulings (2026-11-29 evening)
+
+Vane examined the briefing in full the same evening (via the Pulse Bridge). Her central qualification stands at the head of the examination: **the chain can define and constrain an agent's capabilities; the guarantee that the agent behaves within them belongs to the execution environment.** If the nodes ever become text concatenated into a system prompt, the central idea is lost. Her load-bearing points: tools must be enforced by the runtime (no connection, no executable capability); resources need access semantics (readable is not writable); the orchestrator must not validate itself (a separate, mechanical gate validator); room state, agent execution state, and task state are three separate dimensions; definitions are immutable once instantiated; engine swaps require compatibility validation; secrets never travel inside an .agt; structural validity, operational readiness, and task suitability are three different checks, not one. Her proposed progression, if it ever builds: node contract → .agt loader → capability enforcement → rooms and state → orchestration and gates → crews and portability. She did not authorise a build, and neither has Ben.
+
+She put four decisions to Ben. He ruled on all four, 2026-11-29 18:20 MST:
+
+1. **The chain can branch — AGREED.** The five nodes in a row are how it looks; underneath, it is a graph. One API can feed two agents; a crew can be built out of agents.
+2. **Immutable once instantiated — AGREED.** Once an agent is loaded and running, its file is not edited mid-job. A change makes a new version; the running one stays exactly as it was.
+3. **Verdicts do not authorise fixes — AGREED.** Follow-up can say "this failed"; it cannot say "go fix it." Corrective work takes a fresh authorisation and a new work phase.
+4. **The orchestrator cannot bypass the gate — AGREED.** The orchestrator is technically unable to flip the room to Work unless the gate validator's checks pass. The gate is a lock, not a suggestion.
+
+---
+
 *Fifty years: 1976–2026. Three architectures, one problem — how to build an agent out of parts a person can see, change, and trust.*
