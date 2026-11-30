@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Common Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=Quicksand:wght@500;600&family=Space+Grotesk:wght@400;500&family=Special+Elite&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#111519;--panel:#181f24;--panel2:#1d262c;--line:#303b42;--muted:#91a0a6;--text:#eee9dc;--amber:#d5a65d;--amber-soft:#382d1e;--red:#d47770;--green:#8eb89c;--blue:#91b4c3;--radius:12px;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -49,6 +52,8 @@ main{max-width:1500px;margin:0 auto;padding:26px 28px 40px}.view{display:none}.v
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const pretty = value => typeof value === "string" ? value : JSON.stringify(value,null,2);
   const agentName = id => state.agents[id]?.name || id || "Unknown agent";
+  const FONT_STACKS = {cormorant:"'Cormorant Garamond', Georgia, serif",plexmono:"'IBM Plex Mono', 'Courier New', monospace",caveat:"'Caveat', 'Segoe Script', cursive",grotesk:"'Space Grotesk', 'Segoe UI', sans-serif",spectral:"'Spectral', Georgia, serif",elite:"'Special Elite', 'Courier New', monospace",quicksand:"'Quicksand', 'Segoe UI', sans-serif",fell:"'IM Fell English', Georgia, serif"};
+  const fontOf = id => FONT_STACKS[state.agents[id]?.font] || "";
   const stamp = value => { if(!value) return ""; const d=new Date(value); return Number.isNaN(d.getTime())?String(value):d.toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}); };
   async function request(path, options={}) {
     const response = await fetch(path,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
@@ -72,7 +77,7 @@ main{max-width:1500px;margin:0 auto;padding:26px 28px 40px}.view{display:none}.v
       if(kind==="tool"||kind==="event")return '<div class="event"><strong>'+esc(kind==="tool"?"TOOL":"ROOM EVENT")+'</strong> · '+esc(m.text)+' <span class="time">'+esc(time)+'</span></div>';
       if(kind==="refusal"){const meta=m.meta||{};return '<div class="refusal"><div class="event-title">OPERATION REFUSED</div><div>'+esc(m.text)+'</div><div class="facts"><span>Operation: <b>'+esc(meta.operation||"See event")+'</b></span><span>Target: <b>'+esc(meta.target||"See event")+'</b></span><span>Refusing layer: <b>'+esc(meta.layer||meta.refusing_layer||"Runtime")+'</b></span></div><div class="time">'+esc(time)+'</div></div>'}
       const klass=m.sender==="orchestrator"?"orchestrator":"";
-      return '<article class="message '+klass+'">'+(isPrivate?'<div class="private-tag">PRIVATE · ONLY VISIBLE TO <span>'+esc(m.private_to==="orchestrator"?"BEN":recipient.toUpperCase())+'</span></div>':"")+'<div class="msg-head"><span class="sender">'+esc(who)+'</span><span class="msg-kind">'+esc(kind)+'</span></div><div class="bubble">'+esc(m.text)+'</div><div class="time">'+esc(time)+'</div></article>';
+      return '<article class="message '+klass+'">'+(isPrivate?'<div class="private-tag">PRIVATE · ONLY VISIBLE TO <span>'+esc(m.private_to==="orchestrator"?"BEN":recipient.toUpperCase())+'</span></div>':"")+'<div class="msg-head"><span class="sender">'+esc(who)+'</span><span class="msg-kind">'+esc(kind)+'</span></div><div class="bubble"'+(fontOf(m.sender)?' style="font-family:'+fontOf(m.sender)+';font-size:1.06em"':'')+'>'+esc(m.text)+'</div><div class="time">'+esc(time)+'</div></article>';
     };
     const isEvent=m=>{const k=m.kind||"agent";return k==="tool"||k==="event"||k==="refusal"};
     const chatMsgs=messages.filter(m=>!isEvent(m)), eventMsgs=messages.filter(isEvent);
