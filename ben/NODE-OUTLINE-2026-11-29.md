@@ -14,3 +14,14 @@ The chain is six nodes now:
 6. **Task** — A node with the task, scope, state, …
 
 The Task node's list ends on a comma deliberately, in Ben's words: "the comma leaves it open for fine tuning."
+
+---
+
+## Vane's examination and Ben's rulings (2026-11-29 evening)
+
+Vane examined the outline the same evening and supports it: six nodes, no seventh needed. The Scope node she calls the most consequential change — Allowed Tools answers *what operations can this agent perform?*; Scope answers *under what boundaries is it authorised to perform them?* Her standing conditions ride along: resources need access semantics (read, modify, or pass along); tool commands execute through the runtime's enforcement boundary; API compatibility is checked at validation.
+
+Her one substantive dissent was aimed at the Task node's fields (task, scope, state): scope duplicated between the Scope node and the Task node risks two sources of truth, and state cannot live inside an immutable definition. Ben ruled on both, 2026-11-29 18:33 MST:
+
+1. **Scope inside Task — a refined scope.** In Ben's words: "scope inside task has a refined scope for that part of the agents job." The Scope node sets the agent's authorised envelope; the scope inside a Task is the refined boundary for that particular assignment. (Open edge, flagged for examination: a refinement lives inside the envelope — whether it may only narrow, never widen past the Scope node.)
+2. **State — a hardened local fact.** In Ben's words: "state should be a hardened local fact independent of any chain." State is not in the .agt and not in any chain: it is held locally by the infrastructure, hardened against the agent, and survives chains coming and going.
