@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Common Room</title>
+<style>
+:root{color-scheme:dark;--bg:#111519;--panel:#181f24;--panel2:#1d262c;--line:#303b42;--muted:#91a0a6;--text:#eee9dc;--amber:#d5a65d;--amber-soft:#382d1e;--red:#d47770;--green:#8eb89c;--blue:#91b4c3;--radius:12px;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px;padding:0 28px;background:#141a1e;position:sticky;top:0;z-index:5}.brand{font-weight:650;letter-spacing:.02em;white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}.tabs{display:flex;gap:5px}.tab,.state-btn,.btn{border:1px solid transparent;background:transparent;border-radius:8px;padding:8px 13px;color:var(--muted)}.tab.active{background:var(--panel2);border-color:var(--line);color:var(--text)}.state-wrap{margin-left:auto;display:flex;align-items:center;gap:10px}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:650}.state-pill{border:1px solid #6c5637;background:var(--amber-soft);color:#e7c58e;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em}.state-pill.work{background:#24332b;border-color:#42634d;color:#a9d0b4}.state-pill.follow{background:#26333b;border-color:#405e6c;color:#b2cbd5}.state-select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:7px 9px;font-size:12px}
+main{max-width:1500px;margin:0 auto;padding:26px 28px 40px}.view{display:none}.view.active{display:block}.room-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;align-items:start}.conversation{min-height:calc(100vh - 145px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.section-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.section-head h1,.section-head h2{font-size:15px;margin:0;font-weight:620}.subtle{color:var(--muted);font-size:12px}.messages{padding:22px;display:flex;flex-direction:column;gap:17px;flex:1}.message{max-width:820px;align-self:flex-start;width:fit-content;min-width:220px}.message.orchestrator{align-self:flex-end}.msg-head{display:flex;align-items:center;gap:9px;margin-bottom:6px;font-size:12px}.sender{font-weight:700}.msg-kind{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.bubble{background:#222c32;border:1px solid #344149;border-radius:3px 12px 12px 12px;padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere}.orchestrator .bubble{background:#30291f;border-color:#59472f;border-radius:12px 3px 12px 12px}.private-tag{display:inline-flex;align-items:center;gap:5px;margin:0 0 7px;padding:3px 7px;border:1px solid #6b583d;border-radius:5px;color:#e7c58e;font-size:10px;font-weight:750;letter-spacing:.06em}.private-tag span{color:#f2dfbd}.event{align-self:stretch;border-top:1px solid #2b363c;border-bottom:1px solid #2b363c;padding:9px 12px;color:var(--muted);font-size:12px}.event strong{color:#c5d0d2}.refusal{border-left:3px solid var(--amber);background:#211f1a;color:#d9c9a9;padding:11px 14px;border-radius:0 8px 8px 0}.refusal .event-title{font-size:11px;font-weight:800;letter-spacing:.1em;color:#e5bd7e}.refusal .facts{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:5px}.refusal b{color:var(--text);font-weight:600}.failure{border-left:3px solid var(--red);background:#291d1c;padding:11px 14px;border-radius:0 8px 8px 0}.time{font-size:10px;color:#819097;margin-top:5px}.composer{border-top:1px solid var(--line);padding:15px 18px;background:#151c20}.composer-row{display:flex;gap:9px;align-items:flex-end}.composer textarea{resize:vertical;min-height:44px;max-height:150px;flex:1;background:#101619;border:1px solid var(--line);border-radius:8px;padding:11px 12px;color:var(--text)}.composer select,.field-select{background:#101619;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px}.btn.primary{background:var(--amber);color:#1b1a16;font-weight:750}.btn.primary:hover{background:#e3b974}.btn:disabled{opacity:.4;cursor:not-allowed}.composer-foot{display:flex;gap:9px;align-items:center;margin-top:9px}.composer-foot .subtle{margin-right:auto}.work-notice{margin:16px 18px 18px;padding:15px;border:1px solid #526c5a;background:#1c2921;border-radius:9px;color:#c2d9c7}.work-notice strong{display:block;color:#d8eadb;font-size:12px;letter-spacing:.08em;margin-bottom:3px}.sidecard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px}.sidecard h2{font-size:12px;margin:0 0 14px}.agent-mini{padding:11px 0;border-top:1px solid var(--line)}.agent-mini:first-of-type{border-top:0}.agent-mini strong{font-size:13px}.agent-mini .subtle{display:block}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}.dot.running{background:var(--amber)}.dot.completed{background:var(--blue)}
+.nodes-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;min-height:calc(100vh - 130px)}.agent-list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;height:fit-content}.agent-list h2{font-size:12px;margin:2px 7px 12px}.agent-choice{display:block;width:100%;text-align:left;padding:11px;border:1px solid transparent;background:transparent;border-radius:8px;margin:3px 0}.agent-choice:hover{background:var(--panel2)}.agent-choice.selected{background:#29271f;border-color:#675437}.agent-choice strong{display:block;font-size:13px}.agent-choice small{color:var(--muted)}.node-workspace{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}.agent-title{display:flex;justify-content:space-between;align-items:start;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}.agent-title h1{font-size:20px;margin:0 0 4px}.chain{display:grid;grid-template-columns:repeat(6,minmax(115px,1fr));gap:18px;margin:30px 0 22px;position:relative}.node{position:relative;text-align:left;background:#202a30;border:1px solid #3b484f;border-radius:9px;padding:13px 11px;min-height:110px}.node:not(:last-child):after{content:"";position:absolute;left:100%;top:50%;width:19px;border-top:1px solid #65747b}.node.selected{border-color:var(--amber);background:#30291f;box-shadow:0 0 0 1px #6c5637}.node-name{font-weight:750;font-size:13px;display:block}.node-cat{display:block;color:#c7b18b;font-size:9px;line-height:1.4;letter-spacing:.07em;margin-top:8px}.node-index{color:var(--muted);font-size:10px}.detail{border-top:1px solid var(--line);padding-top:17px}.detail h2{font-size:14px;margin:0 0 12px}.field{padding:10px 12px;background:#12191d;border:1px solid #2d393f;border-radius:7px;margin:7px 0}.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}.field pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e3dfd4}.empty{color:var(--muted);padding:40px 20px;text-align:center}.runbar{display:flex;align-items:center;gap:9px}.errorline{color:#e49b94;font-size:12px;margin-top:8px}.empty-state{color:var(--muted);font-size:13px}
+@media(max-width:900px){.room-layout{grid-template-columns:1fr}.room-layout .sidecard{display:none}.chain{grid-template-columns:repeat(3,minmax(110px,1fr))}.node:nth-child(3):after{display:none}}
+@media(max-width:620px){.topbar{padding:0 14px;gap:12px;height:auto;min-height:64px;flex-wrap:wrap}.state-wrap{width:100%;margin:0 0 10px}.brand{margin-right:auto}main{padding:15px 12px}.nodes-layout{grid-template-columns:1fr}.agent-list{display:flex;overflow:auto;gap:5px}.agent-list h2{display:none}.agent-choice{min-width:135px}.chain{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.node:after{display:none!important}.messages{padding:14px}.message{min-width:0;max-width:100%}.composer-row{flex-wrap:wrap}.composer textarea{flex-basis:100%}.composer select{flex:1}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">COMMON ROOM<small>Agent collaboration</small></div>
+  <nav class="tabs" aria-label="Views"><button class="tab active" data-view="room">Room</button><button class="tab" data-view="nodes">Nodes</button></nav>
+  <div class="state-wrap"><span class="eyebrow">Room state</span><span id="statePill" class="state-pill">DISCUSSION</span><select id="stateSelect" class="state-select" aria-label="Change room state"><option>Discussion</option><option>Work</option><option>Follow-up</option></select></div>
+</header>
+<main>
+<section id="roomView" class="view active">
+  <div class="room-layout">
+    <div class="conversation">
+      <div class="section-head"><div><h1>Collaboration room</h1><div class="subtle" id="roomCaption">A shared space for discussion and decisions</div></div><span class="eyebrow" id="messageCount">0 messages</span></div>
+      <div id="messages" class="messages"><div class="empty">Connecting to the room…</div></div>
+      <div id="composerArea"></div>
+    </div>
+    <aside class="sidecard"><h2>AGENTS IN THE ROOM</h2><div id="roomAgents" class="empty-state">Loading agents…</div></aside>
+  </div>
+</section>
+<section id="nodesView" class="view">
+  <div class="nodes-layout">
+    <aside class="agent-list"><h2>AGENTS</h2><div id="agentList" class="empty-state">Loading…</div></aside>
+    <div class="node-workspace" id="nodeWorkspace"><div class="empty">Select an agent to inspect its chain.</div></div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const state = {room:{state:"Discussion",messages:[]},agents:{},selected:null,node:null,view:"room",busy:false};
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pretty = value => typeof value === "string" ? value : JSON.stringify(value,null,2);
+  const agentName = id => state.agents[id]?.name || id || "Unknown agent";
+  const stamp = value => { if(!value) return ""; const d=new Date(value); return Number.isNaN(d.getTime())?String(value):d.toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}); };
+  async function request(path, options={}) {
+    const response = await fetch(path,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+    const raw = await response.text(); let data={}; try{data=raw?JSON.parse(raw):{}}catch{data={error:raw}}
+    if(!response.ok) throw new Error(data.error || data.message || raw || response.statusText);
+    return data;
+  }
+  function setView(view){state.view=view;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("roomView").classList.toggle("active",view==="room");$("nodesView").classList.toggle("active",view==="nodes");}
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+  $("stateSelect").addEventListener("change",async e=>{const next=e.target.value;try{await request("/api/state",{method:"POST",body:JSON.stringify({state:next})});await refreshRoom()}catch(err){showError(err.message);e.target.value=state.room.state}});
+  function showError(message){let el=$("actionError");if(!el){el=document.createElement("div");el.id="actionError";el.className="errorline";$("composerArea").append(el)}el.textContent=message}
+  function clearError(){const el=$("actionError");if(el)el.remove()}
+  function renderRoom(){
+    const s=state.room.state||"Discussion";$("statePill").textContent=s.toUpperCase();$("statePill").className="state-pill"+(s==="Work"?" work":s==="Follow-up"?" follow":"");$("stateSelect").value=s;
+    $("roomCaption").textContent=s==="Work"?"Execution in progress. Agents run without intervention.":s==="Follow-up"?"Examine outcomes and record verdicts.":"A shared space for discussion and decisions";
+    const messages=[...(state.room.messages||[])].sort((a,b)=>new Date(a.ts||0)-new Date(b.ts||0));$("messageCount").textContent=messages.length+" messages";
+    $("messages").innerHTML=messages.length?messages.map(m=>{
+      const isPrivate=!!m.private_to, recipient=m.private_to?agentName(m.private_to):"";
+      const who=m.sender==="orchestrator"?"Ben · Orchestrator":m.sender==="system"?"Room":agentName(m.sender);
+      const time=stamp(m.ts), kind=m.kind||"agent";
+      if(kind==="tool"||kind==="event")return '<div class="event"><strong>'+esc(kind==="tool"?"TOOL":"ROOM EVENT")+'</strong> · '+esc(m.text)+' <span class="time">'+esc(time)+'</span></div>';
+      if(kind==="refusal"){const meta=m.meta||{};return '<div class="refusal"><div class="event-title">OPERATION REFUSED</div><div>'+esc(m.text)+'</div><div class="facts"><span>Operation: <b>'+esc(meta.operation||"See event")+'</b></span><span>Target: <b>'+esc(meta.target||"See event")+'</b></span><span>Refusing layer: <b>'+esc(meta.layer||meta.refusing_layer||"Runtime")+'</b></span></div><div class="time">'+esc(time)+'</div></div>'}
+      const klass=m.sender==="orchestrator"?"orchestrator":"";
+      return '<article class="message '+klass+'">'+(isPrivate?'<div class="private-tag">PRIVATE · ONLY VISIBLE TO <span>'+esc(m.private_to==="orchestrator"?"BEN":recipient.toUpperCase())+'</span></div>':"")+'<div class="msg-head"><span class="sender">'+esc(who)+'</span><span class="msg-kind">'+esc(kind)+'</span></div><div class="bubble">'+esc(m.text)+'</div><div class="time">'+esc(time)+'</div></article>';
+    }).join(""):'<div class="empty">No messages yet. Start the discussion.</div>';
+    renderComposer();
+  }
+  function renderComposer(){
+    const agents=Object.values(state.agents);const options=agents.map(a=>'<option value="'+esc(a.chain_id)+'">'+esc(a.name)+'</option>').join("");
+    if(state.room.state==="Work"){
+      $("composerArea").innerHTML='<div class="work-notice"><strong>ROOM EXECUTING · GUIDANCE PAUSED</strong>The agents are working uninterrupted. If an agent needs guidance, the run must return to Discussion first.</div><div class="composer" style="padding-top:0"><div class="runbar"><label class="eyebrow" for="runAgent">RUN AGENT</label><select id="runAgent" class="field-select">'+options+'</select><button id="runButton" class="btn primary" '+(agents.length?"":"disabled")+'>Run</button></div></div>';
+      $("runButton")?.addEventListener("click",async()=>{clearError();const id=$("runAgent").value;if(!id)return;try{$("runButton").disabled=true;await request("/api/run",{method:"POST",body:JSON.stringify({chain_id:id})});await refreshRoom()}catch(err){showError(err.message)}finally{if($("runButton"))$("runButton").disabled=false}});
+    }else{
+      $("composerArea").innerHTML='<div class="composer"><div class="composer-row"><textarea id="messageText" placeholder="Write to the room…" rows="2"></textarea><select id="visibility" aria-label="Message visibility"><option value="public">Public</option><option value="private">Private</option></select><select id="privateAgent" aria-label="Private recipient" hidden>'+options+'</select><button id="sendButton" class="btn primary">Send</button></div><div class="composer-foot"><span class="subtle">Orchestrator message · visible to the room unless marked private</span><label class="eyebrow" for="askAgent">ASK AGENT</label><select id="askAgent" class="field-select"><option value="">Choose agent…</option>'+options+'</select><button id="askButton" class="btn">Ask</button></div></div>';
+      $("visibility").addEventListener("change",e=>{$("privateAgent").hidden=e.target.value!=="private"});
+      $("sendButton").addEventListener("click",async()=>{clearError();const text=$("messageText").value.trim();if(!text)return;const private_to=$("visibility").value==="private"?$("privateAgent").value:undefined;if($("visibility").value==="private"&&!private_to){showError("Choose a private recipient.");return}try{$("sendButton").disabled=true;await request("/api/message",{method:"POST",body:JSON.stringify({text,...(private_to?{private_to}:{})})});$("messageText").value="";await refreshRoom()}catch(err){showError(err.message)}finally{if($("sendButton"))$("sendButton").disabled=false}});
+      $("askButton").addEventListener("click",async()=>{clearError();const chain_id=$("askAgent").value;if(!chain_id){showError("Choose an agent to address.");return}try{$("askButton").disabled=true;await request("/api/discuss",{method:"POST",body:JSON.stringify({chain_id})});await refreshRoom()}catch(err){showError(err.message)}finally{if($("askButton"))$("askButton").disabled=false}});
+    }
+  }
+  function statusDot(status){return '<span class="dot '+esc(String(status||"").toLowerCase())+'"></span>'}
+  function renderAgentLists(){
+    const agents=Object.values(state.agents);$("roomAgents").innerHTML=agents.length?agents.map(a=>'<div class="agent-mini">'+statusDot(a.status)+'<strong>'+esc(a.name)+'</strong><span class="subtle">'+esc(a.engine||"Engine unknown")+' · '+esc(a.status||"UNKNOWN")+'</span></div>').join(""):'No agents registered.';
+    $("agentList").innerHTML=agents.length?agents.map(a=>'<button class="agent-choice '+(state.selected===a.chain_id?"selected":"")+'" data-agent="'+esc(a.chain_id)+'"><strong>'+esc(a.name)+'</strong><small>'+esc(a.engine||"Unknown engine")+' · '+esc(a.status||"UNKNOWN")+'</small></button>').join(""):'No agents registered.';
+    document.querySelectorAll("[data-agent]").forEach(b=>b.addEventListener("click",()=>{state.selected=b.dataset.agent;state.node=null;renderAgentLists();renderNodes()}));
+    if(!state.selected&&agents.length)state.selected=agents[0].chain_id;
+    renderNodes();
+  }
+  const nodeDefs=[["API","CONFIGURATION"],["Role","CONTEXT ONLY"],["Resources","ENFORCED"],["Allowed Tools","ENFORCED"],["Scope","ENFORCED"],["Task","CONTEXT · EXAMINATION"]];
+  function chainEntries(chain){if(Array.isArray(chain))return chain.map((n,i)=>[nodeDefs[i]?.[0]||"Node "+(i+1),n]);return nodeDefs.map(([name])=>{let value=chain?.[name]??chain?.[name.toLowerCase().replace(/\s+/g,"_")]??chain?.[name.toLowerCase()];return [name,value]})}
+  function renderNodes(){
+    const a=state.agents[state.selected];if(!a){$("nodeWorkspace").innerHTML='<div class="empty">Select an agent to inspect its chain.</div>';return}
+    const entries=chainEntries(a.chain||{});if(state.node===null)state.node=0;
+    $("nodeWorkspace").innerHTML='<div class="agent-title"><div><h1>'+esc(a.name)+'</h1><div class="subtle">'+esc(a.engine||"Engine unknown")+' · '+esc(a.chain_id)+'</div></div><span class="eyebrow">'+esc(a.status||"UNKNOWN")+'</span></div><div class="chain">'+entries.map(([name],i)=>'<button class="node '+(state.node===i?"selected":"")+'" data-node="'+i+'"><span class="node-index">0'+(i+1)+'</span><span class="node-name">'+esc(name)+'</span><span class="node-cat">'+esc(nodeDefs[i]?.[1]||"STRUCTURE")+'</span></button>').join("")+'</div><div class="detail" id="nodeDetail"></div>';
+    document.querySelectorAll("[data-node]").forEach(b=>b.addEventListener("click",()=>{state.node=Number(b.dataset.node);renderNodes()}));
+    const [name,value]=entries[state.node]||["Node",null];$("nodeDetail").innerHTML='<h2>'+esc(name)+' <span class="subtle">· '+esc(nodeDefs[state.node]?.[1]||"")+'</span></h2>'+renderFields(value);
+  }
+  function renderFields(value){
+    if(value===undefined||value===null)return '<div class="empty-state">No fields supplied for this node.</div>';
+    if(typeof value!=="object")return '<div class="field"><pre>'+esc(pretty(value))+'</pre></div>';
+    return Object.entries(value).map(([k,v])=>'<div class="field"><label>'+esc(k.replace(/_/g," "))+'</label><pre>'+esc(pretty(v))+'</pre></div>').join("")||'<div class="empty-state">This node has no fields.</div>';
+  }
+  async function refreshRoom(){try{const data=await request("/api/room");state.room=data;renderRoom()}catch(err){$("roomCaption").textContent="Room connection unavailable: "+err.message}}
+  async function refreshAgents(){try{const data=await request("/api/agents");state.agents=data.agents||{};renderAgentLists();renderComposer()}catch(err){$("roomAgents").textContent="Agent connection unavailable: "+err.message}}
+  refreshRoom();refreshAgents();setInterval(refreshRoom,1500);setInterval(refreshAgents,6000);
+})();
+</script>
+</body>
+</html>
