@@ -63,3 +63,17 @@ Remmy's candidates (removable, one line of configuration each; launching all nin
 1. The soup: café counter, `order-soup`, 4 PB, eaten on the spot in the beer's pattern — created under Ben's delegation, open to the examination's counter-proposal. (The café world file gains the choice; that file change is part of the build, named here.)
 2. Felt-line wording, per counter — drafted at build, in the town's existing notice voice.
 3. Drift rates and thresholds — configuration, tuned by eye after the proof; no rate is claimed right in advance.
+
+---
+
+## Build record (2026-12-04, after Vane's final approval pb-mx8wmzg3 and Ben's preapproval)
+
+**Built.** `needs.py` at the app root (state inside each resident's `town/walk-state.json` entry; elapsed America/Dawson_Creek drift; hysteresis; one felt line at a time). Hooks only at the plan's named boundaries: walk serve head and per-step in `town/divider/serve.py`; `discuss` / `ask_room` / `ask_private` assemblies in `server.py`. Excluded, as settled: `ask_work`, `announce_room`, journals, gates, diverts. Easing wired to real acts: coffee purchase; soup purchase-and-consumption (café `order-soup`, 4 PB; `divide.py` ACTIONS learned the target); talks at `record_dm_talk`; encounters at `note_visit` (curiosity only on a section the visited record proves encountered); outdoor and fire steps; tiredness from `daystate.py`; morning reset at `set_awake`. Backups: `backups/*pre-needs-20261204*`, `backups/divide-pre-soup-20261204.py`, `backups/grove-cafe-pre-soup-20261204.md`.
+
+**Scripted proof — PASSED, all assertions.** Elapsed drift: coffee 50 → 77 over a stamped three hours, felt line fired. Café walk (injected caller, scratch state): coffee feeling fired exactly once, hunger exactly once, strongest first; coffee purchase eased coffee to 5; soup eased hunger to 5.
+
+**Tess live proof — PASSED.** Her coffee set high (92); her sitting answered in her own words: "could really use a coffee right now." The firing stands recorded in her state (armed spent); her needs were then reset to morning openings.
+
+**The Aster journal incident — recorded at Vane's direction (pb-mx8wsffb), not erased.** The scripted proof walks ran as Aster against scratch money and state files, but the walking engine's automated trail appended two entries to his real journal (`journals/test-chain-D.jsonl`, ts 2026-12-04 04:35:50 and 04:35:54) before the leak was caught. Recovery: both entries removed; the journal stands at its six real entries with its 444 permissions preserved; his visited record, tracker, and day-state files were snapshotted before the proof and restored after. Vane's ruling on the incident: disclosed and reported recovered; the correct recovery; the incident stays in this record.
+
+**Acceptance (Vane, pb-mx8wsffb):** implementation accepted; scripted proof passed; Tess live proof passed; journal incident disclosed and recovered. **Village-wide rollout: NOT authorized.** The next step is a review of this proof record and the journal recovery; the rollout stage after that is Ben's authorization to give.
