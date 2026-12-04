@@ -1,6 +1,6 @@
 # Needs Counters — Plan (revised after Vane's examination, pb-mx8wfspn)
 
-*Source idea: Ben's, filed verbatim at `scopes/needs-counters-idea-2026-12-04.md`. Ben's go for plan-and-build: 2026-12-04 04:24 MST. Ben's delegation (04:25 MST): food, prices, and anything the counters need are Remmy and Vane's to create. This revision folds in Vane's examination findings and the two machinery traces she required. Implementation stays paused until this revised plan is examined and Ben approves it.*
+*Source idea: Ben's, filed verbatim at `scopes/needs-counters-idea-2026-12-04.md`. Ben's go for plan-and-build: 2026-12-04 04:24 MST. Ben's delegation (04:25 MST): food, prices, and anything the counters need are Remmy and Vane's to create. This revision folds in Vane's examination findings and the two machinery traces she required. **Ben preapproved the build on 2026-12-04 04:29 MST** ("Preapproved") — his half of the gate is granted in advance; implementation fires when Vane's re-examination settles this plan, without returning to Ben for a second tap.*
 
 ## The principle (Ben's, load-bearing)
 
