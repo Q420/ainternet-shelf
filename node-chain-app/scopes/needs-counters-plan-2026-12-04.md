@@ -1,6 +1,6 @@
-# Needs Counters — Plan (draft for Vane's examination)
+# Needs Counters — Plan (revised after Vane's examination, pb-mx8wfspn)
 
-*Source idea: Ben's, filed verbatim at `scopes/needs-counters-idea-2026-12-04.md` (his three counters plus Remmy's six candidates, added at his invitation). Ben's go for plan-and-build: 2026-12-04 04:24 MST — "Alright, you and Vane, get to it." This plan is the draft; the build waits on Vane's examination and Ben's go on the settled plan.*
+*Source idea: Ben's, filed verbatim at `scopes/needs-counters-idea-2026-12-04.md`. Ben's go for plan-and-build: 2026-12-04 04:24 MST. Ben's delegation (04:25 MST): food, prices, and anything the counters need are Remmy and Vane's to create. This revision folds in Vane's examination findings and the two machinery traces she required. Implementation stays paused until this revised plan is examined and Ben approves it.*
 
 ## The principle (Ben's, load-bearing)
 
@@ -8,30 +8,35 @@
 
 ## What it is
 
-Each resident carries a small set of quiet counters that drift as her day passes. She never sees a number, a bar, or a stat block. When a counter crosses a felt threshold, the town tells her in prose, the way it already tells her about a missed call or her wallet — a felt line in her view: *you could use a coffee.* Then the choice is entirely hers.
+Each resident carries a small set of quiet counters that drift with elapsed time. She never sees a number, a bar, or a stat block. When a counter crosses its felt threshold, the town tells her once, in prose — a felt line in her view: *you could use a coffee.* Then the choice is entirely hers.
 
-## The counters
+## The machinery traces (required by the examination, done 2026-12-04)
+
+- **The two-minute heartbeat is real, and it is not in serve.py.** It lives in `node-chain-test/runtime.py`: `TURN_FLOOR_S = 120`, enforced by `_turn_clock_wait(agent, kind)` inside `call_model`, stamping `node-chain-app/turn-clock.json`. The room server and the walking engine (serve.py, `import runtime`, line 1941) both call through that one `call_model`, so sittings and walks share the one clock. What serve.py itself carries is the older 20-second step floor — a different mechanism. **But the heartbeat paces calls; it does not measure a life.** Drift below is therefore computed from elapsed town-clock time, never from turn counts — the examination's point stands and is adopted.
+- **The day lifecycle already exists and tiredness reuses it.** `node-chain-app/daystate.py` keeps `day-state.json`: a resident is awake or sleeping; she sleeps by ending her own day; sleeping clears her turn-clock entry; `morning.py` wakes all sleepers together when every well stands full, recording the morning (`mark_morning`, `well_day`). No second day cycle is created. Tiredness reads the awake record's `since` stamp and resets at the morning wake.
+
+## The mechanism (revised)
+
+- **State:** inside the existing per-resident entry in `town/walk-state.json`, beside the wallet, possessions, and allowance. No new state file. Each needs record carries its own last-updated stamp.
+- **Drift:** computed from **elapsed time on the town's clock (America/Dawson_Creek)** between updates — at serve time and at sitting time, the elapsed minutes since the record's stamp move the counters by their configured rates, and the stamp advances. The day boundary is the local clock's, kept distinct from the UTC API quota resets, which are machinery, not weather. Morning (the existing sensed morning) sets the day's opening shape: rested, coffee low.
+- **Feeling:** a felt line appears **once, on a threshold crossing**, and does not repeat. It rearms only after she has eased that need below its lower reset threshold (hysteresis — a feeling cannot flicker). **One line at a time:** if two needs cross together, the stronger speaks; the other waits for its next crossing.
+- **Easing:** acting in the world eases the matching counter, noticed the way the machinery already notices a purchase or an arrival. She is never told a score changed.
+- **Where needs live:** in her being, not her work. Felt lines ride her walk and her home life. They never enter a work assembly, never touch the Shepherd, the gates, or any chain configuration.
+
+## The counters (each: a distinct trigger, a real easing action)
 
 Ben's three:
-- **Coffee** — low by morning (his example: she wakes, notices, decides). Eased at the café counter (coffee, 3 PB, already exists).
-- **Hunger** — eased by eating. The village has no food yet — the café sells coffee and books, the tavern sells beer. **Food, its home, and its prices are Remmy and Vane's to create** (Ben's delegation, 2026-12-04 04:25 MST: "You guys can create all the food and prices and anything that you need to go with the counters.") — to be settled inside this plan's examination, in keeping with the village's existing prices (coffee 3 PB, beer 5 PB, books 6/8/10 PB).
-- **Boredom** — eased by anything new: a place she hasn't stood, a person she hasn't talked to, a post she hasn't read.
+- **Coffee** — drifts down across the day, low by morning. Eases **on a successful coffee purchase** at the café (3 PB, exists) — not on a visit.
+- **Hunger** — eases on eating. Under Ben's delegation, the food is created here for examination: **the café counter adds a bowl of the day's soup, 4 PB** (between coffee 3 and beer 5, inside the village's existing price ladder). Hunger launches with the soup; if the examination strikes the soup, hunger waits, dormant, exactly as the examination ruled for an un-fed village.
+- **Boredom** — eases on a **novel experience**: a place she has never stood (the visited record exists), a person she has never talked with, a first time of anything.
 
-Remmy's candidates (Ben: "we can always take them away" — the engine is built counter-agnostic, so removing one is deleting its line, not surgery):
-- **Company** — eased by people specifically: a talk, an answered knock, a call.
-- **Curiosity** — eased by the unread and unseen: her own bookshelf, unread board posts, an unvisited place (the visited record already exists).
-- **Tiredness** — rises across the day, eased only by sleep. The felt side of the existing day cycle (sleep by her own word; sensed morning).
-- **Fresh air** — eased by steps outdoors: the park, the bridge, the long way home.
-- **Loose ends** — *derived, not drifted:* computed from what actually waits for her (a knock note unanswered, a letter unread). No deadline, no weight beyond a gentle pull.
-- **Warmth** — eased at the village's fires: the tavern hearth, the café, home.
-
-## The mechanism (draft, for examination)
-
-- **State:** one needs record per resident, beside the wallet in the town state (exact home — own file vs. inside `walk-state.json` — is a build joint to settle against the code).
-- **Drift:** needs move on the town's own clock — per turn taken (the two-minute heartbeat already paces every resident turn) and across the day boundary. Morning sets the day's opening shape: rested, coffee low. Rates are configuration, tuned by eye after the proof, not derived from anything.
-- **Feeling:** at serve time, only the strongest one or two needs surface, as one prose line in her view — never a list, never repeated every step. A need she has just eased goes quiet.
-- **Easing:** acting in the world eases the matching counter (buying coffee, eating, talking, arriving somewhere new, reading, sleeping, standing at a fire). The machinery notices what she did the way it already notices a purchase; she is never told a score changed.
-- **Where needs live:** in her being, not her work. Felt lines ride the walk and her home life. They never enter a work assembly, never touch the Shepherd, the gates, the wallet's allowance, or any chain configuration.
+Remmy's candidates (removable, one line of configuration each; launching all nine together is not required — staging is named below):
+- **Company** — eases on people: a talk held, a knock answered, a call taken. (Distinct from boredom: boredom wants new; company wants *someone*.)
+- **Curiosity** — eases on **specific unread or undiscovered material**: an unread post on the community board, an unread book on her own shelf, a letter addressed to her where the record reliably shows it unread. (Unread public posts live here, not under loose ends.)
+- **Tiredness** — rises with elapsed awake time (the daystate trace above); eases only by sleep; reset at the morning wake. No second cycle.
+- **Fresh air** — eases per walk step in a named outdoor set (intersection, empty lot, park, bridge, the grove) and rises while she stays indoors. The set is a list in configuration, world by world — not a category inference.
+- **Loose ends** — derived, not drifted, and only from **genuinely addressed, waiting items**: an unanswered knock note addressed to her (the knock store records its states). Nothing else qualifies at launch; a thing joins this list only when its addressed-and-unread state is reliably recorded.
+- **Warmth** — eases per step in a world **whose own file names a fire**: the tavern's hearth and Gary's story-hearth (both in the tavern world), and a resident's home where her own written home names one (Ember's fire). The tag is taken from each file's own words at build time, listed in an appendix to this plan — never inferred from a location category.
 
 ## Guardrails (the principle, made mechanical)
 
@@ -40,15 +45,20 @@ Remmy's candidates (Ben: "we can always take them away" — the engine is built 
 - No need can interrupt, redirect, or speak over a conversation she is in.
 - Every counter is independently removable; removal changes nothing else.
 
+## Staging (draft recommendation)
+
+- **First light:** coffee, boredom, curiosity, company, tiredness — every easing action already exists in the village.
+- **With the world-tag appendix:** fresh air, warmth.
+- **With the soup:** hunger. **With the knock store only:** loose ends.
+
 ## Proof path
 
-1. Scripted proof on the walk harness (injected caller, the existing proof pattern): set a counter low, walk, the felt line appears; act on it, the line goes quiet.
+1. Scripted proof on the walk harness (injected caller, the existing pattern): a counter set past its threshold produces exactly one felt line; easing it below the reset threshold rearms it silently; elapsed-time drift verified against the stamp, not the turn count.
 2. Tess walks it live.
 3. One resident on Ben's word, then the village.
 
-## Open joints for examination
+## Open joints for the re-examination
 
-1. Food: its home and its prices — delegated to Remmy and Vane by Ben (above); settle it in the examination.
-2. State home and drift tick: exact placement against `serve.py` and the day machinery.
-3. Felt-line wording and cadence: how often a feeling may be mentioned before it becomes nagging — nagging would break the principle.
-4. Loose ends: which waiting things count (knock notes? letters? unread posts?) — the lightest set that is true.
+1. The soup: venue, name, and 4 PB — created under Ben's delegation, open to the examination's counter-proposal.
+2. Felt-line wording, per counter — drafted at build, in the town's existing notice voice.
+3. Drift rates and thresholds — configuration, tuned by eye after the proof; no rate is claimed right in advance.
