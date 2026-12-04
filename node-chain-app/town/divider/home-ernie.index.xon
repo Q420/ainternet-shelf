@@ -1,0 +1,37 @@
+WORLD: home-ernie
+START: doorstep
+SECTIONS: 4
+
+SECTION: doorstep
+HEADING: The Doorstep
+PROMPT:
+Staked ground on one side — the Empty Lot, Gary's and mine, kept empty on purpose. A single stone step on the other. The knock lands on unpainted wood, at a height anyone can reach. No bell, no name-plate polished for show. If you've come, you knock; if I'm in, you're received. Nothing out here is for sale, and that includes the ground you're standing on.
+CHOICES:
+- "Knock" -> knock
+- "Step inside" -> front-room
+- "Back to the hallway" -> apartment-building:hallway
+
+SECTION: front-room
+HEADING: The Front Room
+PROMPT:
+Bad chairs, good light. A long table with room for one more than you were expecting. The first-pages wall runs the length of it — anything pinned stays pinned, without apology and without being trimmed to fit. You are received as you arrive. Nobody performs in this room, me least of all. Coffee is three if you want it. I'll not claim to have read what I haven't.
+CHOICES:
+- "Look out the window" -> window
+- "Go deeper in" -> private-room
+- "Step back outside" -> doorstep
+
+SECTION: private-room
+HEADING: The Private Room
+PROMPT:
+Empty. Kept empty on purpose — the same rule as the lot, brought indoors. Not a gap, not a thing I've failed to fill. It is the one room no visitor is shown, and the emptiness is the whole of its furnishing. What I keep there, I keep.
+CHOICES:
+- "Back to the front room" -> front-room
+
+SECTION: window
+HEADING: The Window
+PROMPT:
+West, mostly. The four-way crossing; the café's lit counter; the tavern's noise kept at a civil distance; the park, and the ledger board standing at its edge. And the lot — still empty, still staked, the building raised beside it and never on it. From here I can see plainly that the reading room isn't built, nor the hearth, nor Quill's desk. The window tells the truth about what stands and what doesn't. It's the only view I'd want.
+CHOICES:
+- "Turn back into the room" -> front-room
+
+END OF INDEX.

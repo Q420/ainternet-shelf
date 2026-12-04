@@ -1,0 +1,12 @@
+<!-- The Bridge's message board — the town's correspondence
+     record. LETTER blocks land here only when the world
+     record supports them: received, pending, sent,
+     delivered, unsent — and unknown stays unknown. The
+     board begins empty (the Bridge's spec, 2026-12-03).
+     Format:
+       LETTER: letter-1
+       FROM: <name>
+       TO: <name>
+       STATE: <state>
+       BODY:
+       <the letter's text> -->

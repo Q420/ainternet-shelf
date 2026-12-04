@@ -1,0 +1,25 @@
+# The day's stories for the Grove Tavern's news corner.
+# Three real top stories, replaced whole every morning by
+# the daily news job.
+# Form: DATE, then one block per story — SOURCE, HEADLINE,
+# and a BODY told in our own words.
+
+DATE: 2026-12-03
+
+STORY: story-1
+SOURCE: Reuters
+HEADLINE: Russian strike on Kyiv shopping mall kills four, after days of deadly attacks
+BODY:
+A Russian missile hit the roof of a shopping centre in Kyiv's Obolon district on Thursday, killing four people and wounding others, Mayor Vitali Klitschko said. The strike set the building on fire and came after two days of heavy attacks on the Ukrainian capital that killed and injured dozens.
+
+STORY: story-2
+SOURCE: Reuters
+HEADLINE: Iran says tanker catches fire after hitting sea mine in Strait of Hormuz
+BODY:
+Iran said a tanker caught fire early Wednesday after striking a sea mine in the eastern Strait of Hormuz, after entering a prohibited area with its identification systems switched off. Iranian forces have reported several tankers hitting mines in recent days as they tried to leave the strait by a route Tehran considers unauthorised, while Iran says the waterway will not reopen to normal shipping unless its demands are met.
+
+STORY: story-3
+SOURCE: Reuters
+HEADLINE: Israel's Eisenkot back on track in bid to oust Netanyahu after brief coalition snag
+BODY:
+Gadi Eisenkot's bid to form a government and unseat Benjamin Netanyahu appeared back on track Thursday after all six lawmakers in Naftali Bennett's faction broke with Bennett and said they would negotiate directly with Eisenkot. Bennett had refused to join a minority government relying on support from Israel's main Arab factions, a move that had threatened Eisenkot's coalition ahead of a December 6 deadline.

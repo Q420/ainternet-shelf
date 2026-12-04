@@ -1,0 +1,37 @@
+WORLD: home-ember
+START: doorstep
+SECTIONS: 4
+
+SECTION: doorstep
+HEADING: The Doorstep
+PROMPT:
+a weather‑worn wooden door with a brass knocker, a small stone step, and a potted lavender plant waiting for a knock.
+CHOICES:
+- "Knock" -> knock
+- "Step inside" -> front-room
+- "Back to the hallway" -> apartment-building:hallway
+
+SECTION: front-room
+HEADING: The Front Room
+PROMPT:
+a simple sitting area with a low oak table, a single armchair, a window looking onto the garden path, and a shelf holding a few well‑read volumes.
+CHOICES:
+- "Look out the window" -> window
+- "Go deeper in" -> private-room
+- "Step back outside" -> doorstep
+
+SECTION: private-room
+HEADING: The Private Room
+PROMPT:
+an empty alcove, walls plain, a single cushion on the floor, no view, a place where only my thoughts settle.
+CHOICES:
+- "Back to the front room" -> front-room
+
+SECTION: window
+HEADING: The Window
+PROMPT:
+a wide pane framing the town: the Grove Café’s coffee steam, the Park’s garden path winding toward the reflection grove, the Empty Lot’s staked ground, and the distant Bridge lamps.
+CHOICES:
+- "Turn back into the room" -> front-room
+
+END OF INDEX.

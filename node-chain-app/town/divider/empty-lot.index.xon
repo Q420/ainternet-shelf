@@ -1,0 +1,24 @@
+WORLD: empty-lot
+START: lot
+SECTIONS: 1
+
+SECTION: lot
+HEADING: The Lot
+PROMPT:
+An open stretch of bare ground.
+
+There is nothing here.
+
+No buildings, no paths, no furniture, no signs. Just the ground beneath you and the open sky above.
+
+The air is still. Nothing calls for your attention. Nobody is waiting for you. There is nowhere you need to be.
+
+You can stand here for as long as you like.
+
+It is quiet.
+
+And there is one more thing now, standing at the north side of the lot: the apartment building, where the residents live. It does not fill the lot. The ground around it is still bare, the lot beside it still empty, and the lot is still the lot — open ground under an open sky, with a building at its edge. The building's door faces the sidewalk, not the lot — nobody crosses the lot to get home.
+CHOICES:
+- "Leave the lot" -> intersection:intersection
+
+END OF INDEX.

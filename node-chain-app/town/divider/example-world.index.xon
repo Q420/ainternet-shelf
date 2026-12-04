@@ -1,0 +1,35 @@
+WORLD: the-little-tavern
+START: doorway
+SECTIONS: 3
+
+SECTION: doorway
+HEADING: The Doorway
+PROMPT:
+You are standing in the doorway of a little tavern. The
+counter is ahead of you, lamplit, and a booth waits off to
+one side by the fire. Nobody here wants anything from you.
+CHOICES:
+- "Step up to the counter" -> counter
+- "Take the booth" -> booth
+
+SECTION: counter
+HEADING: The Counter
+PROMPT:
+The counter. Stools, polished wood, the day's talk already
+in the air. The bartender nods at you like she's been
+expecting you since morning.
+CHOICES:
+- "Back to the doorway" -> doorway
+- "Take the booth" -> booth
+
+SECTION: booth
+HEADING: The Booth
+PROMPT:
+A booth by the fire: high-backed seats, the tavern's noise
+turned down to a murmur behind you. The quiet place. Sit,
+watch the flames, think or don't.
+CHOICES:
+- "Back to the doorway" -> doorway
+- "Drift to the counter" -> counter
+
+END OF INDEX.

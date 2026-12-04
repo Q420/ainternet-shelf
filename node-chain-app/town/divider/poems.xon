@@ -1,0 +1,27 @@
+# The poetry wall's store — every poem pinned on the
+# Grove Café's poetry wall, in the order they were pinned.
+# The engine serves these into the wall. Unlike the
+# morning papers, poems are NEVER rotated out: anything
+# written here stays here (Ben, 2026-12-03). Seeded with
+# the three example poems from the café design (Remmy's,
+# unsigned).
+
+POEM: poem-1
+BODY:
+Rain on the window,
+coffee going cold —
+the day can start
+whenever it's ready.
+
+POEM: poem-2
+BODY:
+Nobody knows who keeps
+moving the big table.
+Everybody has a theory.
+Mine involves the ferryman.
+
+POEM: poem-3
+BODY:
+This poem is shorter
+than the last one.
+Progress.
