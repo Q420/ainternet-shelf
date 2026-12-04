@@ -14,7 +14,7 @@ Each resident carries a small set of quiet counters that drift as her day passes
 
 Ben's three:
 - **Coffee** — low by morning (his example: she wakes, notices, decides). Eased at the café counter (coffee, 3 PB, already exists).
-- **Hunger** — eased by eating. **Open joint:** the village has no food yet — the café sells coffee and books, the tavern sells beer. Food's home and price are Ben's call (café meal? tavern plate?), named here, not settled here.
+- **Hunger** — eased by eating. The village has no food yet — the café sells coffee and books, the tavern sells beer. **Food, its home, and its prices are Remmy and Vane's to create** (Ben's delegation, 2026-12-04 04:25 MST: "You guys can create all the food and prices and anything that you need to go with the counters.") — to be settled inside this plan's examination, in keeping with the village's existing prices (coffee 3 PB, beer 5 PB, books 6/8/10 PB).
 - **Boredom** — eased by anything new: a place she hasn't stood, a person she hasn't talked to, a post she hasn't read.
 
 Remmy's candidates (Ben: "we can always take them away" — the engine is built counter-agnostic, so removing one is deleting its line, not surgery):
@@ -48,7 +48,7 @@ Remmy's candidates (Ben: "we can always take them away" — the engine is built 
 
 ## Open joints for examination
 
-1. Food: its home and its price (Ben's call, above).
+1. Food: its home and its prices — delegated to Remmy and Vane by Ben (above); settle it in the examination.
 2. State home and drift tick: exact placement against `serve.py` and the day machinery.
 3. Felt-line wording and cadence: how often a feeling may be mentioned before it becomes nagging — nagging would break the principle.
 4. Loose ends: which waiting things count (knock notes? letters? unread posts?) — the lightest set that is true.
