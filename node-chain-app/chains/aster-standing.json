@@ -1,0 +1,63 @@
+{
+ "chain_id": "aster-standing",
+ "nodes": {
+  "api": {
+   "binding": "gptoss-cf",
+   "category": "configuration",
+   "includes": [
+    "agents/aster/agent.md"
+   ]
+  },
+  "resources": {
+   "category": "authority",
+   "provision_ref": "test-chain-D--summarize-journal-entry"
+  },
+  "skills": {
+   "category": "context",
+   "skills": [
+    "navigating-the-room",
+    "collaborating",
+    "pre-task-duties",
+    "checking-the-receiving-end",
+    "publishing-an-outcome",
+    "keeping-a-journal"
+   ]
+  },
+  "allowed_tools": {
+   "capabilities": [
+    {
+     "name": "read_file",
+     "arguments": {
+      "path": "string"
+     }
+    }
+   ],
+   "category": "authority"
+  },
+  "scope": {
+   "scope_ref": "aster-standing--room",
+   "category": "authority"
+  },
+  "task": {
+   "category": "context",
+   "task_ref": "summarize-journal-entry"
+  },
+  "journal": {
+   "category": "authority",
+   "key": "identity",
+   "store": "journals/test-chain-D.jsonl",
+   "mode": "append-only",
+   "auto_generate_on_seating": true,
+   "sign_off": {
+    "fires_on": [
+     "swap",
+     "work_end"
+    ],
+    "produces": "brief",
+    "brief_store": "briefs/{identity}.md",
+    "brief_for": "the next seat holder"
+   }
+  }
+ },
+ "version": 5
+}
