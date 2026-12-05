@@ -1,0 +1,44 @@
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo("America/Dawson_Creek")
+        utc = ZoneInfo("UTC")
+        today_utc = time.strftime("%Y-%m-%d", time.gmtime())
+        used = 0
+        with open(TELEMETRY_FILE) as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if r.get("agent") not in my_ids \
+                        or r.get("model") not in model_names \
+                        or r.get("outcome") in PSEUDO_OUTCOMES:
+                    continue
+                try:
+                    local = datetime.strptime(r.get("ts", ""),
+                                              "%Y-%m-%d %H:%M:%S")
+                except Exception:
+                    continue
+                if local.replace(tzinfo=tz).astimezone(
+                        utc).strftime("%Y-%m-%d") != today_utc:
+                    continue
+    try:
+        u = usage or {}
+        det = u.get("completion_tokens_details") or {}
+        ctx_chars = sum(len(m.get("content") or "") for m in messages
+                        if isinstance(m, dict))
+        line = {"ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "agent": agent, "kind": kind,
+                "model": api.get("model"), "provider": api.get("provider"),
+                "gear": sorted((extra or {}).keys()) or None,
+                "prompt_tokens": u.get("prompt_tokens"),
+                "completion_tokens": u.get("completion_tokens"),
+                "reasoning_tokens": det.get("reasoning_tokens"),
+                "context_est_tokens": round(ctx_chars / 4),
+                "latency_s": round(time.time() - started, 1),
+                "outcome": outcome, "error": error}
+        if ratelimit:
+            line["ratelimit"] = ratelimit
+        with open(TELEMETRY_FILE, "a") as f:
+            f.write(json.dumps(line) + "\n")
+    except Exception:
+        pass

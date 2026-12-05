@@ -1,0 +1,6 @@
+morning.py:20:local, midnight Pacific; the UTC-day lanes: 17:00 local,
+morning.py:21:00:00 UTC). Spend is read from telemetry.jsonl -- real
+morning.py:44:    "ernie": 17,        # 00:00 UTC
+morning.py:45:    "gptoss-cf": 17,    # 00:00 UTC
+morning.py:46:    "gptoss": 17,       # Groq's day turns at 00:00 UTC
+usage.py:150:                    ctr += (f" | counted calls (UTC day): {n} of "

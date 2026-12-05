@@ -1,0 +1,20 @@
+./personal-compaction-test/ember-attempt-1/quinn-ruling-2026-12-01/chunkomatic-resume.py:10:Calibration (from run 1's telemetry): est_tokens =
+./telemetry.py:2:"""Read the house telemetry store (written by runtime.call_model)
+./telemetry.py:8:STORE = Path(__file__).parent / "telemetry.jsonl"
+./shepherd-tests.py:52:    tel = tmp / "telemetry.jsonl"
+./shepherd.py:5:(telemetry, the Lanes panel); the sending must READ them before
+./shepherd.py:14:telemetry supplies observed facts — totals, last outcome, last
+./shepherd.py:35:TELEMETRY = HERE / "telemetry.jsonl"
+./shepherd.py:73:    """The telemetry agent values that are this resident: her
+./shepherd.py:390:    day (telemetry — every send that left the house, walks
+./shepherd.py:447:                    f"in the UTC day from the house telemetry — "
+./usage.py:4:Reads the house telemetry store and the per-binding usage state
+./usage.py:21:TELEMETRY = APP / "telemetry.jsonl"
+./usage.py:83:    out = [f"USAGE — {pic['day']}  (observed from telemetry; "
+./chunkomatic-build-2026-12-02/chunkomatic.py:661:    expected reply class at the server, so its telemetry — and
+./pricing.py:8:the quote. Actual consumption lands in telemetry.jsonl
+./pricing.py:15:that agent x kind in telemetry, with the sample count and
+./pricing.py:35:TELEMETRY = APP / "telemetry.jsonl"
+./pricing.py:66:                          f"for {agent} in telemetry")}
+./pricing.py:71:                      f"({first} .. {last}), telemetry.jsonl")}
+./morning.py:21:00:00 UTC). Spend is read from telemetry.jsonl -- real

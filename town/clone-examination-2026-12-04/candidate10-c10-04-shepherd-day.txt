@@ -1,0 +1,24 @@
+    except Exception:
+        return None
+    today_utc = datetime.utcnow().strftime("%Y-%m-%d")
+    for key in binding_keys:
+        pool_name = ((limits.get("bindings") or {}).get(key)
+                     or {}).get("pool")
+    tz = ZoneInfo("America/Dawson_Creek")
+    utc = ZoneInfo("UTC")
+    today_utc = datetime.utcnow().strftime("%Y-%m-%d")
+    out = []
+    for r in _rows():
+        try:
+            local = datetime.strptime(r.get("ts", ""),
+                                      "%Y-%m-%d %H:%M:%S")
+        except Exception:
+            continue
+        if local.replace(tzinfo=tz).astimezone(utc).strftime(
+                "%Y-%m-%d") == today_utc:
+            out.append(r)
+    return out
+
+
+def share_state(resident):
+    """Ben's shares (2026-12-04): each shared pool with a
