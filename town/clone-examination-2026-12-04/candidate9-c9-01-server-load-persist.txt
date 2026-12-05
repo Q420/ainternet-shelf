@@ -1,0 +1,43 @@
+
+
+def _dm_load():
+    if DM_FILE.exists():
+        try:
+            d = json.loads(DM_FILE.read_text())
+            if isinstance(d, dict) and isinstance(d.get("threads"), list):
+                d.setdefault("ticker", [])
+                return d
+        except Exception:
+            pass
+    return {"threads": [], "ticker": []}
+
+
+DMS = _dm_load()
+
+
+def _dm_persist():
+    DM_FILE.write_text(json.dumps(DMS))
+
+
+def dm_name(pid):
+    return board_name(pid)
+
+
+def _dm_now():
+    return time.strftime("%Y-%m-%d %H:%M:%S")
+
+
+def ticker_add(kind, text):
+    """A ticker event is a consequence of an actual system transition —
+    it is written here, by the machinery, at the moment the state
+    changes. Residents never announce events."""
+    with LOCK:
+        DMS["ticker"].append({"ts": _dm_now(), "kind": kind, "text": text})
+        _dm_persist()
+
+
+def _dm_pair(a, b):
+    return sorted([a, b])
+
+
+def _dm_open_thread(a, b):

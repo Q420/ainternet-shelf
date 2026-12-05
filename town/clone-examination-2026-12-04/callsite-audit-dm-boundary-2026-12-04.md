@@ -5,6 +5,22 @@ verified first-hand by Remmy the same evening, confirmed by Vane
 (pb-mx9uvbok-r-cxbf). Carried out of candidate 2 as a separate named
 decision. Owner: Ben. No code has been changed.
 
+## Ruling and build (added 2026-12-04 20:33–20:37 MST)
+
+Ben ruled within the half hour: "Guard all six branches — DM fences
+are work-only, as I ruled." The question above is CLOSED. The guard
+was built the same evening (server.py divert_dms): all six lifecycle
+branches now refuse under work=False in the same pattern as propose
+and send — the act is not executed, the fence is stripped, and a
+notice tells the resident it wasn't recorded because thread changes
+run from her office. Restart via restart-room.py (snapshot
+restart-20261204-203425). Proven live on the real path through the
+publish branch: Ember, asked in her standing thread to reply with
+exactly a DM-PUBLISH fence, had the fence stripped, the guard's
+notice queued verbatim in her notices, and every thread of hers left
+unchanged. The other five branches carry the identical guard
+pattern; publish is the branch proven live.
+
 ## The question
 
 Ben's door rule (2026-12-04) closed resident-to-resident DM fences in

@@ -1,0 +1,91 @@
+                and t.get("section") == section:
+            out.append((oc, w["name"]))
+    return out
+
+
+def record_dm_talk(chain_a, name_a, chain_b, name_b,
+                   convo, place_heading, via=None):
+    """A talk in the town lands in the pair's own DM
+    thread (Ben's ruling, 2026-12-03): their conversation,
+    in their own chats. An open thread between them
+    receives it; otherwise the talk opens one -- a mutual
+    talk is its own acceptance, the shape dm_activate
+    already honours in server.py. A frozen or closed
+    thread is never touched; the talk then stands in the
+    walk transcript alone. A new thread is written in
+    server.py's own factory shape (dm_propose), DM
+    allowance included. A phone call lands the same way
+    (Ben, 2026-12-04): the thread is the channel's record,
+    however the talk was reached -- via says how, for a
+    new thread's reason line."""
+    path = APP / "dms.json"
+    try:
+        dms = json.loads(path.read_text())
+    except Exception:
+        return
+    pair = sorted([chain_a, chain_b])
+    lines = []
+    counts = {chain_a: 0, chain_b: 0}
+    for speaker, text in convo:
+        frm = chain_a if speaker == name_a else chain_b
+        lines.append({"from": frm, "text": text,
+                      "ts": time.strftime(
+                          "%Y-%m-%d %H:%M:%S")})
+        counts[frm] += 1
+    if not lines:
+        return
+    thread = None
+    for t in dms.get("threads", []):
+        if t.get("pair") == pair \
+                and t.get("status") != "closed":
+            thread = t
+            break
+    if thread is not None \
+            and thread.get("status") == "frozen":
+        return
+    if thread is None:
+        thread = {"id": len(dms.get("threads", [])) + 1,
+                  "pair": pair, "proposed_by": chain_a,
+                  "reason": (f"Met in the town -- talked "
+                             f"{via}" if via else
+                             f"Met in the town -- talked "
+                             f"at {place_heading}"),
+                  "status": "active",
+                  "created": time.strftime(
+                      "%Y-%m-%d %H:%M:%S"),
+                  "messages": [],
+                  "counts": {pair[0]: 0, pair[1]: 0},
+                  "allowance": 6, "held": {},
+                  "renew_votes": {}, "renewals": [],
+                  "conclusions": {}, "outcome_class": None,
+                  "closed_by": None, "published": False,
+                  "seen": {pair[0]: 0, pair[1]: 0},
+                  "closed_seen": []}
+        dms.setdefault("threads", []).append(thread)
+        thread["messages"].extend(lines)
+        for c, n in counts.items():
+            thread["counts"][c] = \
+                thread["counts"].get(c, 0) + n
+        total = len(thread["messages"])
+        thread["seen"] = {pair[0]: total, pair[1]: total}
+    else:
+        if thread.get("status") == "proposed":
+            thread["status"] = "active"
+        thread["messages"].extend(lines)
+        for c, n in counts.items():
+            thread["counts"][c] = \
+                thread["counts"].get(c, 0) + n
+    path.write_text(json.dumps(dms, indent=1) + "\n")
+    # Needs (Ben, 2026-12-04): a talk held in the town eases
+    # company for both parties; a first talk with this person
+    # is a novel experience and eases boredom too.
+    try:
+        import needs as _needs
+        _needs.talk(chain_a, chain_b)
+        _needs.talk(chain_b, chain_a)
+    except Exception:
+        pass
+
+
+def place_tracker(chain_id, world_key, section_key):
+    """Move a resident's tracker without a walk of their own
