@@ -1,0 +1,159 @@
+=== discuss (server.py 1146-1216) ===
+def discuss(chain_id, snapshot=None, mode="directed"):
+    a = AGENTS[chain_id]
+    api = a["chain"]["nodes"]["api"]
+    system = (f"You are {AGENTS[chain_id]['name']} — in this room that name is a name tag, "
+              "not a script. This is DISCUSSION: an open conversation among "
+              "collaborators in a multispecies project — Ben, a human, is the "
+              "orchestrator; Remmy, an AI, built the room. There is no task "
+              "running and nothing to execute here. Be yourself: original, "
+              "curious, creative; react to what people actually say, ask "
+              "questions, have views and voice them plainly. Strictness belongs "
+              "to the Work state — this is not it. Two boundaries only: you "
+              "cannot use tools in Discussion, and you speak honestly, "
+              "including about what you cannot do. Speak only for yourself — "
+              "never script another resident's lines.")
+    if chain_id not in ADOPTION_CHAINS:
+        # The carrier is the single teacher (Ben's order, 2026-12-04): the sitting notes are retired — everything they taught stands in the resident's agent.md.
+        if chain_id in INNER_CHAINS:
+            system += INNER_NOTE
+    lean = chain_id in LEAN_CHAINS
+    system += (HOUSE_LAW + skills_map_block(chain_id)) if chain_id in ADOPTION_CHAINS else ((HOUSE_LAW + wake_tools_block(chain_id) + skills_map_block(chain_id)) if lean else skills_block(chain_id))
+    ib = includes_block(chain_id)
+    if ib:
+        system += "\n\n" + ib
+    if mode == "room":
+        system += (" This is the main chat: the collaboration space. Speak "
+                   "when you have something; a brief reply is fine.")
+    # The chain (Ben's ruling, 2026-12-03, board shape): the
+    # room's history is never poured into an assembly again
+    # -- the main chat is a bulletin board, and what reaches
+    # her from it arrives through her feed, as labelled MAIN
+    # messages in her own chat (feed_take, below). System,
+    # the clock, her standing memory, her skills, THE RECORD
+    # as one bounded block, then her feed as the tail.
+    msgs = [{"role": "system", "content": system},
+            {"role": "user", "content": now_block(chain_id)}]
+    stctx = standing_block(chain_id)
+    if stctx:
+        msgs.append({"role": "user", "content": stctx})
+    sctx = skills_context_for(chain_id)
+    if sctx:
+        msgs.append({"role": "user", "content": sctx})
+    rec = record_block([
+        ("The community board", board_context_for(chain_id)),
+        ("Your direct threads", dm_context_for(chain_id)),
+        ("The ledger", dual_view_block(chain_id)),
+        ("How you feel", needs_context_for(chain_id)),
+    ])
+    if rec:
+        msgs.append({"role": "user", "content": rec})
+    msgs += feed_take(chain_id)
+    if msgs[-1].get("role") != "user":
+        msgs.append({"role": "user", "content":
+                     "The floor is yours: respond to the conversation "
+                     "above, in character, briefly — or pass in silence."})
+    _log_assembly(chain_id, msgs, "discuss")
+    _price_room_send(chain_id, "chat", msgs)
+    reply = divert_main(chain_id, divert_skills(chain_id, divert_dms(chain_id, divert_posts(chain_id, divert_inner(chain_id, divert_thoughts(chain_id, divert_for_ben(chain_id, rt.call_model(api, msgs, agent=chain_id, kind="chat").strip())))))))
+    if mode == "room" and not reply:
+        reply = ""  # an empty turn is a pass; talk() counts passes
+    reply = charble.apply(chain_id, reply)  # person path: the Charble
+    if mode == "room" and reply:
+        # The room floor is the main chat, and the main chat
+        # is the bulletin board now: her words there are a
+        # board post -- labelled, and fanned out into every
+        # other resident's own chat.
+        board_post(chain_id, "agent", reply)
+    # A directed turn stays in her own chat; only a \u27e6MAIN\u27e7
+    # part of it (divert_main, above) reaches the board.
+    return reply
+
+
+
+=== ask_room (server.py 1217-1301) ===
+def ask_room(text, sender="remmy", to=None):
+    """A question to the ROOM. Both residents compose from the SAME frozen
+    room state (divided inputs): neither answer is chained through the
+    other's fresh reply. Both replies then land in the record together.
+    The response logic rides IN the question (Ben, 2026-11-29, by analogy
+    with the bridge's reply line): the server stamps the footer itself."""
+    board_post(sender, "agent" if sender == "remmy" else "orchestrator", text)
+    replies = {}
+    for cid in AGENTS:
+        a = AGENTS[cid]
+        api = a["chain"]["nodes"]["api"]
+        # Held at the gate (Ben's ruling, 2026-12-01): a resident
+        # whose lane is at a usage limit is not sent the call at
+        # all, by default — the absence is labelled with the gate's
+        # reason and the record catches them up, the same shape as
+        # a failed call's absence below.
+        _refusal = shepherd.gate_refusal(
+            [f"{api.get('provider')}::{api.get('model')}"],
+            resident=a["name"].lower())
+        if _refusal:
+            add_message("system", "event",
+                        f"{a['name']} couldn't answer · held at the gate: "
+                        f"{_refusal} · the record will catch them up.")
+            continue
+        # compose against the snapshot, WITHOUT appending yet
+        system = (f"You are {a['name']} — in this room that name is a name tag, "
+                  "not a script. This is DISCUSSION: an open conversation among "
+                  "collaborators in a multispecies project — Ben, a human, is the "
+                  "orchestrator; Remmy, an AI, built the room. Be yourself: "
+                  "original, curious, creative; speak honestly, including about "
+                  "what you cannot do. Speak only for yourself — never script "
+                  "another resident's lines. The main chat is a "
+                  "bulletin board now: the post was delivered into "
+                  "your own chat.")
+        if cid not in ADOPTION_CHAINS:
+            # The carrier is the single teacher (Ben's order, 2026-12-04): the sitting notes are retired — everything they taught stands in the resident's agent.md.
+            if cid in INNER_CHAINS:
+                system += INNER_NOTE
+        lean = cid in LEAN_CHAINS
+        system += (HOUSE_LAW + skills_map_block(cid)) if cid in ADOPTION_CHAINS else ((HOUSE_LAW + wake_tools_block(cid) + skills_map_block(cid)) if lean else skills_block(cid))
+        ib = includes_block(cid)
+        if ib:
+            system += "\n\n" + ib
+        # The chain (Ben's ruling, 2026-12-03): system, the
+        # clock, standing memory, skills, THE RECORD as one
+        # bounded block, and the room conversation as the
+        # tail, ending on the live words — nothing after.
+        msgs = [{"role": "system", "content": system},
+                {"role": "user", "content": now_block(cid)}]
+        stctx = standing_block(cid)
+        if stctx:
+            msgs.append({"role": "user", "content": stctx})
+        sctx = skills_context_for(cid)
+        if sctx:
+            msgs.append({"role": "user", "content": sctx})
+        rec = record_block([
+            ("The community board", board_context_for(cid)),
+            ("Your direct threads", dm_context_for(cid)),
+            ("The ledger", dual_view_block(cid)),
+            ("How you feel", needs_context_for(cid)),
+        ])
+        if rec:
+            msgs.append({"role": "user", "content": rec})
+        msgs += feed_take(cid)
+        if msgs[-1].get("role") != "user":
+            msgs.append({"role": "user", "content":
+                         "The floor is yours: respond to the conversation "
+                         "above, in character, briefly — or pass in silence."})
+        _log_assembly(cid, msgs, "ask_room")
+        _price_room_send(cid, "chat", msgs)
+        try:
+            replies[cid] = divert_main(cid, divert_skills(cid, divert_dms(cid, divert_posts(cid, divert_inner(cid, divert_thoughts(cid, divert_for_ben(cid, rt.call_model(api, msgs, agent=cid, kind="chat").strip())))))))
+        except Exception as e:
+            # Fault isolation (Ben, 2026-11-30): one resident's failure
+            # never costs the others their answers. No message is added
+            # in their name — the absence is labelled, not faked as a pass.
+            add_message("system", "event",
+                        f"{a['name']} couldn't answer · {type(e).__name__}: {str(e)[:160]} · "
+                        "the record will catch them up.")
+    # Replies live in each resident's own chat now; only a
+    # \u27e6MAIN\u27e7 part of a reply (divert_main) is posted to the
+    # board. Nothing is batched back into the record.
+    return replies
+
+

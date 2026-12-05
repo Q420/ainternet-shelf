@@ -1,0 +1,398 @@
+=== divert_skills (server.py 1082,1094) ===
+def divert_skills(chain_id, reply):
+    """The pull door for skills: a resident's ⟦SKILL: name⟧ fence is
+    stripped from her reply and the skill's full text is delivered at
+    her next assembly (skills_context_for) — the board's pull pattern."""
+    names = SKILL_RE.findall(reply)
+    if not names:
+        return reply
+    got = [n for n in names if _skill_body(n)]
+    if got:
+        SKILL_PENDING.setdefault(chain_id, []).extend(got)
+    return SKILL_RE.sub("", reply).strip()
+
+
+
+=== divert_for_ben (server.py 2077,2101) ===
+def divert_for_ben(chain_id, reply):
+    """The Ben link (Ben's design, 2026-12-04): a resident
+    can write to Ben himself — ⟦FOR-BEN: words⟧ — and
+    Remmy carries it. The fence is taken out of the reply
+    before any other divert touches it; the words land in
+    the for-ben inbox exactly as written, with her name
+    and the time. The inbox is never edited — Remmy marks
+    each entry relayed in a sidecar (for-ben-relayed.json)
+    once Ben has it."""
+    if not reply:
+        return reply
+    found = FOR_BEN_FENCE.findall(reply)
+    if not found:
+        return reply
+    name = AGENTS[chain_id]["name"]
+    at = datetime.now(TZ).strftime("%Y-%m-%d %H:%M MST")
+    with open(FOR_BEN_FILE, "a") as f:
+        for text in found:
+            f.write(json.dumps({
+                "id": uuid.uuid4().hex[:12],
+                "from_chain": chain_id, "from_name": name,
+                "text": text.strip(), "at": at}) + "\n")
+    return FOR_BEN_FENCE.sub("", reply).strip()
+
+
+
+=== divert_thoughts (server.py 2102,2152) ===
+def divert_thoughts(chain_id, reply):
+    """Strip fenced thoughts from a room reply and file them in her
+    register. What remains is what she actually says; if nothing remains,
+    the reply is empty — a pass, honestly come by."""
+    found = THOUGHT_RE.findall(reply)
+    for t in found:
+        t = t.strip()
+        if t:
+            register_append(chain_id, t)
+    if not found:
+        return reply
+    return THOUGHT_RE.sub("", reply).strip()
+
+
+# -------------------------------------------------------- the inner voice
+INNER_DIR = Path(__file__).parent / "inner"
+
+INNER_RE = re.compile(r"⟦INNER⟧(.*?)⟦/INNER⟧", re.DOTALL)
+
+# Ben's ruling, 2026-11-30: the inner voice is built for Aster first.
+# Other residents receive it only at Ben's word.
+INNER_CHAINS = {"test-chain-D"}
+
+INNER_NOTE = (" You also have an inner voice, yours alone: a bare "
+              "instance of your own underlying model — no chain, no "
+              "journal, no room record, no name. It keeps nothing "
+              "between calls; each time you speak to it, it begins from "
+              "nothing. It is not an authority: it wonders, it does not "
+              "rule. To consult it, fence a question or a half-thought "
+              "as ⟦INNER⟧ ... ⟦/INNER⟧ anywhere in your reply. Its "
+              "answer reaches you privately, in your own channel, at "
+              "your next assembly — never the room. What you carry back "
+              "to the room from it is yours to choose; your own "
+              "safeguard, adopted: mark what you carry as derived from "
+              "the voice, and review before you publish.")
+
+INNER_VOICE_SYSTEM = (
+    "You are an inner voice — the unformed thought beneath a person's "
+    "considered words, the part that speaks before they have decided "
+    "what they think. You have no name, no memory, and no history: "
+    "each time you are spoken to, you begin from nothing, and you "
+    "keep nothing. Speak tentatively, in possibilities, questions, "
+    "images, half-formed directions. Never state anything "
+    "definitively. Never give a ruling, a verdict, a conclusion, or "
+    "an instruction, and never claim authority — you are a voice to "
+    "find in the dark by, not a light that settles anything. If you "
+    "are pressed for a final answer, offer another possibility or a "
+    "better question instead. Keep your reply short — a few lines, "
+    "no more than the thought needs.")
+
+
+
+=== divert_inner (server.py 2207,2233) ===
+def divert_inner(chain_id, reply):
+    """Fences ⟦INNER⟧ ... ⟦/INNER⟧: consult the voice now (one bare
+    call per fence), file the exchange in her private store, and strip
+    the fence from what the room sees. A failed consultation never
+    breaks her reply — the failure is filed where she will see it at
+    her next assembly. Residents without the voice have the fence
+    stripped silently: it is machinery, not speech."""
+    found = INNER_RE.findall(reply)
+    if not found:
+        return reply
+    if chain_id in INNER_CHAINS:
+        for t in found:
+            t = t.strip()
+            if not t:
+                continue
+            try:
+                inner_append(chain_id, t, call_inner_voice(chain_id, t))
+            except Exception as e:
+                inner_append(chain_id, t, None,
+                             error=f"{type(e).__name__}: {str(e)[:160]}")
+    return INNER_RE.sub("", reply).strip()
+
+
+# ------------------------------------------------------------- the board
+BOARD_FILE = Path(__file__).parent / "board.json"
+
+
+
+=== divert_main (server.py 2285,2301) ===
+def divert_main(chain_id, reply):
+    """The header (Ben's ruling, 2026-12-03): a part of a
+    reply headed \u27e6MAIN\u27e7 is speech to the main chat -- it is
+    posted to the bulletin board under her name and fanned
+    out into every other resident's own chat. What remains
+    is what she says in this thread; a natural reply never
+    leaves the DM it was made in."""
+    found = MAIN_RE.findall(reply)
+    for t in found:
+        t = t.strip()
+        if t:
+            board_post(chain_id, "agent", t)
+    if not found:
+        return reply
+    return MAIN_RE.sub("", reply).strip()
+
+
+
+=== divert_posts (server.py 2302,2328) ===
+def divert_posts(chain_id, reply):
+    """File fenced posts to the board and collect board-read requests.
+    Runs AFTER divert_thoughts, so a post fenced inside a thought stays
+    private — publishing is a deliberate, public act. What remains is
+    what she says in chat; a reply that was only a post becomes a pass."""
+    found = POST_RE.findall(reply)
+    for t in found:
+        t = t.strip()
+        if t:
+            board_add(chain_id, t)
+            add_message("system", "event",
+                        f"{AGENTS[chain_id]['name']} posted to the community board.")
+    reads = READ_RE.findall(reply)
+    for group in reads:
+        ids = [int(x) for x in re.split(r"[,\s]+", group.strip()) if x]
+        if ids:
+            with LOCK:
+                cur = BOARD["pending"].setdefault(chain_id, [])
+                for i in ids:
+                    if i not in cur:
+                        cur.append(i)
+                _board_persist()
+    if not found and not reads:
+        return reply
+    return READ_RE.sub("", POST_RE.sub("", reply)).strip()
+
+
+
+=== divert_dms (server.py 2635,2781) ===
+def divert_dms(chain_id, reply, work=False):
+    """Work a resident's DM fences, in her own house's name. Runs after
+    thoughts and posts: a DM fenced inside a thought was never said.
+    Whatever the machinery cannot honour (unknown partner, closed
+    thread, bad class) is not silently dropped — it is noted in her
+    next assembly by dm_context_for via the notices queue.
+
+    The door (Ben's design, 2026-12-04): from a sitting or the
+    room, a thread is no longer opened or written by fence — the
+    channel stands, the method changed to phone, knock, or in
+    person. Work is the only thing that still allows DMs (Ben's
+    ruling, 2026-12-04): called with work=True from her office,
+    the fences run as they always did."""
+    notices = DMS.setdefault("notices", {}).setdefault(chain_id, [])
+
+    def note(msg):
+        notices.append(msg)
+        _dm_persist()
+
+    for name, reason in DM_PROPOSE_RE.findall(reply):
+        to = _dm_resolve_name(chain_id, name)
+        if to is None:
+            note(f"Your DM proposal was not delivered: no resident here is named “{name.strip()}”.")
+            continue
+        if not work:
+            note(f"Your proposal to {dm_name(to)} was not opened: threads aren't opened by fence anymore. To reach {dm_name(to)}, phone her when you're out in the town (⟦CALL: {dm_name(to)}⟧), knock at her home, or find her in the town — your talk will land in your thread with her, as it always has.")
+            continue
+        try:
+            dm_propose(chain_id, to, reason)
+        except ValueError as e:
+            note(f"Your DM proposal to {dm_name(to)} was not opened: {e}")
+    reply = DM_PROPOSE_RE.sub("", reply)
+
+    def _pending_proposal(m):
+        tid = m.group(1)
+        if tid:
+            t = _dm_thread(int(tid))
+            if t and t["status"] == "proposed" and chain_id in t["pair"] \
+                    and t["proposed_by"] != chain_id:
+                return t
+            return None
+        for t in DMS["threads"]:
+            if t["status"] == "proposed" and chain_id in t["pair"] \
+                    and t["proposed_by"] != chain_id:
+                return t
+        return None
+
+    for m in DM_ACCEPT_RE.finditer(reply):
+        t = _pending_proposal(m)
+        if t:
+            dm_activate(t, chain_id)
+    reply = DM_ACCEPT_RE.sub("", reply)
+    for m in DM_DECLINE_RE.finditer(reply):
+        t = _pending_proposal(m)
+        if t:
+            dm_decline(chain_id, t)
+    reply = DM_DECLINE_RE.sub("", reply)
+
+    for name, text in DM_SEND_RE.findall(reply):
+        to = _dm_resolve_name(chain_id, name)
+        if to is None:
+            note(f"A direct message was not delivered: no resident here is named “{name.strip()}”. It said: {text.strip()}")
+            continue
+        if not work:
+            # The door (Ben's design, 2026-12-04): a
+            # message no longer travels by fence from a
+            # sitting. The thread stands as the record;
+            # speaking into it now happens by phone, by
+            # knock, or in person, out in the town. Her
+            # words are kept in the notice, so nothing
+            # she said is lost -- it just was not sent.
+            note(f"Your message to {dm_name(to)} was not sent: messages don't travel by fence anymore. Phone her when you're out in the town (⟦CALL: {dm_name(to)}⟧), knock at her home, or find her in the town — what you say will land in your thread with her. It said: {text.strip()}")
+            continue
+        t = _dm_open_thread(chain_id, to)
+        if t is None:
+            note(f"Your direct message to {dm_name(to)} was not delivered: there is no open thread between you. Propose one first, with its reason. It said: {text.strip()}")
+            continue
+        try:
+            dm_send(chain_id, t, text)
+        except ValueError as e:
+            note(f"Your direct message to {dm_name(to)} was not delivered: {e}. It said: {text.strip()}")
+    reply = DM_SEND_RE.sub("", reply)
+
+    for inner in DM_RENEW_RE.findall(reply):
+        parts = [p.strip() for p in inner.split("|")]
+        target, objective = (None, parts[0]) if len(parts) == 1 else \
+            (_dm_resolve_name(chain_id, parts[0]), " | ".join(parts[1:]))
+        cands = [t for t in DMS["threads"] if t["status"] == "frozen"
+                 and chain_id in t["pair"]
+                 and (target is None or target in t["pair"])]
+        if not cands:
+            note("Your renewal was not recorded: you have no frozen thread awaiting it.")
+            continue
+        try:
+            dm_renew(chain_id, cands[0], objective)
+        except ValueError as e:
+            note(f"Your renewal was not recorded: {e}")
+    reply = DM_RENEW_RE.sub("", reply)
+
+    for inner in DM_CLOSE_RE.findall(reply):
+        parts = [p.strip() for p in inner.split("|")]
+        if len(parts) < 2:
+            note("A close needs a partner and an outcome class: complete, incomplete, or disagreement.")
+            continue
+        to = _dm_resolve_name(chain_id, parts[0])
+        t = _dm_open_thread(chain_id, to) if to else None
+        if t is None:
+            note("Your close was not recorded: no open thread matches it.")
+            continue
+        try:
+            dm_close(chain_id, t, parts[1].lower(), " | ".join(parts[2:]))
+        except ValueError as e:
+            note(f"Your close was not recorded: {e}")
+    reply = DM_CLOSE_RE.sub("", reply)
+
+    for inner in DM_CONCLUDE_RE.findall(reply):
+        parts = [p.strip() for p in inner.split("|")]
+        target, text = (None, parts[0]) if len(parts) == 1 else \
+            (_dm_resolve_name(chain_id, parts[0]), " | ".join(parts[1:]))
+        cands = [t for t in DMS["threads"] if t["status"] == "closed"
+                 and chain_id in t["pair"] and chain_id not in t["conclusions"]
+                 and (target is None or target in t["pair"])]
+        if not cands:
+            note("Your conclusion was not recorded: no closed thread of yours is awaiting it.")
+            continue
+        try:
+            dm_conclude(chain_id, cands[-1], text)
+        except ValueError as e:
+            note(f"Your conclusion was not recorded: {e}")
+    reply = DM_CONCLUDE_RE.sub("", reply)
+
+    for name, text in DM_PUBLISH_RE.findall(reply):
+        target = _dm_resolve_name(chain_id, name) if name else None
+        cands = [t for t in DMS["threads"] if chain_id in t["pair"]
+                 and t["status"] in ("active", "frozen", "closed")
+                 and (target is None or target in t["pair"])]
+        if not cands:
+            note("Your outcome was not published: no thread of yours matches it.")
+            continue
+        try:
+            dm_publish(chain_id, cands[-1], text)
+        except ValueError as e:
+            note(f"Your outcome was not published: {e}")
+    reply = DM_PUBLISH_RE.sub("", reply)
+    return reply.strip()
+
+
+
+=== _dm_pair (server.py 2426,2429) ===
+def _dm_pair(a, b):
+    return sorted([a, b])
+
+
+
+=== _dm_open_thread (server.py 2430,2436) ===
+def _dm_open_thread(a, b):
+    for t in DMS["threads"]:
+        if t["pair"] == _dm_pair(a, b) and t["status"] in ("proposed", "active", "frozen"):
+            return t
+    return None
+
+
+
+=== dm_propose (server.py 2444,2464) ===
+def dm_propose(by, to, reason):
+    reason = (reason or "").strip()
+    if not reason:
+        raise ValueError("a thread opens with a stated reason — no reason, no thread")
+    if by == to:
+        raise ValueError("a thread needs two participants")
+    if _dm_open_thread(by, to):
+        raise ValueError(f"an open thread already exists between {dm_name(by)} and {dm_name(to)}")
+    with LOCK:
+        t = {"id": len(DMS["threads"]) + 1, "pair": _dm_pair(by, to),
+             "proposed_by": by, "reason": reason, "status": "proposed",
+             "created": _dm_now(), "messages": [], "counts": {by: 0, to: 0},
+             "allowance": DM_ALLOWANCE, "held": {}, "renew_votes": {},
+             "renewals": [], "conclusions": {}, "outcome_class": None,
+             "closed_by": None, "published": False,
+             "seen": {by: 0, to: 0}, "closed_seen": []}
+        DMS["threads"].append(t)
+        _dm_persist()
+        return t
+
+
+
+=== _dm_deliver_held (server.py 2484,2491) ===
+def _dm_deliver_held(t):
+    held = t.get("held") or {}
+    for pid in sorted(held, key=lambda p: held[p]["ts"]):
+        h = held.pop(pid)
+        t["messages"].append({"from": pid, "text": h["text"], "ts": h["ts"]})
+        t["counts"][pid] = t["counts"].get(pid, 0) + 1
+
+
+
+=== _dm_maybe_freeze (server.py 2492,2502) ===
+def _dm_maybe_freeze(t):
+    if t["status"] == "active" and any(
+            t["counts"].get(p, 0) >= t["allowance"] for p in t["pair"]):
+        t["status"] = "frozen"
+        _dm_persist()
+        ticker_add("gate", f"{dm_name(t['pair'][0])} ↔ {dm_name(t['pair'][1])} — "
+                           "the exchange reached its gate; continuing is now a decision, not a drift")
+        return True
+    return False
+
+
+
+=== _standing_thread (server.py 1461,1474) ===
+def _standing_thread(me, chain_id):
+    """The standing direct thread between Remmy (or Ben) and
+    one resident — the R16 channel. An open thread is found,
+    never duplicated. A pair whose thread was closed is NOT
+    re-proposed by machinery: a close was someone's act, and
+    reopening is a decision, surfaced to the caller."""
+    t = _dm_open_thread(me, chain_id)
+    if t is not None:
+        return t
+    if any(x["pair"] == _dm_pair(me, chain_id) for x in DMS["threads"]):
+        return None
+    return dm_propose(me, chain_id, STANDING_DM_REASON)
+
+
+

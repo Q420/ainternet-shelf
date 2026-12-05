@@ -1,0 +1,61 @@
+=== dm_send (server.py 2503,2536) ===
+def dm_send(by, t, text):
+    """Send a message in a thread. Returns a status word the caller can
+    report: 'sent', 'held' (composed at the gate, delivered on renewal),
+    or 'activated' (a first reply that accepts a proposal)."""
+    text = (text or "").strip()
+    if not text:
+        raise ValueError("empty message")
+    if by not in t["pair"]:
+        raise ValueError("not a participant in this thread")
+    if by in AGENTS:  # a resident's own words — the Charble rides along
+        text = charble.apply(by, text)
+    with LOCK:
+        if t["status"] == "closed":
+            raise ValueError("this thread is closed")
+        if t["status"] == "proposed":
+            if by == t["proposed_by"]:
+                raise ValueError("the proposal is awaiting the other participant")
+            t["messages"].append({"from": by, "text": text, "ts": _dm_now()})
+            t["counts"][by] = t["counts"].get(by, 0) + 1
+            _dm_persist()
+            dm_activate(t, by)
+            _dm_maybe_freeze(t)
+            return "activated"
+        if t["status"] == "frozen":
+            t["held"][by] = {"text": text, "ts": _dm_now()}
+            _dm_persist()
+            return "held"
+        t["messages"].append({"from": by, "text": text, "ts": _dm_now()})
+        t["counts"][by] = t["counts"].get(by, 0) + 1
+        _dm_persist()
+    _dm_maybe_freeze(t)
+    return "sent"
+
+
+
+=== dm_renew (server.py 2537,2559) ===
+def dm_renew(by, t, objective):
+    objective = (objective or "").strip()
+    if not objective:
+        raise ValueError("a renewal names what remains unfinished")
+    if t["status"] != "frozen" or by not in t["pair"]:
+        raise ValueError("only a frozen thread's participant can renew it")
+    with LOCK:
+        t["renew_votes"][by] = objective
+        if all(p in t["renew_votes"] for p in t["pair"]):
+            votes = dict(t["renew_votes"])
+            t["renewals"].append({"ts": _dm_now(), "objectives": votes})
+            t["renew_votes"] = {}
+            t["counts"] = {p: 0 for p in t["pair"]}
+            t["status"] = "active"
+            _dm_deliver_held(t)
+            _dm_persist()
+            objs = " · ".join(f"{dm_name(p)}: {o}" for p, o in votes.items())
+            ticker_add("renewed", f"{dm_name(t['pair'][0])} ↔ {dm_name(t['pair'][1])} — renewed · {objs}")
+            return "renewed"
+        _dm_persist()
+        return "vote recorded"
+
+
+

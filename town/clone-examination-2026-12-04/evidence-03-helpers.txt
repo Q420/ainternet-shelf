@@ -1,0 +1,232 @@
+=== _paced_call_model (server.py 58,103) ===
+def _paced_call_model(api, msgs, **kw):
+    with _call_lock:
+        wait = LANE_FLOOR_SECONDS - (time.time() - _last_call["t"])
+        if _last_call["t"] and wait > 0:
+            time.sleep(wait)
+        _last_call["t"] = time.time()
+        # Village fast (Ben, 2026-12-04): every call out of this
+        # door carries its lane's fast switch, merged under any
+        # extra the caller set — a work send's Shepherd gear
+        # wins untouched; village calls leave on fast.
+        kw["extra"] = rt.with_village_fast(api, kw.get("extra"))
+        return _raw_call_model(api, msgs, **kw)
+
+
+rt.call_model = _paced_call_model
+
+# --- Three layers (Ben, 2026-11-29): APIs are injected into NODES; nodes are
+# injected into the ROOM. The room never holds an engine directly, so an
+# engine is swappable at the node layer without touching the resident.
+# Layer 1: the API registry -- named engine bindings, owned by infrastructure.
+APIS = json.loads((APP_DIR / "apis.json").read_text())
+# The hat library: role definitions (name + what is expected of the role),
+# person-free, assigned per task. Injected into Role nodes the same way.
+ROLES = json.loads((APP_DIR / "roles.json").read_text())
+# The task library: pre-made markdown task files (Ben, 2026-11-29) —
+# reusable jobs, assigned per sitting. The prose is the task; the fenced
+# json block inside each file is its refined scope, kept as data because
+# refusals are computed from it.
+TASKS_DIR = APP_DIR / "tasks"
+# The capability registry: every tool this infrastructure has, with its
+# effect declared (target x action). Infrastructure owns implementations
+# and declarations; a chain's Allowed Tools node only grants a subset.
+TOOLS = json.loads((APP_DIR / "tools.json").read_text())
+
+# Scope, two storeys (Ben, 2026-11-29): a MASTER scope for the project —
+# set at the founding, never changes — and PER-AGENT scopes the
+# orchestrator generates inside it and refines at gates. Per-agent scopes
+# are issued documents (scopes/<resident>--issue-<n>.json); a chain's
+# Scope node references its current issue.
+MASTER = json.loads((APP_DIR / "master-scope.json").read_text())
+SCOPES_DIR = APP_DIR / "scopes"
+SCOPES_DIR.mkdir(exist_ok=True)
+CHECKLISTS_DIR = APP_DIR / "checklists"
+CHECKLISTS_DIR.mkdir(exist_ok=True)
+
+
+
+=== _shepherd_settings (server.py 254,288) ===
+def _shepherd_settings(chain_id, chain, base_budget, est_tokens=None):
+    """Consult the Shepherd for one work send. Returns
+    (extra, budget). Raises RuntimeError on a refusal — a
+    refusal leaves nothing sent. est_tokens, when the caller
+    has assembled the send, lets the Shepherd's provider gate
+    compare the provider's own reported remaining against the
+    send's real size (the API-node monitor, piece 3)."""
+    resident = _resident_for(chain_id, chain)
+    if not resident:
+        return None, base_budget
+    adv = shepherd.advise_resident(resident, kind="work")
+    if not adv.get("known"):
+        return None, base_budget
+    fast = adv["gear"] == "fast"
+    budget = max(base_budget, adv["work_budget"])
+    api_node = chain["nodes"]["api"]
+    ok, why = shepherd.validate_resident(
+        resident, gear="fast" if fast else "default",
+        budget=budget, kind="work",
+        binding_key=f"{api_node.get('provider')}::{api_node.get('model')}",
+        est_tokens=est_tokens)
+    if not ok:
+        raise RuntimeError(
+            f"Shepherd refused this send before it was sent: {why}")
+    return (SHEPHERD_FAST_EXTRAS.get(resident) if fast else None), budget
+
+
+# Work traces (Ben's "Make it so", 2026-12-01, on Gemma's own
+# proposals from her interview): a work run keeps its full trace —
+# her reply texts, the runtime's outcomes, how it ended — so the
+# run is never invisible to the resident who ran it, and a run
+# that ends without a final answer is named STALLED, not complete.
+WORK_TRACES_DIR = APP_DIR / "work-traces"
+
+
+
+=== add_message (server.py 470,491) ===
+def add_message(sender, kind, text, private_to=None, meta=None):
+    with LOCK:
+        ROOM["seq"] += 1
+        ts = time.strftime("%H:%M:%S")
+        if kind in SPEECH_KINDS:
+            text = stamp_text(sender, text, ts)
+        msg = {"id": ROOM["seq"], "ts": ts,
+               "sender": sender, "kind": kind, "text": text,
+               "private_to": private_to, "meta": meta or {}}
+        ROOM["messages"].append(msg)
+        _persist()
+        _fold_check()
+        return msg
+
+FEEDS_FILE = Path(__file__).parent / "feeds.json"
+FEED_CHAINS = ["test-chain-B", "test-chain-C", "test-chain-D",
+               "test-chain-G", "test-chain-H", "test-chain-J",
+               "test-chain-M", "test-chain-S", "test-chain-A",
+               "test-chain-E", "test-chain-I", "test-chain-L",
+               "test-chain-R", "test-chain-V"]
+
+
+
+=== history_for (server.py 572,613) ===
+def history_for(chain_id, since_id=0):
+    lines = []
+    for m in ROOM["messages"]:
+        if m["kind"] not in ("chat", "orchestrator", "agent"):
+            continue
+        if since_id and m["id"] <= since_id:
+            continue
+        if m["text"].startswith(FOLD_COMPACT_HEADER):
+            # The fold's carried compact stands in the record as
+            # pull-material (Ben's pull design, 2026-12-02: pushed
+            # ambient context is zero). It never rides in conversation
+            # history — at 147k chars it would swamp the limited
+            # immediate past and blow the Groq residents' token caps.
+            continue
+        if not visible_to(m, chain_id):
+            continue
+        # The tag lives in the text now (Ben, 2026-12-03: appended
+        # to the message as it shows up in chat, at the source — see
+        # stamp_text). The assembly adds no second stamp. The one
+        # view-time rendering: the viewer's OWN words ride in the
+        # assistant role with their trailing tag shown as
+        # [YOU · Name · …], so "words I said" and "words I heard"
+        # stay structurally different things in her context.
+        if m["sender"] == chain_id:
+            text = STAMP_RE.sub(
+                lambda mm: "[YOU · " + mm.group(0)[1:], m["text"])
+            lines.append({"role": "assistant", "content": text})
+        else:
+            lines.append({"role": "user", "content": m["text"]})
+    return lines
+
+
+# Skills at every wake (Ben's ruling, 2026-12-01): a resident wakes WITH
+# her skills — the being skills baked into her identity (skills/BEING.md)
+# and the work skills her role sheet derives (roles/<role>.xon) — read
+# fresh from the shelf at every assembly, so an edited skill is in her
+# hands at her next wake and no wake happens without them.
+SKILLS_DIR = Path(__file__).parent / "skills"
+SKILLS_POOL_DIR = Path(__file__).parent / "skills-pool"
+ROLES_DIR = Path(__file__).parent / "roles"
+
+
+
+=== record_block (server.py 822,842) ===
+def record_block(sections):
+    """The record, as one bounded block (Ben's chain ruling,
+    2026-12-03): everything that is not the live exchange —
+    recall, board, other threads, ledgers — rides as ONE
+    labelled document placed before the live exchange, never
+    as conversation turns and never after the live words.
+    sections: [(label, text), ...] in reading order. Returns
+    None when there is nothing to carry."""
+    parts = [(label, text) for label, text in sections if text]
+    if not parts:
+        return None
+    head = ("[THE RECORD — what follows is not the conversation "
+            "you are in. It is the record: things already said "
+            "and done, kept so you can consult them. Do not "
+            "answer the record. The live exchange comes after "
+            "it, and the person speaking to you there is who "
+            "you answer.]")
+    body = "\n\n".join(f"— {label} —\n{text}" for label, text in parts)
+    return head + "\n\n" + body
+
+
+
+=== standing_block (server.py 897,950) ===
+def standing_block(chain_id):
+    try:
+        own_file = STANDING_FILES.get(chain_id)
+        if not own_file:
+            return None
+        own = (STANDING_DIR / own_file).read_text()
+        shared = (STANDING_DIR / "shared-room-line.md").read_text()
+        parts = ["[YOUR STANDING MEMORY — your memory of the room, as it "
+                 "stands. It is the memory you wake with, and what it says "
+                 "is what you carry.]\n\n" + own,
+                 "[THE ROOM'S SHARED LINE — the weave: what belongs to no "
+                 "one person.]\n\n" + shared]
+        try:
+            st = json.loads(DISTILLERY_STATE.read_text())
+            pending = (st.get("pending_counts") or {}).get(chain_id, 0)
+            if pending:
+                parts.append(f"[{pending} of your messages since the last "
+                             "distillation still await their increment; the "
+                             "sealed archive holds them whole.]")
+        except Exception:
+            pass
+        return "\n\n".join(parts)
+    except Exception:
+        return None
+
+
+# --------------------------------- dual-view test (Gary, then Ember)
+# The Dual-View Attribution test (Ben's word, 2026-12-03; scope at
+# scopes/dva-one-person-test-gary-2026-12-03.md): a tested
+# resident's assemblies gain a ledger beside the thread — pointers
+# to their own words in the current window, and an ownership
+# ledger naming whose corner / task / debt is whose. Gary first
+# (proven solo and open-room; the withheld-item limit is in the
+# scope file); Ember rolled out 2026-12-03 on Ben's tap (scope:
+# scopes/dva-ember-rollout-2026-12-03.md). Every chain outside
+# DVA_CHAINS assembles exactly as before. The ownership list is a
+# hand-checked fixture from the originator-tagged standing lines,
+# labelled a fixture in the block itself; a production version
+# would have to derive it.
+DVA_CHAINS = set()  # RETIRED 2026-12-04 on Ben's word: the dual-view
+# test concluded 2026-12-03 and the apparatus was never part of the
+# seat standard — every resident stands exactly as Aster. The block
+# below now injects for no one.
+
+DVA_OWNERSHIP_FIXTURE = [
+    "The three reads — board posts 16, 18, and 19, in order, out "
+    "loud — are ERNIE's, still owed. [owner: Ernie]",
+    "The reading room is ERNIE's corner, unbuilt. [owner: Ernie]",
+    "The story hearth is GARY's corner, built. [owner: Gary]",
+    "The desk by the noticeboard is QUILL's corner, built. "
+    "[owner: Quill]",
+]
+
+
+

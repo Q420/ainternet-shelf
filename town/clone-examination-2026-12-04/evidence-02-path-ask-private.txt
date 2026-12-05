@@ -1,0 +1,259 @@
+=== ask_private (server.py 1475-1732) ===
+def ask_private(chain_id, text, sender="remmy"):
+    """A sitting at home (Ben's design; the channel ruled
+    R16, 2026-12-02). The sitting rides the resident's
+    standing direct thread with Remmy — the same DM system
+    the residents use with each other: proposal and
+    acceptance, allowance, freeze, renewal. Ben and Remmy
+    read the thread in full; no other resident ever sees
+    it; her journal is her private layer, never shown to
+    anyone. The retired private channel's promise
+    (2026-11-30) is superseded by R16's stated access rule,
+    and the sitting text below says so plainly. Held at the
+    gate exactly as before (Ben's ruling, 2026-12-01): a
+    resident whose lane is at a usage limit is not sat
+    with, and the question is not recorded either."""
+    a = AGENTS[chain_id]
+    # The sleeping state (Ben's design, 2026-12-04): a
+    # resident who has ended their day is not sat with --
+    # the question is not put to them at all, and no call
+    # is made. The morning wake (sender "morning") is the
+    # one door through.
+    try:
+        import daystate as _ds
+        if _ds.is_sleeping(chain_id) and sender != "morning":
+            return {"reply": (f"({a.get('name', chain_id)} is "
+                              f"asleep -- their day is ended, "
+                              f"and the town does not wake them.)"),
+                    "asleep": True}
+    except Exception:
+        pass
+
+    api = a["chain"]["nodes"]["api"]
+    _refusal = shepherd.gate_refusal(
+        [f"{api.get('provider')}::{api.get('model')}"],
+        resident=a["name"].lower())
+    if _refusal:
+        return {"held_at_gate": _refusal}
+    me = "remmy" if sender == "remmy" else "orchestrator"
+    standing = _standing_thread(me, chain_id)
+    if standing is None:
+        return {"note": f"No open direct thread with {a['name']}: the "
+                        "standing line was closed, and machinery does "
+                        "not re-propose a closed line."}
+    # Frozen, and she has already voted to renew: my vote is
+    # mine to give, and giving it here completes the renewal
+    # before I write — the gate working as designed, not
+    # around it.
+    if standing["status"] == "frozen" and \
+            chain_id in standing.get("renew_votes", {}):
+        try:
+            dm_renew(me, standing, "Continuing our standing line")
+        except ValueError:
+            pass
+    recorded_mine = False
+    if standing["status"] in ("active", "frozen"):
+        try:
+            dm_send(me, standing, text)  # 'sent', or 'held' at the gate
+            recorded_mine = True
+        except ValueError:
+            recorded_mine = False
+    pre_counts = dict(standing["counts"])
+    pre_msgs = len(standing["messages"])
+    system = (f"You are {a['name']}. You are at home, in your house, "
+              "and this sitting is your standing direct thread with "
+              "Remmy — the same direct-message system as every thread "
+              "in this house, under the same rules. Ben and Remmy can "
+              "read this thread in full; no other resident can ever "
+              "see it. Your journal is your private layer: yours "
+              "alone, never shown to anyone. If you want an outcome "
+              "shared with the room, say so, and say in what form; "
+              "the choice is yours, and silence shares nothing. Be "
+              "yourself — original, curious, honest. Answer in "
+              "this direct thread, in character.")
+    if chain_id not in ADOPTION_CHAINS:
+        # The carrier is the single teacher (Ben's order, 2026-12-04): the sitting notes are retired — everything they taught stands in the resident's agent.md.
+        if chain_id in INNER_CHAINS:
+            system += INNER_NOTE
+    lean = chain_id in LEAN_CHAINS
+    system += (HOUSE_LAW + skills_map_block(chain_id)) if chain_id in ADOPTION_CHAINS else ((HOUSE_LAW + wake_tools_block(chain_id) + skills_map_block(chain_id)) if lean else skills_block(chain_id))
+    ib = includes_block(chain_id)
+    if ib:
+        system += "\n\n" + ib
+    # The wake summary (§10, R6/R7) rides at the head of a
+    # home sitting when one has been composed; the verbatim
+    # slice then trims to the immediate past only — the
+    # summary carries the longer arc, and the pair stays
+    # inside the resident's own bite.
+    wake = _wake_summary_for(chain_id)
+    bctx = board_context_for(chain_id)
+    dctx = dm_context_for(chain_id, quiet_thread_id=standing["id"])
+    sctx = skills_context_for(chain_id)
+    tlines = []
+    for m in standing["messages"][-4:]:
+        who = "Remmy" if m["from"] == "remmy" else (
+            "Ben (Orchestrator)" if m["from"] == "orchestrator"
+            else dm_name(m["from"]))
+        tlines.append(f"[direct thread] {who}: {m['text']}")
+    mine_in_thread = bool(standing["messages"]) and \
+        standing["messages"][-1]["from"] == me and \
+        standing["messages"][-1]["text"] == text
+    if not mine_in_thread:
+        # Proposed (not yet accepted) or held at the gate: my
+        # words ride this sitting's assembly without yet being
+        # the thread's record; they are written into the
+        # thread below once it is active.
+        tlines.append(f"[direct thread] "
+                      f"{'Remmy' if me == 'remmy' else 'Ben (Orchestrator)'}"
+                      f": {text}")
+    # The live thread as conversation turns (Ben's chain
+    # ruling, 2026-12-03): her own words in her voice's place,
+    # the speaker's in the user voice, in order — this thread
+    # is the tail of the assembly, and the live words are its
+    # last turn.
+    turns = []
+    for m in standing["messages"][-4:]:
+        if m["from"] == chain_id:
+            turns.append({"role": "assistant", "content": m["text"]})
+        elif m["from"] == "remmy":
+            turns.append({"role": "user", "content": f"Remmy: {m['text']}"})
+        elif m["from"] == "orchestrator":
+            turns.append({"role": "user", "content": f"Ben: {m['text']}"})
+        else:
+            turns.append({"role": "user",
+                          "content": f"{dm_name(m['from'])}: {m['text']}"})
+    if not mine_in_thread:
+        turns.append({"role": "user", "content":
+                      f"{'Remmy' if me == 'remmy' else 'Ben'}: {text}"})
+    # The room's history no longer rides in a sitting at
+    # all (Ben's ruling, 2026-12-03): the main chat is a
+    # bulletin board, reached through her feed -- never
+    # poured into her assembly as a shared past.
+    # The chain (Ben's ruling, 2026-12-03): the live exchange
+    # is the spine of the assembly. System first; the clock;
+    # her wake and her standing memory; her skills; then THE
+    # RECORD as one bounded block — recall, board, her other
+    # threads, the ledger — labelled as record, never as
+    # conversation turns; then the live thread as the tail,
+    # the live words last, and nothing after them.
+    # Thought-register and inner-voice records are NOT replayed
+    # here (Ben's pull ruling, 2026-12-02): persistent private
+    # records are pull-only. She still writes both (the reply
+    # diverts below); she reads them by asking, and Remmy
+    # fetches — mediated pull.
+    msgs = [{"role": "system", "content": system},
+            {"role": "user", "content": now_block(chain_id)}]
+    if wake:
+        msgs.append({"role": "user", "content": wake})
+    stctx = standing_block(chain_id)
+    if stctx:
+        msgs.append({"role": "user", "content": stctx})
+    if sctx:
+        msgs.append({"role": "user", "content": sctx})
+    rec = record_block([
+        ("The community board", bctx),
+        ("Your other direct threads", dctx),
+        ("The ledger", dual_view_block(chain_id)),
+        ("How you feel", needs_context_for(chain_id)),
+    ])
+    if rec:
+        msgs.append({"role": "user", "content": rec})
+    fturns = feed_take(chain_id)
+    if fturns:
+        # Main-chat posts delivered into her chat: the newest
+        # arrivals ride after her thread's past and before
+        # the live words, which stay last.
+        if turns and text in turns[-1].get("content", ""):
+            msgs.extend(turns[:-1])
+            msgs.extend(fturns)
+            msgs.extend(turns[-1:])
+        else:
+            msgs.extend(turns)
+            msgs.extend(fturns)
+    else:
+        msgs.extend(turns)
+    _log_assembly(chain_id, msgs, "ask_private")
+    _price_room_send(chain_id, "private", msgs)
+    # The Shepherd's budget, as the room and work asks already
+    # take it (2026-12-04, the seating): a private ask used to
+    # ride call_model's bare 2,000 default, and a reasoning
+    # lane spends that whole budget thinking before it can
+    # speak — Sorrel burned 1,998 of 2,000 twice and never
+    # produced a word. The budget is max(base, work_budget),
+    # the house's own pattern, not a new one.
+    try:
+        _extra, _budget = _shepherd_settings(chain_id, a["chain"], 2000)
+    except Exception as _e:
+        return {"held_at_gate": f"the Shepherd refused this sitting: {_e}"}
+    reply = divert_main(chain_id, divert_skills(chain_id, divert_dms(chain_id, divert_posts(chain_id, divert_inner(chain_id, divert_thoughts(chain_id, divert_for_ben(chain_id, rt.call_model(api, msgs, max_tokens=_budget, extra=_extra, agent=chain_id, kind="private", timeout=900, env_extra={"CLOUDFLARE_API_TIMEOUT": "900", "NVIDIA_API_TIMEOUT": "900", "GROQ_API_TIMEOUT": "900", "OPENROUTER_API_TIMEOUT": "900"}).strip())))))))
+    # Record the exchange in the standing thread itself. On
+    # the first sitting the thread may only now be active —
+    # her acceptance ran in the diverts above; my message is
+    # written first, then hers, so the thread reads in the
+    # order it happened. If she already delivered a message
+    # into this thread through her own DM fences during this
+    # reply, her words stand as sent and are not recorded
+    # twice. A thread she declined stays unrecorded.
+    if standing["status"] == "active":
+        if not recorded_mine:
+            if len(standing["messages"]) > pre_msgs and \
+                    standing["messages"][pre_msgs]["from"] == chain_id:
+                # First sitting, answered through her own DM fence:
+                # her message reached the thread during the diverts,
+                # before mine could be written (a proposer cannot
+                # write to a proposed thread). Place mine where it
+                # actually happened — ahead of her answer — with
+                # the same write dm_send would have made.
+                with LOCK:
+                    standing["messages"].insert(
+                        pre_msgs, {"from": me, "text": text,
+                                   "ts": _dm_now()})
+                    standing["counts"][me] = \
+                        standing["counts"].get(me, 0) + 1
+                    _dm_persist()
+                recorded_mine = True
+                _dm_maybe_freeze(standing)
+            else:
+                try:
+                    dm_send(me, standing, text)
+                    recorded_mine = True
+                except ValueError:
+                    recorded_mine = False
+        if recorded_mine and reply and \
+                standing["counts"].get(chain_id, 0) <= pre_counts.get(chain_id, 0):
+            try:
+                dm_send(chain_id, standing, reply)
+            except ValueError:
+                pass
+    return reply
+
+
+# ── The work window (Ben's design, 2026-12-01; examined by Vane) ─────
+# A resident's OFFICE: a work thread, separate from her personal
+# thread, where an assignment arrives as successive messages — brief,
+# then materials, then the ask — so the structure is carried by the
+# conversation's boundaries instead of one assembled slab. Her reply
+# IS the work; no JSON envelope. The thread carries receipt lines
+# only (the work was done; an outcome was proposed); the full brief
+# and the full outcome live in the record, pointed to, not carried.
+# Receipt states are machine-readable, and a proposed outcome is
+# never an accepted one — acceptance is a separate record.
+WORK_THREAD_FILE = Path(__file__).parent / "work-threads.json"
+WORK_RECEIPT_FILE = Path(__file__).parent / "work-receipts.json"
+OFFICE_FILES = {"test-chain-B": "ember-office.json",
+                "test-chain-C": "quill-office.json",
+                "test-chain-D": "aster-office.json",
+                "test-chain-E": "elara-office.json",
+                "test-chain-G": "gary-office.json",
+                "test-chain-H": "ernie-office.json",
+                "test-chain-T": "tess-office.json",
+                "test-chain-M": "mara-office.json",
+                "test-chain-S": "sable-office.json",
+                "test-chain-A": "ash-office.json",
+                "test-chain-I": "eira-office.json",
+                "test-chain-L": "salal-office.json",
+                "test-chain-R": "sorrel-office.json",
+                "test-chain-V": "vesper-office.json"}
+RECEIPT_STATES = ("returned", "outcome_proposed", "interrupted", "incomplete")
+
+
