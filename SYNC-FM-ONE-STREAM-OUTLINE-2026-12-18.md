@@ -15,7 +15,9 @@ A topic is a source of eligible material feeding the one stream — never a stre
 
 ## 3 · Blocks of ten — the feeding unit
 
-Blocks stay, as how topics feed the stream, under the Topic Plan §4 law: production fills one topic's block at a time in rotation order and stays one block ahead; a block joins the rotation only when full; an unfinished block is passed over and rejoins when full; a topic that cannot fill its block never blocks the others (the dry-mark correction from the 3.6 build stands). Playback plays blocks in rotation order.
+Blocks stay, as how topics feed the stream, under the Topic Plan §4 law: production fills one topic's block at a time in rotation order and stays one block ahead; a topic that cannot fill its block never blocks the others (the dry-mark correction from the 3.6 build stands). Playback plays blocks in rotation order.
+
+**Amendment (Ben's rulings, 2026-12-18 18:45, scoped in the 3.8 scope):** the full-ten gate is old machinery and is removed — **a block plays unfilled**, at whatever it holds, because by the time the speaker is done with it the next block will be complete; only an empty block is passed over. Production never writes more than **ten writes per block**. The refill law below stands as behaviour; its reach-ten gate falls with the rest.
 
 **The steer and the rotation:** a steer re-anchors the rotation. The current story finishes → the directed topic's block plays → the rotation **resumes from that directed block**, continuing in order from there (Ben, 2026-12-18 18:17: "it resumes from that new directed block").
 
