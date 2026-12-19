@@ -75,10 +75,19 @@ dispatch:
   fp16; the Galaxy S20 FE 5G (Snapdragon 865) has
   both. Gradium's Android example runs RAYON_NUM_
   THREADS=2 — the station's own thread discipline.
-- Integration shape: a small hand-written JNI shim
-  over ptts.h inside our hand-built pipeline
-  (aapt2 → javac → d8 → zipalign → apksigner). Not
-  their Kotlin/JNA wrapper; no Gradle.
+- Integration shape: TO BE SETTLED BY EVALUATION
+  (Ben's amendment, 2026-12-19 15:38): Gradium
+  supplies a Kotlin/JNA integration wrapper — it is
+  assessed FIRST, before any hand-written bridge is
+  manufactured. The smallest working route wins,
+  theirs or ours; the decision and its evidence are
+  recorded in the build report. (The weighing
+  includes what their wrapper drags into a
+  hand-built, no-Gradle pipeline against what a
+  small JNI shim over ptts.h costs to write and
+  carry.) Either way the result lands inside our
+  pipeline (aapt2 → javac → d8 → zipalign →
+  apksigner).
 - Toolchain: Rust, cargo-ndk, Android NDK install
   under ~/workspace/toolchain/. Reachability probed:
   rust-lang, Google, PyPI, HF, GitHub all answer.
@@ -122,6 +131,26 @@ blocks, BlockStore, fill runs, Writer, Scout, Topics.
 
 ## §4 · The plan, in order
 
+Pre-build (Ben's four, 2026-12-19 15:38 — nothing is
+built until these stand):
+- P1 · Repository inspection: our existing Android
+  build and audio architecture, read and understood
+  (the seam, playItem, the buffer, the drawer).
+- P2 · Upstream inspection: the exact Phonon version
+  pinned, its native dependencies, and the Android
+  integration Gradium supplies — wrapper included.
+- P3 · Integration plan: the smallest route from
+  Java → Phonon → PCM → sync fm's existing audio
+  output, written down before code.
+- P4 · Acceptance criteria: §6 of this paper.
+
+Guardrails (Ben, same message): no UI redesign (the
+drawer change is limited to the VOICE section naming
+the new engine and voice — labelling, not design);
+no unrelated optimization; no premature NPU work —
+the CPU route only.
+
+Build:
 - S1 · Toolchain: install Rust + cargo-ndk + Android
   NDK under ~/workspace/toolchain/. Check: versions
   recorded; nothing system-wide.
@@ -134,11 +163,12 @@ blocks, BlockStore, fill runs, Writer, Scout, Topics.
   and report the wall; no substitute engine, no fake.
   Check: a .wav from the compiled runtime + the .so
   present and sized.
-- S3 · The seam: JNI shim + PhononVoice behind the
-  existing interface; whole-segment renders. Check:
-  bench harness renders a known sentence (incl. a
-  bare year and a quantity) to plausible-duration
-  24 kHz PCM.
+- S3 · The seam: the route P3 chose (their wrapper,
+  or the JNI shim if the wrapper fails evaluation) +
+  PhononVoice behind the existing interface;
+  whole-segment renders. Check: bench harness
+  renders a known sentence (incl. a bare year and a
+  quantity) to plausible-duration 24 kHz PCM.
 - S4 · Integration: base tree syncfm-53 → syncfm-60;
   Kokoro out per §3; drawer VOICE section rebuilt to
   speak Phonon (drawer is Remmy's-own-hands territory:
@@ -168,6 +198,12 @@ component names fully qualified, always.
 
 ## §6 · Acceptance (Ben's terms, on his phone)
 
+- THE MILESTONE (Ben, 2026-12-19 15:38): "a
+  successful compilation isn't a successful marriage.
+  We need to hear Phonon speaking through Sync FM."
+  A library-side render, however clean, does not
+  pass this build; Phonon heard through the
+  station's own audio output does.
 - Press play: the station speaks in Harper's voice —
   a person, not a terminal.
 - No Kokoro anywhere: not in the drawer, not in the
@@ -212,6 +248,10 @@ in flight is touched.
   2026-12-19 15:35 (tap + "Approve the source build")
   — stands, and is consumed by plan step S2 when the
   build runs under this paper.
-- THIS PAPER: awaiting Ben's examination and word.
-  No build starts without it (§2.1: paper first,
-  then code).
+- THIS PAPER: examined and amended by Ben,
+  2026-12-19 15:38 — the wrapper-first evaluation
+  (§2), the four pre-build items and the guardrails
+  (§4), and the marriage milestone (§6) are his
+  amendments, folded in the same hour. His message
+  closes "Then build": the build runs under this
+  amended paper.
