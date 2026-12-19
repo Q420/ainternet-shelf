@@ -17,7 +17,9 @@ A topic is a source of eligible material feeding the one stream — never a stre
 
 Blocks stay, as how topics feed the stream, under the Topic Plan §4 law: production fills one topic's block at a time in rotation order and stays one block ahead; a block joins the rotation only when full; an unfinished block is passed over and rejoins when full; a topic that cannot fill its block never blocks the others (the dry-mark correction from the 3.6 build stands). Playback plays blocks in rotation order.
 
-**The steer and the rotation:** a steer re-anchors the rotation. The current story finishes → the directed topic's block plays → the rotation **resumes from that directed block**, continuing in order from there (Ben, 2026-12-18 18:17: "it resumes from that new directed block"). A block interrupted by a steer keeps its unplayed stories and completes them when its turn comes around again.
+**The steer and the rotation:** a steer re-anchors the rotation. The current story finishes → the directed topic's block plays → the rotation **resumes from that directed block**, continuing in order from there (Ben, 2026-12-18 18:17: "it resumes from that new directed block").
+
+**The interrupted block (Ben's ruling, 2026-12-18 18:20 — this replaces the outline's first-draft reading):** a block interrupted by a steer keeps its unplayed stories — switch away during the third of ten and the seven remaining stay in the block — and production **refills it to a full ten with fresh, unread stories** before it can rejoin the rotation. When its turn comes it plays as a whole block of ten: as far as the listener is concerned, a brand new block.
 
 ## 4 · What this removes
 
