@@ -30,11 +30,14 @@ line also frees a row of face height — see §5.
 Read from the 6.9 code: SETUP and SKIP are bordered
 buttons; STOP is a bare text label — no border, no
 background, no height. That is why it doesn't feel like
-a button: it isn't one. In 6.10 STOP gets the real
-button chrome — bordered, filled, standing at the
-controls row's full height (48dp, a thumb's height) —
-and the row stands one height for all three controls.
-Its action does not change: STOP is still the full stop,
+a button: it isn't one. In 6.10 STOP is built exactly
+as the other two are built — the same button chrome,
+the same size, one of three identical controls in the
+row (Ben's correction, 23:00: "Make the button
+identical to skip and stop I mean whatever the other
+two buttons are" — the other two being SETUP and SKIP;
+no special emphasis, no different treatment). Its
+action does not change: STOP is still the full stop,
 the power law, all processes down.
 
 ## 3 · The categories become thumb-sized
