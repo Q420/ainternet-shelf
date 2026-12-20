@@ -234,3 +234,45 @@ standing + payload present → both lanes keyed after
 first start, paired by name; keys standing → payload
 does not overwrite; payload absent → behaviour exactly
 6.3's. Nothing else in §§2–3 changes.
+
+## Amendment 2 — 2026-12-19 17:51 MST, Ben's words
+
+"Same with the voices they can all be in there. I don't
+need to tap it to download it maybe." — and the goal it
+serves, in his words: "Then I can literally just open up
+the app and press play I don't need to spend the first
+two minutes setting it up."
+
+All 32 roster voice files ride inside the build as
+embedded payload (32 x 256,136 B = ~8.2 MB), adopted
+into the voice store from the asset on pick — copy
+replaces download; the pick is instant and offline.
+The drawer's per-voice standing words follow the fact:
+roster voices stand ready; there is no tap-to-download
+state for them in this build line. The 6.3 fetch
+machinery stays as the fallback if an asset is ever
+missing; it simply never triggers while assets stand.
+
+Folded in by Remmy as the completion of the stated
+goal, named as hers and strikable on Ben's word: the
+Phonon model essentials (65,307,225 B — config,
+tokenizer, model.q8.gguf, default voice) ride inside
+too, copied to the model folder at first start when
+absent. Without them, "just press play" is not
+literally true — a first-open download still stands
+between Ben and the speaker. With them, nothing
+downloads at all. The build grows to ~82 MB; that is
+the whole cost, stated.
+
+With Amendment 1 (keys in), §3 (topics in the live
+home), and this amendment, the delivered station is
+self-contained: install, open, press play. §5's
+playground setup shrinks to install + play by the
+same stroke.
+
+One bench joins §6: **SelfContainedBench** — all 32
+assets present, byte-exact sizes, names matching the
+roster IDs; a pick with no network lands the voice
+file in the store byte-identical to its asset; the
+essentials stand in the model folder after first
+start with no download attempted; Harper instant.
