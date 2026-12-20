@@ -39,4 +39,16 @@ Not a fix. Not the template rebuild — that stays parked behind this evidence, 
 
 ---
 
-*End of paper. The governing texts are Alex's two letters of 2026-12-19 and Ben's final scope for 6.6, both on the shelf. Anything in the build that cannot be traced to §2 of this paper does not belong in it.*
+## Amendment — Alex's implementation cautions (2026-12-19, his review of this paper; paper accepted as written)
+
+1. **Instrumentation must not alter timing or control flow materially** — especially around asynchronous provider calls.
+2. **Provider diagnostics remain metadata-only** — no response bodies, no credentials, no accidental prompt leakage.
+3. **The lost-story counter observes, never intervenes** — do not change when markTold happens or when blocks are offered.
+
+And the stage table must distinguish six outcomes, not five: nothing gathered · everything rejected as already told · nothing returned by the Writer lanes · Writer produced text but produceOne discarded it · text produced but block insertion failed · **everything succeeded but speech never started.** Alex's closing line governs the run: "We don't need another clever explanation for WRITER WAITING. We need the first actual record of what happened between pressing Play and the empty room."
+
+**Build authorised:** Ben, 2026-12-19 20:58 MST — "Hilarious proceed." (the second tap).
+
+---
+
+*End of paper. The governing texts are Alex's letters of 2026-12-19 and Ben's final scope for 6.6, both on the shelf. Anything in the build that cannot be traced to §2 of this paper does not belong in it.*
