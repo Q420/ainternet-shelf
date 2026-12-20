@@ -1,5 +1,10 @@
 # sync fm 6.10 — scope (2026-12-19, Ben's words 22:58–22:59)
 
+Ben's name for this build: **the facelift** — "the
+cleanup on the front page that we just discussed"
+(23:01). No visual redesign is in this scope; the four
+items below are the whole of it.
+
 Ben, on the steady 6.9 model, in his own words: "remove
 anything from the setup page that was old mechanics you
 know what I mean. Uh let's get rid of the uh diagnostics
