@@ -204,3 +204,33 @@ the trade flag: the owed Technical Breakdown edition
 What it closes if it proves: the restart case, and the
 topics debt from 6.2 — the two open charges against the
 station as she stands.
+
+## Amendment — 2026-12-19 17:50 MST, Ben's words
+
+"Or how about this ship it to me with the keys already in
+it."
+
+The delivered build carries Ben's lane keys inside it,
+taken from the keys file he uploaded for this purpose
+(2026-12-19 17:42). Mechanism, smallest shape: the keys
+file's content rides in the build as an embedded payload;
+at first start, if no keys stand, the app runs the same
+parse it already runs on a linked file and adopts the
+result. Keys already standing are never overwritten by
+the payload. Effect: the file-picker linking leg of the
+setup pilgrimage is gone — a fresh install opens keyed.
+
+Consequences, named: (1) §5's setup step 1 loses its
+linking leg, in the playground and on Ben's phone alike.
+(2) A keys-in APK is a FOR-BEN-ONLY file — never shared,
+never posted, never the sellable build; the product line
+ships without keys, customers bring their own. (3) Key
+values never appear in the build report, the benches'
+output, or any log — presence and lane pairing only, the
+diagnostic's own discipline.
+
+One bench joins §6: **EmbeddedKeysBench** — no keys
+standing + payload present → both lanes keyed after
+first start, paired by name; keys standing → payload
+does not overwrite; payload absent → behaviour exactly
+6.3's. Nothing else in §§2–3 changes.
