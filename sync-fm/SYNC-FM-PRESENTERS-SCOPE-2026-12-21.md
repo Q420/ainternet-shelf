@@ -254,13 +254,23 @@ no taller.
 
 ## Open questions, named honestly
 
-- **Casting the seven from the 32.** The voice-picking
-  session is owed: seven characters, 32 in-APK voices.
-  Harper's name already stands as the floor voice. And
-  **Ben currently runs Preston as host while the
-  document's night host is Trevor** — whether Preston is
-  Trevor's voice, or the running host stands apart from
-  the cast, is Ben's to settle, at or before the tap.
+- **Casting — SETTLED by Ben's ruling, 2026-12-21
+  16:33: "The name of the cast members coincide with
+  their voice."** Each cast member is voiced by the
+  Phonon voice of the same name — Harper by Harper,
+  Trevor by Trevor, and so on through the seven.
+  Verified against the shipped roster (PhononVoices
+  in the 6.20 tree): all seven names stand as voices
+  in the build. No voice-picking session is owed —
+  Ben, same minute: "Voice picking is already done."
+  The Preston question dissolves with it: the night
+  host is Trevor, voiced by Trevor. Preston stands in
+  the roster as a voice, uncast — he is not a cast
+  member, and the host Ben has been running by hand
+  is superseded by the cast when the cast builds.
+  Harper's standing as the floor voice is untouched:
+  she is both floor and day host, as the document
+  has her.
 - **Shaping is per-voice.** The experiment's last word:
   the same punctuation buys a different performance from
   Harper than from Preston. Casting and delivery will have
