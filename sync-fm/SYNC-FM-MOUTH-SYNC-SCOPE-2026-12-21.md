@@ -111,13 +111,20 @@ untouched.
 
 ## Queue position
 
-Behind the queue-retention build, per the order as
-Ben has set it — Build A (landed), retention,
-Daylight encoding — with this correction standing
-after retention and before the encoding, unless
-Ben moves it. It is small, and it is a face matter:
-when it builds, it builds alone, so his eyes get a
-clean verdict.
+As first written, this correction stood behind the
+queue-retention build and was to build alone.
+**Ben amended that the same day (2026-12-21 14:28):**
+"Can we conclude that with the other build that's
+going to happen since this is a pretty small build?"
+— it folds into the retention build. One tree, one
+delivery, one install; the two acceptances stay
+separate and clean (the queue surviving stop is
+proven by the count resuming; the mouth is proven
+by the music test), so folding costs the verdicts
+nothing. This follows Ben's standing efficiency
+ruling of 2026-12-20: fold changes into a running
+build rather than spawning separate builds where
+possible.
 
 ## Acceptance, in Ben's terms
 
