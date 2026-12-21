@@ -18,11 +18,15 @@ lasts as long as its slot says.**
 
 ## The trade, named before anything else
 
-This build steps in front of **Build A — SCOUT ASKS**
-(the methods programme's first build) in the queue.
-Ben called the day edition forward; Build A waits,
-unharmed, and takes the next build number after this
-one. Nothing else on the road moves.
+As first written, this build stepped in front of
+**Build A — SCOUT ASKS** (the methods programme's
+first build) in the queue. **Ben amended that the
+same day (2026-12-21 13:47): "Maybe we should build
+it in order so we don't run into issues."** The order
+stands as the programme paper set it: Build A first,
+this encoding build after it. The paper is unchanged
+in every other particular; only its queue position
+moved, at Ben's word.
 
 ## Leg 1 — the 24-hour clock
 
