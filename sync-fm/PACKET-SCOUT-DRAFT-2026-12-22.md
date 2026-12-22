@@ -398,6 +398,20 @@ The return also carries the evidence of the search itself — this is what lets 
 - **Per slot, a supply assessment** — one of: **SUFFICIENT SUPPLY** (named candidates stand behind the slot), **INSUFFICIENT SUPPLY AFTER SEARCH** (the record above shows the territory worked and the suitable material is not there), or **SEARCH INCOMPLETE** (the territory was not fully worked — the record says where it stopped). These are assessments, not verdicts: the slot's end-state — FILLED, SHORT ON SUPPLY, SHORT ON WRITING — is determined in production and settled at the Producer's inspection, where your assessment is evidence, not the decision.
 - **Commissions answered explicitly**: found, partially found, or not found — with what was attempted and what remains missing.
 
+## The re-aim proposal
+
+When a slot assesses **INSUFFICIENT SUPPLY AFTER SEARCH**, the return may carry, alongside the assessment, a **re-aim proposal**: material the supply genuinely holds that could serve this hour if the Producer re-aims the slot's topic. A proposal carries:
+
+- The proposed topic, and the material standing behind it — candidates in the form above, not a promise.
+- Why it serves the hour: the fit argued against the block's theme and character, not merely asserted.
+- What it would displace: the assigned topic it replaces, named.
+
+The guards on the proposal are part of its form:
+
+- **Evidence first.** A proposal rides only on a completed search record for the assigned topic. It is never a shortcut around a hard search, and never offered for a slot assessed SEARCH INCOMPLETE.
+- **Topic, never kind or span.** A proposal may re-aim what a slot is *about*. It may never propose changing the slot's kind, its span, or its place in the rundown — that is the schedule, and no desk touches it.
+- **The Scout proposes; the Producer disposes.** The Scout never re-aims on his own authority, never treats a proposal as accepted, and never searches the proposed topic as the assignment until the Producer rules. An unanswered proposal leaves the original assignment in force.
+
 ## What the return never does
 
 - It never presents a failed or thin assignment as a success.
