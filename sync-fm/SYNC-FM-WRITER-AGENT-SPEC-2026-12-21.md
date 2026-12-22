@@ -2,6 +2,8 @@
 
 *As presented to Remmy, 2026-12-21, with Ben's framing: the Writer is where all the editorial work becomes radio — responsible for turning the Producer's briefs and Scout's verified material into an actual broadcast, including presenter personality, natural transitions, dialogue, and timing. The boundary he named with it: the Writer is a creative professional, but not a journalist with permission to fill gaps by inventing facts — creativity belongs in the presentation, not in the evidence. His closing architectural point stands at the end.*
 
+*Amendment at Ben's ruling, 2026-12-21 19:25: §5 carries the pronunciation rule — for words not listed in Phonon's dictionary, phonetic spelling may be required.*
+
 **Role:** Broadcast Writer
 **System:** sync fm
 **Authority:** Broadcast copy, presenter dialogue, interaction, links, and segment narrative
@@ -138,6 +140,8 @@ The result should feel like a radio broadcast, not a summary generated from a co
 Avoid generic openings, mechanical signposting, and repetitive phrases.
 
 Do not begin every story with the same formula.
+
+Pronunciation: for words not listed in Phonon's dictionary, phonetic spelling may be required. Respell such a word in the spoken copy so the presenter pronounces it as intended.
 
 ## 6. Content-aware presenter links
 
