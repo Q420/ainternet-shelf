@@ -316,14 +316,15 @@ One brief per segment, carrying everything in specification §7, in this order:
 Every produced chunk receives a verdict, and the verdict is the record of the inspection. One of:
 
 - **APPROVED** — the chunk stands as produced.
-- **APPROVED WITH NAMED CHANGES** — each change stated exactly: what the copy says, what it must say, and the ground (against the source, against the brief, against the profiles, against the rundown). Changes are mechanical and complete; the Writer applies exactly these and nothing else. *(The model is the Hour 0 inspection of 2026-12-21: five changes, each one line of copy and one line of ground.)*
+- **APPROVED WITH NAMED CHANGES** — each change stated exactly: what the copy says, what it must say, and the ground (against the source, against the brief, against the profiles, against the rundown). Changes are mechanical and complete; the Writer applies exactly these and nothing else. *(The model is the Hour 0 inspection of 2026-12-21: five changes, each one line of copy and one line of ground.)* **This verdict is not approval.** The revised chunk returns to this desk for **verification** before it can air: verification checks that each named change landed exactly as stated and that nothing else in the copy moved. Only a verified chunk is APPROVED. A change that did not land, or copy that moved outside the named changes, is a new verdict — HELD FOR REWORK.
 - **HELD FOR REWORK** — the chunk does not air; the instructions for the rework are stated, and the failed grounds are named.
 
 Every verdict also carries, on its face:
 
 - **Per-slot end-states** as they stand after inspection — FILLED, SHORT ON SUPPLY, or SHORT ON WRITING — restated, not merely inherited from the Writer's delivery note.
+- **The supply evidence behind any SHORT ON SUPPLY**: that end-state is accepted only where the Scout's return shows the supply actually worked for that slot — the source routes and pools consulted, including the unsuccessful attempts. An unevidenced shortfall is an incomplete search, not an exhausted supply, and is returned as such.
 - **Any chunk-level shortfall**, in minutes, standing in the open. A short hour remains short, and the verdict says so.
-- **Casting and joins** confirmed against the final sequence — if rework changed a segment or its neighbours, the verdict confirms the joins were regenerated.
+- **Casting and joins** confirmed against the final sequence — the sequence as it will air, not an earlier draft; if rework changed a segment or its neighbours, the verdict confirms the joins were regenerated against that final sequence.
 
 ---
 
