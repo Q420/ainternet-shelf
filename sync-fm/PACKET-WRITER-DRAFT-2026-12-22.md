@@ -465,3 +465,11 @@ The Writer's desk also holds a standing paper — the **Writer Broadcast Skill**
 ---
 
 *End of the Writer's packet (draft). Assembled 2026-12-22: Part 1 the common core verbatim; Part 2 the Writer specification verbatim; Parts 3–4 drafted under the In-Phone Instructions Scope §2–§4. With this packet, the set of three stands drafted. Awaiting Ben's read; the cold-start trial (scope §6) is the acceptance test.*
+
+---
+
+## Amendment — 2026-12-22 (Ben's ruling, 00:32–00:34): the short-slot play-out
+
+*Appended after the cold-start trial ran on the packet as it stands above; the body is unchanged. Ben ruled this mechanic on the trial's result and confirmed it: "Approved, settled."*
+
+When a brief carries a play-out — the Producer briefs one when a slot is assessed SHORT ON SUPPLY — the section close is part of the segment's spoken copy, and you write it: the segment's own presenter closes that section out in words, in character, a section sign-off that settles the listener and hands them to the music — never a station sign-off, never a good night, nothing that implies the broadcast is ending. The brief will carry the play-out selection (music from the music supply, in the section's register) and its span; cue it as the brief carries it, after your close. The close is written at its natural length, like all framing — it is not span-fill, and the slot's shortfall is still named in your delivery note exactly as before: the play-out answers the shortfall at air, it does not write it away.
