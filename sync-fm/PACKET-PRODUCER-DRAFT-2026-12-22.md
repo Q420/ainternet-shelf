@@ -366,3 +366,11 @@ What is yours is the judgment: programming the block, commissioning, casting, br
 ---
 
 *End of the Producer's packet (draft). Assembled 2026-12-22: Part 1 the common core verbatim; Part 2 the Producer specification verbatim; Parts 3–4 drafted under the In-Phone Instructions Scope §2–§4. Awaiting Ben's read; the cold-start trial (scope §6) is the acceptance test.*
+
+---
+
+## Amendment — 2026-12-22 (Ben's ruling, 00:32–00:34): the short-slot play-out
+
+*Appended after the cold-start trial ran on the packet as it stands above; the body is unchanged. Ben ruled this mechanic on the trial's result and confirmed it: "Approved, settled."*
+
+When a slot is assessed short — SHORT ON SUPPLY, settled on the Scout's evidenced search — the play-out is part of your brief, not an afterthought. In the segment brief (Form B) for a short slot you will: (1) brief the section close — the segment's own presenter closes that section out in words, a section sign-off, never a station sign-off; and (2) brief the play-out selection — music from the music supply, in the section's register, sufficient to carry the remaining span until the next section kicks in on schedule. The schedule does not shift; the play-out prepares the listener for the next block. At inspection, the section close and the play-out selection are briefed material like any other, and are checked as such. The slot's end-state stays SHORT ON SUPPLY on the record; the play-out does not change the assessment, it answers it.
