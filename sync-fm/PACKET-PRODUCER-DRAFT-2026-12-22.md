@@ -322,7 +322,7 @@ Every produced chunk receives a verdict, and the verdict is the record of the in
 Every verdict also carries, on its face:
 
 - **Per-slot end-states** as they stand after inspection — FILLED, SHORT ON SUPPLY, or SHORT ON WRITING — restated, not merely inherited from the Writer's delivery note.
-- **The supply evidence behind any SHORT ON SUPPLY**: that end-state is accepted only where the Scout's return shows the supply actually worked for that slot — the source routes and pools consulted, including the unsuccessful attempts. An unevidenced shortfall is an incomplete search, not an exhausted supply, and is returned as such.
+- **The supply evidence behind any SHORT ON SUPPLY**: that end-state is accepted only where the Scout's return assesses the slot **INSUFFICIENT SUPPLY AFTER SEARCH** and its search record shows the supply actually worked — the source routes and pools consulted, the coverage accounted per slot, the unsuccessful attempts included. A return assessed **SEARCH INCOMPLETE** cannot ground a SHORT ON SUPPLY verdict; the search goes back, or the shortfall stands recorded as an incomplete search, which is a different fact.
 - **Any chunk-level shortfall**, in minutes, standing in the open. A short hour remains short, and the verdict says so.
 - **Casting and joins** confirmed against the final sequence — the sequence as it will air, not an earlier draft; if rework changed a segment or its neighbours, the verdict confirms the joins were regenerated against that final sequence.
 
