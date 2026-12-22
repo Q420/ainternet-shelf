@@ -1,0 +1,208 @@
+# SYNC FM — THE MACHINERY DOCUMENT (Stage 1c)
+
+*Ben's direction, 2026-12-21 17:28: "Create a document that shows every little piece of moving machinery that's needed to create this app the way we need it. Every little tiny thing needs to be documented — what's moving, where it moves, how it moves, how long it moves. Everything. And then we build."*
+
+*This is the INTENDED machine, part by part, drawn from the record — the Breakdown (BREAKDOWN-2026-12-20), the scope papers, and the Compilation (BENS-COMPILED-SUGGESTIONS.md). Every part is answered on Ben's four questions: WHAT'S MOVING / WHERE IT MOVES / HOW IT MOVES / HOW LONG IT MOVES. Where the record does not settle a part's motion, the part is marked UNSETTLED — a decision awaiting Ben — and no motion is improvised for it. This document is the rebuild's spec: if Ben rules the rebuild, the build builds to this document and nothing else.*
+
+*Standard for every part: the BEING, not the working (Ben, 2026-12-21 17:30). A part that moves correctly but does not serve the hosted, cast-driven broadcast is a failed part.*
+
+---
+
+## A. The clock and the schedule
+
+### A1. The 24-hour programme clock
+- WHAT'S MOVING: The station's position in a 24-hour clock of named, themed blocks (chunks), in two editions.
+- WHERE IT MOVES: Overnight Edition, midnight–noon ("The Night Shift"); The Daylight Hours, noon–midnight. The block the listener is in is selected by the hour of the day, modulo 24 — no wrap of one edition over the other half (6.20 leg 1, built).
+- HOW IT MOVES: The block in force drives everything downstream: what is gathered, what is produced, who hosts. Production works one block ahead of the block on air (Scout one chunk ahead, settled).
+- HOW LONG IT MOVES: Continuously, 24/7. No "good night" ever — greeting at switch-on only. The station never stops except when the listener turns it off, and turning it off shuts down the whole newsroom.
+
+### A2. The rundown (schedule data)
+- WHAT'S MOVING: Per chunk: named slots of kinds NEWS, STORY, VIDEO, MUSIC, PRESENTER, each with its minute position and brief; the hour's host and standing cast (Presenters scope: "the rundown casts the hour").
+- WHERE IT MOVES: From the schedule data into production, one chunk ahead of air.
+- HOW IT MOVES: Slots are filled in rundown order; a slot's span is the minutes to the next slot's minute (last slot to the hour's end).
+- HOW LONG IT MOVES: Each chunk is one hour. KNOWN DEFECT IN THE CURRENT DATA (Account §1): NEWS is 51% of slots and PRESENTER the rarest kind (14 of 24 hours hold ≤1) — the intended machine's rundown must carry enough presenter, music and video weight that an hour can sound shaped. The exact intended slot mix per hour beyond the Overnight/Daylight rundowns as recorded is UNSETTLED where the two rundown documents and the built data differ — Ben rules at the rebuild scope.
+
+### A3. The programme switch and the free stream
+- WHAT'S MOVING: Two modes — programme mode (the clock governs) and the free stream (the dial governs).
+- WHERE IT MOVES: The programme carries a big on/off toggle on the face; programme is ON by default (6.15, as built). The dial does NOT affect the programme; blend steers the free stream only (Ben's observation, code-checked 2026-12-20).
+- HOW IT MOVES: Mode switching is live. In programme mode the dial stands down; in free-stream mode the dial dictates what Scout puts to the Writer.
+- HOW LONG IT MOVES: For as long as the listener leaves each mode standing.
+
+## B. Gathering — for the block
+
+### B1. Scout
+- WHAT'S MOVING: Scout — the gatherer. Candidates (stories, posts, videos, instrument readings) found FOR the block currently being produced: themed to it, briefed with the chunk's identity (theme, title, the slot's place in the hour — the 6.13.1 programme brief).
+- WHERE IT MOVES: From the sources (B3) into the pools (B4), judged on the way in.
+- HOW IT MOVES: Scout works one chunk ahead of air. Scout judges as he goes — he chooses; he doesn't accumulate (Overview; Scout-as-judge beyond the plain-fit teller tag is a later editorial step, NOT in Build A's scope — recorded distinction). Scout's slate tags the teller where the fit is plain (Presenters scope chain, step 2); where it does not, the slate is silent.
+- HOW LONG IT MOVES: Ahead of production, never live at the moment of airing — nothing is fetched live at air time. Exact gather cadences per source kind: the record settles rhythms only in part (daily/bulletin/weekly rhythms exist in the 6.21 tree, but that architecture is itself under the fork) — CADENCE DETAIL UNSETTLED for the rebuild, to be fixed in the rebuild scope from the Compilation, not improvised here.
+
+### B2. Scout's brief
+- WHAT'S MOVING: The programme brief travelling with every gathering/production order: the chunk's identity, its theme, the slot's place in the hour.
+- WHERE IT MOVES: From the schedule into Scout's chasing and the Writer's writing.
+- HOW IT MOVES: As data attached to the order, not as a hint word alone (the 6.13.1 defect was that only slot-local steering travelled).
+- HOW LONG IT MOVES: For the life of the chunk it belongs to.
+
+### B3. The sources
+- WHAT'S MOVING: The catalogue of feeds (119 feeds after 6.17.1 sports removal; sections incl. §11 Paranormal & UFO, §12 True crime & dark history at 8 each, local nine in §8); the ten Scout Asks (6.18: GDELT with pacing law, Wikipedia daily three, USGS / NOAA SWPC / NASA EONET, DriveBC corridor, BC Wildfire, Avalanche Canada, Open-Meteo, CBC fallback-only); the Reddit bank via the Arctic Shift mirror; YouTube as a broadcast source (video shown in the ring through YouTube's own player — audio alone is not taken).
+- WHERE IT MOVES: Into Scout's hands, per block theme.
+- HOW IT MOVES: Fragile sources (CBC's undocumented aggregate first named) stand in the FALLBACK tier only — never the only road in (Ben, 2026-12-21). GDELT is paced (its pacing law stands; it 429'd every build-time check from the VM's shared address — phone-side proof still owed). Reddit RSS is dead platform-wide (verified 2026-12-20); the mirror is the route. Server-side gathering is named as the highest-ceiling architecture change — Ben's call, NOT settled into this machine.
+- HOW LONG IT MOVES: Feeds and Asks answer per gather; the bank is harvested offline under the Harvest Briefing Skill (custom-skills/harvest-briefing) and pulled on its own rhythm (weekly pull in the 6.21 tree — rhythm UNSETTLED for the rebuild).
+
+### B4. The pools
+- WHAT'S MOVING: Gathered, judged candidates held ahead of production, per strand/shelf.
+- WHERE IT MOVES: Between Scout and Producer/production.
+- HOW IT MOVES: Stock is drawn freshest-first, told items dropped, capped per pile and per source (current code: cap 12, ≤4 per source — the numbers are the current tree's; the rebuild takes them from the record or Ben rules anew: NUMBERS UNSETTLED where they exist only as code constants, never as Ben's rulings).
+- HOW LONG IT MOVES: Pool entries expire — a pool is a larder, not an archive. Exact lifetimes UNSETTLED in the record as rulings (the 6.21 tree's gather-count expiry is code, not a Ben ruling).
+
+## C. Judgment — the Producer and the told register
+
+### C1. Producer
+- WHAT'S MOVING: The Producer desk: compares candidates against what has been told, casts and briefs the hour (Presenters scope chain, step 3 — one desk owns the outline, or continuity frays).
+- WHERE IT MOVES: Between the pools and the Writer.
+- HOW IT MOVES: Producer holds the told context, judges candidates against it, outlines the hour, casts every segment, and writes the segment briefs (cast pair + profiles + repertory truth + the segment's job). The Writer may flag a casting problem back; Producer decides — the Writer never recasts.
+- HOW LONG IT MOVES: Per chunk, one chunk ahead of air.
+
+### C2. The told register (the book)
+- WHAT'S MOVING: The record of what has been told: story identity (title + source link + gist), held on the shared shelf when the all-files grant stands, otherwise in the app's private folder.
+- WHERE IT MOVES: Written at production; read by Producer on every candidate; read by the listener in SETUP card 04 (count and diagnostics).
+- HOW IT MOVES: Told means told, forever (the book's horizon). The three-day rolling CONTEXT governs theme/ground coverage separately (Ben, 2026-12-17: two layers, two horizons). CONFLICT ON THE RECORD (Compilation C-1/C-18): marking at write time vs at acceptance, and the fifty-back exception's life and death across versions, stand in the Compilation as conflicts — the rebuild scope must take Ben's ruling on which marking moment and which doors (exact / event) the book carries; NOT improvised here.
+- HOW LONG IT MOVES: The book is forever; the context rolls at three days. Register location resets per package until the grant is given on that install (the 6.15.2 lesson: grant once, on the install, so the shelf book comes home).
+
+### C3. Manners at the door
+- WHAT'S MOVING: Intake refusals: administrative items never stand as stories (e.g. prescribed-burn notices); one event never stands twice under two headlines; no instrument floods a shelf.
+- WHERE IT MOVES: At gather intake and at Producer judgment.
+- HOW IT MOVES: Mechanical gates first, judgment second (the 6.21 intake shape is code, not ruling — the PRINCIPLE is Ben's, from his symptoms and the Overview; the thresholds are UNSETTLED as rulings).
+
+## D. Production — filling the block
+
+### D1. produceChunk (chunk production)
+- WHAT'S MOVING: One hour of the programme, produced whole: boundary bumper, then slot by slot in rundown order, then a retry sweep for failed slots.
+- WHERE IT MOVES: From schedule + pools + briefs into standing items in the queue.
+- HOW IT MOVES: Front-wait law governs the station around it (E1). A half-made chunk must not silently stand for its whole hour — the hazard is named in the record (gap investigation; 6.21 code leaves it standing); the intended machine names it as a defect to be designed out in the rebuild scope, mechanism UNSETTLED.
+- HOW LONG IT MOVES: One chunk ahead of air; a chunk's production completes before its hour or the front-wait holds the station at its start, never mid-hour.
+
+### D2. The fill
+- WHAT'S MOVING: Written minutes. A speech slot is done when its minutes are full, not when its first item lands (6.16 governing sentence).
+- WHERE IT MOVES: Inside each NEWS/STORY slot, from its own strand's supply.
+- HOW IT MOVES: At 140 words per minute against the slot's span minutes; a slot stands short only on a dry pile, and says so (the indicator counts minutes ready of minutes needed).
+- HOW LONG IT MOVES: Until the span is full or the pile is dry. KNOWN INTERACTION (Account §7): the fill must not be cancellable by a single retained/folded item, and must not air one source's items back-to-back without joins — adjacency/interleave rules are UNSETTLED as rulings and await Ben in the rebuild scope.
+
+### D3. The Writer and its lanes
+- WHAT'S MOVING: Broadcast copy, written from Producer's briefs, to the named character, with delivery shaped in the writing (punctuation/formatting as performance instruction — the Writer formatting skill; on Phonon, punctuation steers pace, pause, weight, loudness and downward register; lifted excited pitch is the weak direction and the words must carry it — Presenters scope evidence).
+- WHERE IT MOVES: From briefs into the text buffer / standing items.
+- HOW IT MOVES: Lane cascade NVIDIA → Groq (leashed, reasoning_effort low) → OpenRouter, pooled-free. Reasoning off on the Nemotron lanes (reasoning_budget 0 — the 2.7 lesson). No total-duration cap on lane calls stands in the current tree and the front wait can reach ~10 minutes when lanes go quiet (gap investigation) — a lane cap is named in the record as awaiting Ben; UNSETTLED.
+- HOW LONG IT MOVES: Ahead of the Speaker, always — production stays ahead of speech (buffer-first law, E1).
+
+### D4. Bumpers
+- WHAT'S MOVING: Short spoken station bumpers (6–25 words in the current tree's band) at the chunk boundary and at kind-change joins between slots.
+- WHERE IT MOVES: Written by the Writer at production time; aired in position, in the standing cast's alternating voices.
+- HOW IT MOVES: Triggered by the boundary and by slot-kind changes among produced slots. Silent failure is a defect of the current tree (Account §3): the intended machine must make a failed bumper visible in diagnostics — whether that logging ships is a named decision awaiting Ben (Account §14).
+- HOW LONG IT MOVES: Seconds each; at every boundary and every kind change, for the station's whole life.
+
+### D5. Presenter links
+- WHAT'S MOVING: The presenter's spoken links: openings, handovers, next-hour previews — and, as the intended machine requires and the current code cannot do (Account §4), transitions written against the actual content on both sides of the join.
+- WHERE IT MOVES: At slot joins and chunk boundaries, inside the produced chunk.
+- HOW IT MOVES: Written by the Writer from Producer's brief, where the brief carries what precedes and what follows. A link written only from a slot brief and a title is the current tree's limit, NOT the intended machine.
+- HOW LONG IT MOVES: 1–3 minutes is the rundown's presenter-commentary band (Overnight Edition test rotation); per-link length otherwise UNSETTLED.
+
+### D6. Video slots
+- WHAT'S MOVING: A YouTube segment: the video playing inside the centre of the ring through YouTube's own player, under the app's own origin (the 6.12.3 own-origin proof: package origin as referer; a youtube.com referer is refused, error 152-4).
+- WHERE IT MOVES: From Scout's video pick into the ring at its slot; a light intro and outro are written around it.
+- HOW IT MOVES: Two forms are produced — the player form, and a narrated DARK FORM (telling written from the transcript) for when the screen is closed; the screen state at handover chooses (6.13.1 dark-form amendment). Mid-video darkening is a named non-goal, parked.
+- HOW LONG IT MOVES: For the video's span in its slot (test rotation: interviews 10–25 minutes).
+
+### D7. Music slots and the bed
+- WHAT'S MOVING: Programmed music at its slots, airing for its span (6.20 leg 4: span-length music, not a fixed length); and the bed under waiting time.
+- WHERE IT MOVES: Music at its rundown positions; the bed only where production is genuinely ahead-waiting — music between everything is NOT wanted (front-wait law: a full minute of bed before a story means production is behind the speaker).
+- HOW IT MOVES: Music slots are programme, not filler. The bed covers the rest of an hour only when the fill has honestly stood short (Account/gap finding: speech chunks carry ~10–20 minutes against the hour — the fill law, D2, is the fix, not the bed).
+- HOW LONG IT MOVES: Music for its span; the bed never as a programme substitute.
+
+## E. Air — the buffer, the queue, the Speaker
+
+### E1. The buffer and the front wait
+- WHAT'S MOVING: Written blocks standing ready ahead of the voice, in a text buffer.
+- WHERE IT MOVES: Between production and the Speaker, continuously.
+- HOW IT MOVES: Buffer-first law (5.0, phone-proven): production is always filling the buffer; a story is always on standby; gather starts at story start so there is no loss of signal. Front-wait law (Ben, 2026-12-20): "I'd rather wait at the beginning for the writing to get ahead of the speaking" — speech does not start until production is ahead; the wait stands at the FRONT, shown honestly by the status line naming the station's work (minutes ready of minutes needed).
+- HOW LONG IT MOVES: The wait lasts until the gate stands (production-complete chunk; the 17-of-60 phone sighting showed the gate is production-complete, not full-60 — Ben: "we're good").
+
+### E2. The queue
+- WHAT'S MOVING: Produced chunks and their items, standing in order for air; written-but-unaired work.
+- WHERE IT MOVES: Persisted (programme-queue on the shelf/private store) across stops; past-hour unaired items fold forward into later hours where kind and strand match.
+- HOW IT MOVES: Queue retention (6.19; Ben's named defect cured): written work is never burned on stop — it stays in the queue until it airs. Presenter links and bumpers never fold (they belong to their own hour's joins). KNOWN INTERACTIONS (Account §9): folded items must not bypass the told doors on re-air, and must not cancel a slot's fill — both named for the rebuild scope; mechanism UNSETTLED.
+- HOW LONG IT MOVES: From production until air, across any number of stops.
+
+### E3. The Speaker and Phonon
+- WHAT'S MOVING: Speech. Phonon is the ONLY voice engine (Kokoro retired outright; device voice removed whole). Every script section carries its character/voice tag into the voice queue; synthesis renders each section in its character's voice, one step ahead of speaking.
+- WHERE IT MOVES: From the buffer to the listener, live — nothing pre-rendered, nothing banked.
+- HOW IT MOVES: Pause pauses the stream (and the pause must land in every face state — the 6.15 lesson); stop ends the stream while production stays warm under pause only as designed; off shuts the newsroom down. Synthesis one step ahead — no constant draw (battery law: drain is fixed by removing waste, never by capping the station).
+- HOW LONG IT MOVES: For as long as the station is on.
+
+## F. The cast
+
+### F1. The characters
+- WHAT'S MOVING: Seven named presenters, each a pair — the Phonon voice of their own name (Ben's casting ruling, 2026-12-21 16:33: "The name of the cast members coincide with their voice"; voice picking already done) and a prose personality profile (verbatim in the Presenters scope): Harper (day host), Trevor (night host), Miles (technology), Juniper (science & discovery), Delia (culture & society), Russell (news), Zoey (music).
+- WHERE IT MOVES: Harper hosts The Daylight Hours, Trevor The Overnight Edition; specialists appear where the schedule puts their subjects. Profiles stand apart from subjects — the schedule decides appearances; a beat is a habit, not a cage.
+- HOW IT MOVES: The rundown casts the hour; Producer casts every segment; the Writer writes to the character and never casts; the Speaker performs all parts. The repertory truth stands in every cast-carrying brief: the Writer and the Speaker know it is only ever the two of them, playing all the parts.
+- HOW LONG IT MOVES: For the station's whole life. Nobody invented ever goes on air — the cast ARE the people. Where the profiles live (tree data vs. a hand-editable file in the station's home) is UNSETTLED — the Presenters scope leans tree; Ben's call at the tap.
+
+### F2. Cast interaction — the pillar
+- WHAT'S MOVING: Interaction segments: a handover, a follow-up, a disagreement, a discussion — two (or more) personalities talking WITH each other about the content that just aired: an interview they both heard, a song, a news story — what struck them, where they differ — before the station moves on (Ben, 2026-12-21 17:24–17:25: "huge — we need that").
+- WHERE IT MOVES: After the item it discusses, inside the same chunk.
+- HOW IT MOVES: An interaction segment is a segment kind of its own, written by the Writer as ONE piece from ONE brief carrying all its characters — never separate generations stitched together (Presenters scope). No new desk, no Performance Layer, no new machinery (Ben's ruling, 14:54).
+- HOW LONG IT MOVES: UNSETTLED — how long an interaction may run before it eats its hour is a rundown question the first built hour will teach; no number is papered here.
+
+## G. The face and the listener's hand
+
+### G1. The face
+- WHAT'S MOVING: Ben's template, converted mechanically, never redrawn: the ring/dude (all five behaviours — blink, glance, talk, happy, wake pop — on their timings; talk level synthesised, no Phonon level feed reaches the page), the LIVE status (single status; duplicate ON AIR removed), NOW SPEAKING, the corner voice line painted from what is actually speaking, the smiley-pause icon (Ben's design, the logo).
+- WHERE IT MOVES: On the listener's phone; the video seats inside the ring when a video slot airs.
+- HOW IT MOVES: The face's states must show the station's work in plain words — a wait shows what it is waiting on (the 6.15.1 status-line law). A face that discards taps in its loading state is a defect (6.15 phone finding).
+- HOW LONG IT MOVES: For the station's whole life on that install.
+
+### G2. The dial
+- WHAT'S MOVING: The circle as a slider, MY PICKS ↔ DISCOVER, fixed size always.
+- WHERE IT MOVES: On the face; it steers the FREE STREAM only — recommendations from Scout's understanding of the listener's trend (the built DISCOVER vs trend-understanding DISCOVER distinction stands as Compilation conflict C-12).
+- HOW IT MOVES: Blend dictates; it never scans. In programme hours the dial stands down.
+- HOW LONG IT MOVES: Listener-set, standing until moved.
+
+### G3. Topics
+- WHAT'S MOVING: The listener's topics: name-only, treated identically to built-ins ("If the story is on topic, it's good"), in a pop-up vertical list with add/remove.
+- WHERE IT MOVES: Between the face's topics window and the topics store (shelf-crossing file, so box facts survive installs from 6.12.1 on).
+- HOW IT MOVES: THREE states — picked (on), untouched (discover-eligible), VETOED (off = excluded everywhere, discover included); a veto drops the topic's standing block at the moment it is set.
+- HOW LONG IT MOVES: Standing until the listener changes them.
+
+### G4. The drawer (SETUP)
+- WHAT'S MOVING: Five cards as Ben settled them (6.15: five cards, card 06 gone whole): voice, keys, topics/history & access, diagnostics among them; the header meta on its own full-width line in every card (6.15.2 correction).
+- WHERE IT MOVES: Off the face, opened from the face's SETUP cell; version in the drawer label AND a real incremented version number on every build.
+- HOW IT MOVES: Card 04 carries the register count and diagnostics, readable — never crushed. The all-files GRANT lives here: on a fresh package the grant is given once, on that install, so the shelf register and topics come home.
+- HOW LONG IT MOVES: Listener-opened, listener-closed.
+
+### G5. The install
+- WHAT'S MOVING: Every build delivered as a full fresh app, never an update; self-contained for Ben — his keys, all voices and the Phonon model ride inside the APK ("just open up the app and press play"). A keys-in APK is for-Ben-only, never shared or posted; the sellable line never carries keys.
+- WHERE IT MOVES: To Ben's phone, attachment labelled with the exact filename, .apk included.
+- HOW IT MOVES: Changes batch into builds; builds are folded together where possible rather than shipped singly (Ben, 2026-12-20).
+- HOW LONG IT MOVES: Per build.
+
+## H. Files on the shelf and their grants
+
+### H1. The essentials shelf
+- WHAT'S MOVING: The station's home on shared storage (`/storage/emulated/0/syncfm-shelf`): the told register, the topics file, the queue store, the pools/bank where the architecture keeps them, fetched voices.
+- WHERE IT MOVES: Between installs — the shelf is what survives a fresh package.
+- HOW IT MOVES: Access rides on the per-app all-files grant, which resets with every new package: the grant is tapped once per install (card 04) before the shelf books are expected home. Until the grant stands, the register lives in the app's private folder and history appears not to populate (the 2026-12-20 conviction — a grant fact, not a code fault).
+- HOW LONG IT MOVES: Shelf files persist across installs; private-folder copies die with the package.
+
+## I. Standing prohibitions (the machine must never)
+
+- No sports, at any hour, in any slot.
+- No ticker behaviour: no unhosted headline-after-headline stream.
+- No invented people on air, and no invented material: every story is sourced material.
+- No "good night" — the station is 24/7.
+- No administrative items standing as stories.
+- No new machinery where the record's machinery serves (Ben's ruling on the Performance Layer stands as the type case).
+- No band-aids, no improvisation, no mechanic changed silently — by any hand.
+- No power caps to fix battery drain — waste is removed, the mechanism is never throttled.
+- No keys in any shared or posted build.
+
+---
+
+*End of the Machinery Document. UNSETTLED items, gathered: A2 intended slot mix where rundowns and built data differ; B1/B3 gather cadences and bank rhythm for the rebuild; B4 pool lifetimes and caps as rulings; C2 marking moment and doors (Compilation C-1/C-18); C3 intake thresholds; D1 half-made-chunk mechanism; D2 adjacency/interleave rules; D3 lane-call cap; D5 per-link length; E2 fold-vs-doors and fold-vs-fill mechanisms; F1 profile location; F2 interaction length. Each is a decision awaiting Ben at the fork ruling or the rebuild scope — none is improvised here.*
