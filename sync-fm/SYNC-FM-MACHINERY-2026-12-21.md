@@ -20,7 +20,7 @@
 - WHAT'S MOVING: Per chunk: named slots of kinds NEWS, STORY, VIDEO, MUSIC, PRESENTER, each with its minute position and brief; the hour's host and standing cast (Presenters scope: "the rundown casts the hour").
 - WHERE IT MOVES: From the schedule data into production, one chunk ahead of air.
 - HOW IT MOVES: Slots are filled in rundown order; a slot's span is the minutes to the next slot's minute (last slot to the hour's end).
-- HOW LONG IT MOVES: Each chunk is one hour. KNOWN DEFECT IN THE CURRENT DATA (Account §1): NEWS is 51% of slots and PRESENTER the rarest kind (14 of 24 hours hold ≤1) — the intended machine's rundown must carry enough presenter, music and video weight that an hour can sound shaped. The exact intended slot mix per hour beyond the Overnight/Daylight rundowns as recorded is UNSETTLED where the two rundown documents and the built data differ — Ben rules at the rebuild scope.
+- HOW LONG IT MOVES: Each chunk is one hour. KNOWN DEFECT IN THE CURRENT DATA (Account §1): NEWS is roughly half of all slots (50.9% overnight, 48.0% combined) and PRESENTER the rarest kind (14 of 24 hours hold none, 10 hold exactly one) — the intended machine's rundown must carry enough presenter, music and video weight that an hour can sound shaped. The exact intended slot mix per hour beyond the Overnight/Daylight rundowns as recorded is UNSETTLED where the two rundown documents and the built data differ — Ben rules at the rebuild scope.
 
 ### A3. The programme switch and the free stream
 - WHAT'S MOVING: Two modes — programme mode (the clock governs) and the free stream (the dial governs).
@@ -33,7 +33,7 @@
 ### B1. Scout
 - WHAT'S MOVING: Scout — the gatherer. Candidates (stories, posts, videos, instrument readings) found FOR the block currently being produced: themed to it, briefed with the chunk's identity (theme, title, the slot's place in the hour — the 6.13.1 programme brief).
 - WHERE IT MOVES: From the sources (B3) into the pools (B4), judged on the way in.
-- HOW IT MOVES: Scout works one chunk ahead of air. Scout judges as he goes — he chooses; he doesn't accumulate (Overview; Scout-as-judge beyond the plain-fit teller tag is a later editorial step, NOT in Build A's scope — recorded distinction). Scout's slate tags the teller where the fit is plain (Presenters scope chain, step 2); where it does not, the slate is silent.
+- HOW IT MOVES: Scout works one chunk ahead of air, in distinct steps, in this order: (1) GATHERING — candidates are drawn from the sources (B3) for the block being produced. (2) MECHANICAL INTAKE FILTERING — the manners at the door (C3) refuse what may never stand: administrative items, instrument floods. (3) EVENT DEDUPLICATION — one event stands once, however many headlines carry it. (4) SCOUT'S EDITORIAL EVALUATION — the choosing itself, a pass over the gathered candidates against the block's theme and the station's character: what is worth telling, and what is not. This step is the heart of the part — "Scout finds the thing worth writing about" (Ben, 2026-12-19) — and must not shrink into accepting or rejecting items one by one as they arrive. (5) SELECTION INTO POOLS — what survives the evaluation is stocked, per strand/shelf (B4). (6) TELLER IDENTIFICATION — Scout's slate tags the teller where the fit is plain (Presenters scope chain, step 2); where it does not, the slate is silent. Scout chooses; he doesn't accumulate (Overview). Recorded distinction, kept: a further Scout-as-judge editorial step beyond this intake evaluation was discussed 2026-12-21 and left out of Build A's scope — it is not this step, and this step is not optional.
 - HOW LONG IT MOVES: Ahead of production, never live at the moment of airing — nothing is fetched live at air time. Exact gather cadences per source kind: the record settles rhythms only in part (daily/bulletin/weekly rhythms exist in the 6.21 tree, but that architecture is itself under the fork) — CADENCE DETAIL UNSETTLED for the rebuild, to be fixed in the rebuild scope from the Compilation, not improvised here.
 
 ### B2. Scout's brief
@@ -43,9 +43,9 @@
 - HOW LONG IT MOVES: For the life of the chunk it belongs to.
 
 ### B3. The sources
-- WHAT'S MOVING: The catalogue of feeds (119 feeds after 6.17.1 sports removal; sections incl. §11 Paranormal & UFO, §12 True crime & dark history at 8 each, local nine in §8); the ten Scout Asks (6.18: GDELT with pacing law, Wikipedia daily three, USGS / NOAA SWPC / NASA EONET, DriveBC corridor, BC Wildfire, Avalanche Canada, Open-Meteo, CBC fallback-only); the Reddit bank via the Arctic Shift mirror; YouTube as a broadcast source (video shown in the ring through YouTube's own player — audio alone is not taken).
+- WHAT'S MOVING: The catalogue of feeds (119 feeds after 6.17.1 sports removal; sections incl. §11 Paranormal & UFO, §12 True crime & dark history at 8 each, local nine in §8); the ten Scout Asks (6.18: GDELT with pacing law, Wikipedia daily three, USGS / NOAA SWPC / NASA EONET, DriveBC corridor, BC Wildfire, Avalanche Canada, Open-Meteo, CBC fallback-only); the Reddit bank — an independently harvested OFFLINE content source (see HOW IT MOVES); YouTube as a broadcast source (video shown in the ring through YouTube's own player — audio alone is not taken).
 - WHERE IT MOVES: Into Scout's hands, per block theme.
-- HOW IT MOVES: Fragile sources (CBC's undocumented aggregate first named) stand in the FALLBACK tier only — never the only road in (Ben, 2026-12-21). GDELT is paced (its pacing law stands; it 429'd every build-time check from the VM's shared address — phone-side proof still owed). Reddit RSS is dead platform-wide (verified 2026-12-20); the mirror is the route. Server-side gathering is named as the highest-ceiling architecture change — Ben's call, NOT settled into this machine.
+- HOW IT MOVES: Fragile sources (CBC's undocumented aggregate first named) stand in the FALLBACK tier only — never the only road in (Ben, 2026-12-21). GDELT is paced (its pacing law stands; it 429'd every build-time check from the VM's shared address — phone-side proof still owed). Reddit RSS is dead platform-wide (verified 2026-12-20). The bank is acquired OFFLINE under the Harvest Briefing Skill (browser first; documented fallback doors in their order — Arctic Shift and PullPush among them; each source time-boxed; nothing fabricated). No single door is a production dependency: production consumes the BANK only, never a live mirror or feed (Compilation §2.17–2.18; correction per Alex's examination, 2026-12-21). Server-side gathering is named as the highest-ceiling architecture change — Ben's call, NOT settled into this machine.
 - HOW LONG IT MOVES: Feeds and Asks answer per gather; the bank is harvested offline under the Harvest Briefing Skill (custom-skills/harvest-briefing) and pulled on its own rhythm (weekly pull in the 6.21 tree — rhythm UNSETTLED for the rebuild).
 
 ### B4. The pools
@@ -63,9 +63,9 @@
 - HOW LONG IT MOVES: Per chunk, one chunk ahead of air.
 
 ### C2. The told register (the book)
-- WHAT'S MOVING: The record of what has been told: story identity (title + source link + gist), held on the shared shelf when the all-files grant stands, otherwise in the app's private folder.
-- WHERE IT MOVES: Written at production; read by Producer on every candidate; read by the listener in SETUP card 04 (count and diagnostics).
-- HOW IT MOVES: Told means told, forever (the book's horizon). The three-day rolling CONTEXT governs theme/ground coverage separately (Ben, 2026-12-17: two layers, two horizons). CONFLICT ON THE RECORD (Compilation C-1/C-18): marking at write time vs at acceptance, and the fifty-back exception's life and death across versions, stand in the Compilation as conflicts — the rebuild scope must take Ben's ruling on which marking moment and which doors (exact / event) the book carries; NOT improvised here.
+- WHAT'S MOVING: TWO registers, not one (Account §6; correction per Alex's examination, 2026-12-21). (a) THE PRODUCER'S BOOK: the record of told news/stories — story identity (title + source link + gist). (b) THE PROGRAMME REGISTER: the record of told bank and video material — Reddit post IDs and video IDs. Each is held on the shared shelf when the all-files grant stands, otherwise in the app's private folder.
+- WHERE IT MOVES: Each written at production on its own content path; the Producer's book is read by Producer on every news/story candidate; the programme register is read on every bank/video draw; the listener reads the counts in SETUP card 04 (count and diagnostics).
+- HOW IT MOVES: Told means told, forever (the books' horizon). THE TWO REGISTERS DO NOT CATCH EACH OTHER'S REPEATS: the Producer's book does not bar a bank post, and the programme register does not bar a news story — each content path is protected by its own book, and no path may be described as covered by the other. The three-day rolling CONTEXT governs theme/ground coverage separately (Ben, 2026-12-17: two layers, two horizons). CONFLICT ON THE RECORD (Compilation C-1/C-18): marking at write time vs at acceptance, and the fifty-back exception's life and death across versions, stand in the Compilation as conflicts — the rebuild scope must take Ben's ruling on which marking moment and which doors (exact / event) the book carries; NOT improvised here.
 - HOW LONG IT MOVES: The book is forever; the context rolls at three days. Register location resets per package until the grant is given on that install (the 6.15.2 lesson: grant once, on the install, so the shelf book comes home).
 
 ### C3. Manners at the door
@@ -78,7 +78,7 @@
 ### D1. produceChunk (chunk production)
 - WHAT'S MOVING: One hour of the programme, produced whole: boundary bumper, then slot by slot in rundown order, then a retry sweep for failed slots.
 - WHERE IT MOVES: From schedule + pools + briefs into standing items in the queue.
-- HOW IT MOVES: Front-wait law governs the station around it (E1). A half-made chunk must not silently stand for its whole hour — the hazard is named in the record (gap investigation; 6.21 code leaves it standing); the intended machine names it as a defect to be designed out in the rebuild scope, mechanism UNSETTLED.
+- HOW IT MOVES: Front-wait law governs the station around it (E1). RETRY KEEPS POSITION: a slot that fails in the first pass is recovered in its ORIGINAL position in the rundown — retried work rejoins at its own join, never appended at the chunk's tail, and bumpers and presenter links at the affected joins are (re)generated against the final neighbours on both sides (the current tree's tail-append is the defect: Account §2; correction per Alex's examination, 2026-12-21). A half-made chunk must not silently stand for its whole hour — the hazard is named in the record (gap investigation; 6.21 code leaves it standing); the intended machine names it as a defect to be designed out in the rebuild scope. WHAT THE STATION DOES WHEN A CHUNK CANNOT BE COMPLETED AT ALL is not settled in the record — it stands here as a named decision for Ben in the rebuild scope, not settled by this document.
 - HOW LONG IT MOVES: One chunk ahead of air; a chunk's production completes before its hour or the front-wait holds the station at its start, never mid-hour.
 
 ### D2. The fill
@@ -112,10 +112,10 @@
 - HOW LONG IT MOVES: For the video's span in its slot (test rotation: interviews 10–25 minutes).
 
 ### D7. Music slots and the bed
-- WHAT'S MOVING: Programmed music at its slots, airing for its span (6.20 leg 4: span-length music, not a fixed length); and the bed under waiting time.
-- WHERE IT MOVES: Music at its rundown positions; the bed only where production is genuinely ahead-waiting — music between everything is NOT wanted (front-wait law: a full minute of bed before a story means production is behind the speaker).
-- HOW IT MOVES: Music slots are programme, not filler. The bed covers the rest of an hour only when the fill has honestly stood short (Account/gap finding: speech chunks carry ~10–20 minutes against the hour — the fill law, D2, is the fix, not the bed).
-- HOW LONG IT MOVES: Music for its span; the bed never as a programme substitute.
+- WHAT'S MOVING: Programmed music at its slots, airing for its span (6.20 leg 4: span-length music, not a fixed length); and hold music under genuine production waits.
+- WHERE IT MOVES: Music at its rundown positions. THE BED STANDS DOWN IN PROGRAMME HOURS (Ben's ruling, Compilation §3.8; correction per Alex's examination, 2026-12-21). Hold music exists only while the station is fetching or writing, never underneath the voice.
+- HOW IT MOVES: Music slots are programme, not filler. An hour whose fill stands short stands short — the shortfall is the fill's problem to solve (D2), and the bed never covers it: a bed that fills an hour has quietly become the programme, which Ben's ruling forbids. Music between everything is NOT wanted (front-wait law: a full minute of bed before a story means production is behind the speaker).
+- HOW LONG IT MOVES: Music for its span; hold music only for the length of a genuine wait.
 
 ## E. Air — the buffer, the queue, the Speaker
 
@@ -206,3 +206,7 @@
 ---
 
 *End of the Machinery Document. UNSETTLED items, gathered: A2 intended slot mix where rundowns and built data differ; B1/B3 gather cadences and bank rhythm for the rebuild; B4 pool lifetimes and caps as rulings; C2 marking moment and doors (Compilation C-1/C-18); C3 intake thresholds; D1 half-made-chunk mechanism; D2 adjacency/interleave rules; D3 lane-call cap; D5 per-link length; E2 fold-vs-doors and fold-vs-fill mechanisms; F1 profile location; F2 interaction length. Each is a decision awaiting Ben at the fork ruling or the rebuild scope — none is improvised here.*
+
+---
+
+*Corrections (2026-12-21, Alex's examination, incorporated by Remmy's hand): §A2 slot-mix figures corrected to match the Account as corrected. §B1 — Scout's steps spelled out as six distinct steps, the editorial evaluation named as the heart of the part. §B3 — the Reddit bank corrected to an independently harvested offline source under the Harvest Briefing Skill; no live mirror is a production dependency. §C2 — both told registers specified (Producer's book; programme register), with their non-overlap stated and C-18 preserved as open. §D1 — retry keeps position; bumpers and links regenerate at the true joins; the cannot-complete case named as Ben's decision. §D7 — bed-as-shortfall removed; the bed stands down in programme hours, per Ben's ruling. §A2's rundown mix remains UNSETTLED for Ben, as the examination advised.*
