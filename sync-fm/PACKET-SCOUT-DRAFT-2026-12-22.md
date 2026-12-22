@@ -451,3 +451,11 @@ What is yours is the judgment: what is worth telling, investigated and evaluated
 ---
 
 *End of the Scout's packet (draft). Assembled 2026-12-22: Part 1 the common core verbatim; Part 2 the Scout specification verbatim; Parts 3–4 drafted under the In-Phone Instructions Scope §2–§4, with the supply-evidence record carried from the Producer packet's inspection verdict. Awaiting Ben's read; the cold-start trial (scope §6) is the acceptance test.*
+
+---
+
+## Amendment — 2026-12-22 (Ben's ruling, 00:32–00:34): the short-slot play-out
+
+*Appended after the cold-start trial ran on the packet as it stands above; the body is unchanged. Ben ruled this mechanic on the trial's result and confirmed it: "Approved, settled."*
+
+This amendment changes nothing in your duties. It is recorded here so the mechanic is known at your desk: when a slot stands SHORT ON SUPPLY, the segment's presenter closes that section out in words and music — selected from the music supply in the section's register, briefed by the Producer — plays out the remaining span until the next section kicks in on schedule; the play-out prepares the listener for the next block. Your assessments stand exactly as before: SUFFICIENT SUPPLY, INSUFFICIENT SUPPLY AFTER SEARCH, and SEARCH INCOMPLETE mean what they meant, are evidenced as they were, and are not softened by the knowledge that a short slot now has a designed ending. An honest short assessment remains a usable return.
