@@ -88,10 +88,10 @@
 - HOW LONG IT MOVES: Until the span is full, the pile is dry, or the writing has failed — the slot's three end-states, as named in HOW IT MOVES above. KNOWN INTERACTION (Account §7): the fill must not be cancellable by a single retained/folded item, and must not air one source's items back-to-back without joins — adjacency/interleave rules are UNSETTLED as rulings and await Ben in the rebuild scope.
 
 ### D3. The Writer and its lanes
-- WHAT'S MOVING: Broadcast copy, written from Producer's briefs, to the named character, with delivery shaped in the writing (punctuation/formatting as performance instruction — the Writer formatting skill; on Phonon, punctuation steers pace, pause, weight, loudness and downward register; lifted excited pitch is the weak direction and the words must carry it — Presenters scope evidence).
-- WHERE IT MOVES: From briefs into the text buffer / standing items.
+- WHAT'S MOVING: Broadcast copy, written from Producer's briefs, to the named character, with delivery shaped in the writing (punctuation/formatting as performance instruction — the Writer formatting skill; on Phonon, punctuation steers pace, pause, weight, loudness and downward register; lifted excited pitch is the weak direction and the words must carry it — Presenters scope evidence). PRONUNCIATION: for words not listed in Phonon's dictionary, phonetic spelling may be required — the Writer respells such a word in the spoken copy so it is pronounced as intended (Ben's ruling, 2026-12-21 19:25).
+- WHERE IT MOVES: From briefs into the filled chunk's standing items.
 - HOW IT MOVES: Lane cascade NVIDIA → Groq (leashed, reasoning_effort low) → OpenRouter, pooled-free. Reasoning off on the Nemotron lanes (reasoning_budget 0 — the 2.7 lesson). No total-duration cap on lane calls stands in the current tree and the front wait can reach ~10 minutes when lanes go quiet (gap investigation) — a lane cap is named in the record as awaiting Ben; UNSETTLED.
-- HOW LONG IT MOVES: Ahead of the Speaker, always — production stays ahead of speech (buffer-first law, E1).
+- HOW LONG IT MOVES: Ahead of air, always — production runs ahead of the schedule (E1).
 
 ### D4. Bumpers
 - WHAT'S MOVING: Short spoken station bumpers (6–25 words in the current tree's band) at the chunk boundary and at eligible kind-change joins in the FINAL PRODUCED sequence.
@@ -224,3 +224,5 @@
 *Ruling, seventh round (2026-12-21 19:04, BEN, correcting the sixth round's carry-over): there is no front wait in this machine. "The writing is already done. Because we have a schedule now. No more writing on the fly and waiting for it." §E1 and §D1 now carry production-ahead as the normal state; the front wait — his law of 2026-12-20, written for the on-the-fly machine — is retired by name, not silently dropped.*
 
 *Ruling, eighth round (2026-12-21 19:05, BEN): because production runs ahead, the Producer looks over everything before it airs and inspects it for inconsistencies. §C1 gains the pre-air inspection as a named Producer duty; §D1 carries the chunk passing inspection before it stands ready, with held segments reworked and their joins regenerated.*
+
+*Ruling, ninth round (2026-12-21 19:25, BEN): pronunciation — for words not listed in Phonon's dictionary, phonetic spelling may be required. §D3 carries it as a Writer duty; the Writer agent specification carries it at §5. (The pronunciation pass stood in the Compilation's §9 as discussed-2026-12-16, unruled; this piece of it is now ruled.) The same touch cleaned two stale references in §D3 left by the sixth and seventh rounds — "text buffer" and "buffer-first law" — named here as reference corrections, not mechanic changes: the mechanics moved by Ben's rulings, and the words now point where the rulings point.*
