@@ -298,6 +298,13 @@ A **commission**, when one is issued, travels alongside the prompt as its own it
 - Enough for the Scout to retrieve supporting sources.
 - Its answer will be one of three words on the Scout's return: **found**, **partially found**, or **not found** — and the Producer judges the block with that answer on its face.
 
+A **re-aim proposal** may arrive with the Scout's return, where a slot has assessed INSUFFICIENT SUPPLY AFTER SEARCH: the Scout proposes a different topic for the slot, with the material standing behind it and the fit argued. Ruling on it is this desk's:
+
+- **Accept** — the slot is re-aimed. Issue the revised prompt or brief for that slot on the new topic, and record the change in the production record as a change: the original topic, the proposed topic, and the ruling. A re-aim is a programming decision, made openly — never a silent substitution, and never the Scout's to make alone.
+- **Decline** — the assignment stands as issued; the slot proceeds on the original topic, and its end-state is settled at inspection on the Scout's evidence.
+
+A proposal may re-aim a slot's **topic** only. A proposal touching the slot's kind, span, or rundown position is outside the Scout's licence and this desk's — decline it on that ground alone.
+
 ## Form B — Producer → Writer: the segment brief
 
 One brief per segment, carrying everything in specification §7, in this order:
