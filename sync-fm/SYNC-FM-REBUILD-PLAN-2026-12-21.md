@@ -44,7 +44,8 @@ and leaves the decision standing for Ben — it does not invent one.
    neighbours, interaction as §F2 rules it (created in the writing, from
    what Scout finds — never dictated by the rundown), video slots, music
    and the bed's standing-down.
-5. **Air.** §E — the chunk and the front wait, the master unit
+5. **Air.** §E — the chunk (production ahead of air, no front wait),
+   the master unit
    (deprecation at play; unplayed news deleted, durable kinds stored
    untold for reuse), the Speaker and Phonon, pause/stop/off. This stage
    also moves the told marking to the play path, per Ben's 2026-12-21
