@@ -93,12 +93,14 @@ states "50 bullets, 53 slots"). The Daylight twelve exist only from 6200.
 
 ### 1.3 What the mix itself does
 
-- **NEWS is 51% of all slots (27/53 overnight; 49/102 in 6200/6210) and is the only kind
+- **NEWS is roughly half of all slots — 50.9% overnight (27/53), 48.0% combined
+  (49/102 in 6200/6210) — and is the only kind
   that ever stands next to itself.** Consecutive same-kind slots are structurally common:
   e.g. hour 7 is four NEWS slots and nothing else; hours 4, 9, 14 are three NEWS + one STORY.
   This matters directly for bumpers (§3) and for the ticker feel (§11).
-- **PRESENTER is the rarest speech kind: 6 of 53 overnight slots, 4 of 49 daylight slots,
-  and 14 of 24 hours have zero or one.** There is no presenter slot "between stories" —
+- **PRESENTER is the rarest speech kind: 6 of 53 overnight slots, 4 of 49 daylight slots;
+  14 of 24 hours have zero presenter slots, 10 have exactly one, and none has more.**
+  There is no presenter slot "between stories" —
   a presenter exists only where the rundown literally lists one.
 - **The clock changed in 6.20, in stated scope.** 6190 `chunkIndexForHour`
   (`ProgrammeSchedule.java:480-485`): `hourOfDay % 12` — the overnight twelve wrapped
@@ -713,3 +715,7 @@ Reasons, from this account's evidence: (1) the fork's deciding gaps are absences
 3. Bumper outcome logging: the account could not close the last distance on "zero bumpers heard" (§3) because no tree records bumper production outcomes. Whether the rebuild carries that diagnostic is Ben's call at the ruling.
 
 *End of the Account. Stage 2 (building) HOLDS for Ben's ruling on the fork.*
+
+---
+
+*Corrections (2026-12-21, Alex's examination, incorporated by Remmy's hand): §1.3 — the NEWS share now reads 50.9% overnight (27/53) and 48.0% combined (49/102), replacing the combined "51%" as first written; the presenter distribution now reads 14 hours with zero presenter slots, 10 with exactly one, none with more, replacing "14 of 24 hours have zero or one." Neither correction touches the account's findings. Alex's honesty note stands against this account's own census: the 25-of-55 band-aid count is a report-based count, not independently established by the documents alone.*
