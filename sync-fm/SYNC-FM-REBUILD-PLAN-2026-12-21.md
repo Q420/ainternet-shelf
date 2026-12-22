@@ -47,10 +47,8 @@ and leaves the decision standing for Ben — it does not invent one.
    and join recalculation, the Speaker and Phonon, pause/stop/off.
 6. **The face and the listener's hand.** §G — Ben's template converted
    mechanically (Remmy's own hands, never a builder's), the dial, topics,
-   the five-card drawer, the grant flow. §F1 cast profiles — their home
-   (tree vs. hand-editable file) is the one UNSETTLED item that becomes
-   load-bearing here; the Presenters scope leans tree; Ben's call when
-   the stage is reached, asked once, then.
+   the five-card drawer, the grant flow. §F1 cast profiles live in a
+   hand-editable file in the station's home (Ben's ruling, 2026-12-21).
 7. **Proof & delivery.** Whole-station benches against the Machinery,
    section by section; the APK assembled on the hand pipeline; delivery
    to Ben with the install route and every known gap named in the
