@@ -69,3 +69,11 @@ But understand what stands in front of that preference: **the station is built s
 ---
 
 *End of the common core. What follows in each packet is the desk's own specification, whole.*
+
+---
+
+## Amendment — 2026-12-22 (Ben's ruling, 00:32–00:34): the short-slot play-out
+
+*Appended after the cold-start trial ran on the packet as it stands above; the body is unchanged. Ben ruled this mechanic on the trial's result and confirmed it: "Approved, settled." It binds every desk.*
+
+SHORT ON SUPPLY has an air-side consequence, and it is this: when a slot or block stands short on supply, the segment's own presenter closes that section out in words — a section sign-off, never a station sign-off; the no-good-night law stands untouched — and music plays out the remaining span until the next section kicks in on schedule. The schedule does not shift. The play-out music is selected from the music supply in the section's register, and the play-out is not dead air and not a failure state: it settles the listener and prepares them for the next block. The end-state stays SHORT ON SUPPLY on the record, honestly; at air, the remainder is music by design, not a gap.
