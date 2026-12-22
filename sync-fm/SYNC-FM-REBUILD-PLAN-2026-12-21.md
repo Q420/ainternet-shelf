@@ -44,8 +44,12 @@ and leaves the decision standing for Ben — it does not invent one.
    neighbours, interaction as §F2 rules it (created in the writing, from
    what Scout finds — never dictated by the rundown), video slots, music
    and the bed's standing-down.
-5. **Air.** §E — the text buffer and front wait, the queue with folding
-   and join recalculation, the Speaker and Phonon, pause/stop/off.
+5. **Air.** §E — the chunk and the front wait, the master unit
+   (deprecation at play; unplayed news deleted, durable kinds stored
+   untold for reuse), the Speaker and Phonon, pause/stop/off. This stage
+   also moves the told marking to the play path, per Ben's 2026-12-21
+   ruling closing C-18 — Stage 3's write-time marking is superseded in
+   the spec and is reworked here, not before.
 6. **The face and the listener's hand.** §G — Ben's template converted
    mechanically (Remmy's own hands, never a builder's), the dial, topics,
    the five-card drawer, the grant flow. §F1 cast profiles live in a
