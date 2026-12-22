@@ -41,8 +41,9 @@ and leaves the decision standing for Ben — it does not invent one.
 3. **Judgment.** §C — the Producer, both told registers, the context layer.
 4. **Production.** §D — produceChunk, the fill with its three end-states,
    the Writer lane cascade, bumpers, presenter links written against real
-   neighbours, INTERACTION segments (§F2), video slots, music and the
-   bed's standing-down.
+   neighbours, interaction as §F2 rules it (created in the writing, from
+   what Scout finds — never dictated by the rundown), video slots, music
+   and the bed's standing-down.
 5. **Air.** §E — the text buffer and front wait, the queue with folding
    and join recalculation, the Speaker and Phonon, pause/stop/off.
 6. **The face and the listener's hand.** §G — Ben's template converted
