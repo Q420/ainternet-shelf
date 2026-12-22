@@ -1,6 +1,6 @@
 # SYNC FM — THE REDDIT KEEPER — SCOPE
 
-*Written 2026-12-21, from Ben's rulings the same evening (21:54–22:00). Governing sentence: **the Scout never goes to Reddit — the Scout goes to the folder.** A dedicated keeper keeps a categorized Reddit folder stocked ahead of need, and the Scout draws long-play material from that stock, the way production draws from every pool: stock first, fetching never (Compilation §2.19).*
+*Written 2026-12-21, from Ben's rulings the same evening (21:54–22:00). Governing sentence: **the Scout shops the folder, never the site.** A dedicated keeper keeps one categorized MD index stocked ahead of need — titles, summaries, links — and the Scout browses it, picks what looks good, and goes and checks the story out (amended 22:10, Ben's design: "the MD file was the folder").*
 
 ## Why this exists
 
@@ -14,8 +14,8 @@ The Hour 21 chain test (rerun, 2026-12-21) proved the gap first-hand: the Scout 
 ## The folder
 
 - **Home:** the existing bank's home, `reddit-bank/` — the six banked entries are the seed stock, not a predecessor to discard.
-- **Categorized by kind.** Each entry lives under its category, carries its **full body text**, and is labelled with: source subreddit, post title and link, post date, and a **word count with minutes at 140 wpm** — so the Scout can judge span-fit at a glance, the lesson of the rerun (a pick that cannot fill its span is a short slot wearing a full slot's clothes).
-- **Quality bar, keeper-enforced:** full tellings only — no teasers, no headline-thin posts, no link-posts pointing elsewhere. Duplicates checked against what the folder already holds. Nothing summarized in place of the text, nothing fabricated, ever.
+- **The folder is one MD file** — a categorized index, not a warehouse of bodies (Ben's amendment, 22:09). Each entry lives under its category and carries: the **post title**, the keeper's **short summary**, the **link**, the source subreddit, the post date, and a length signal where the source provides one — so the Scout can browse at a glance and judge what is worth checking out.
+- **Quality bar, keeper-enforced:** the keeper lists only posts it has actually read — **a summary is written from the post, never from its title alone**; a summary invented from a title is fabrication and is forbidden. No teasers, no headline-thin posts, no link-posts pointing elsewhere. Duplicates checked against what the folder already holds.
 - **Freshness:** each category carries its own. The strange-stuff categories are evergreen — a good UFO case write-up does not perish — and ride the evergreen tier's rhythm (§2.19): a weekly pull, stock held without expiry. The AI category perishes faster: AI items are dated on entry, the keeper weights its AI pulls recent, and the Scout sees every item's date and judges accordingly. No category borrows another's rule.
 
 ## The starting set — deliberately small, aimed at the night
@@ -33,12 +33,14 @@ The route in is the one already proven: the **Arctic Shift mirror** (Reddit's ow
 
 ## The Scout's side of the fence
 
-- When a brief calls for long-play material, the Scout reads the folder — categories, lengths, dates — and chooses from stock. A slot the stock cannot fill stands SHORT ON SUPPLY, named as such, exactly as the rerun named it. The Scout does not ask the keeper for a special pull mid-block; a gap in the folder is a finding for the keeper's next round, not an errand during production.
+- When a brief calls for long-play material, the Scout browses the index — categories, titles, summaries, dates — and picks what looks good. He then goes and checks the story out: the full body, pulled through the mirror by its link, judged on the real text.
+- **If he doesn't like it, he goes and looks for a different one.** That is the design working, in Ben's words "the beauty of it" — the Scout's judgment exercised on real stories, as many times as it takes. A checkout that disappoints costs a pick, nothing more.
+- A slot stands SHORT ON SUPPLY only when the shelf is genuinely exhausted — every promising title checked and found wanting — and it is named as such, exactly as the rerun named it. The Scout does not ask the keeper for a special pull mid-block; a gap in the folder is a finding for the keeper's next round, not an errand during production.
 - The told register still governs what may be re-chosen; this scope changes nothing there.
 
 ## What proof looks like
 
-The mechanism is proven when the chain's final crawl — the crawl Ben ordered to follow the music and Reddit fixes — draws its long-play material from the stocked folder, and the block's slots fill from stock or stand short honestly. Proof is on the real flow: the folder as the Scout actually reads it, not a demonstration set.
+The mechanism is proven when the chain's final crawl — the crawl Ben ordered to follow the music and Reddit fixes — shops the stocked index and checks out its picks, and the block's slots fill from chosen stories or stand short honestly. Proof is on the real flow: the folder as the Scout actually browses it, not a demonstration set.
 
 ## The expansion path — named, not built
 
