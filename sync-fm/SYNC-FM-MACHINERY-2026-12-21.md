@@ -37,9 +37,9 @@
 - HOW LONG IT MOVES: Ahead of production, never live at the moment of airing — nothing is fetched live at air time. Exact gather cadences per source kind: the record settles rhythms only in part (daily/bulletin/weekly rhythms exist in the 6.21 tree, but that architecture is itself under the fork) — CADENCE DETAIL UNSETTLED for the rebuild, to be fixed in the rebuild scope from the Compilation, not improvised here.
 
 ### B2. Scout's brief
-- WHAT'S MOVING: The programme brief travelling with every gathering/production order: the chunk's identity, its theme, the slot's place in the hour.
-- WHERE IT MOVES: From the schedule into Scout's chasing and the Writer's writing.
-- HOW IT MOVES: As data attached to the order, not as a hint word alone (the 6.13.1 defect was that only slot-local steering travelled).
+- WHAT'S MOVING: The PRODUCER'S PROMPT TO SCOUT, written per block: what the block needs, the different KINDS of things allowed to fill that time, and the feel — the vibe — the block must carry; with it, the chunk's identity, its theme, the slot's place in the hour.
+- WHERE IT MOVES: From the Producer's desk into Scout's chasing, and onward as context into the Writer's writing.
+- HOW IT MOVES: The Producer looks at the schedule — the outline — and writes the prompt from it (Ben's ruling, 2026-12-21 18:50). As data attached to the order, not as a hint word alone (the 6.13.1 defect was that only slot-local steering travelled). Inside the prompt's frame the choosing is SCOUT'S OWN: what Scout decides is up to Scout — he has his time, he knows his chunks, and the prompt tells him what is needed and what is allowed, never which story to bring.
 - HOW LONG IT MOVES: For the life of the chunk it belongs to.
 
 ### B3. The sources
@@ -58,8 +58,8 @@
 
 ### C1. Producer
 - WHAT'S MOVING: The Producer desk: compares candidates against what has been told, casts and briefs the hour (Presenters scope chain, step 3 — one desk owns the outline, or continuity frays).
-- WHERE IT MOVES: Between the pools and the Writer.
-- HOW IT MOVES: Producer holds the told context, judges candidates against it, outlines the hour, casts every segment, and writes the segment briefs (cast pair + profiles + repertory truth + the segment's job). The Writer may flag a casting problem back; Producer decides — the Writer never recasts.
+- WHERE IT MOVES: Between the schedule and Scout upstream; between the pools and the Writer downstream.
+- HOW IT MOVES: Producer holds the told context; reads the schedule and writes Scout's prompt for each block before the gather (B2 — the kinds allowed to fill the time, what the block needs, its feel and vibe); judges candidates against the told books; outlines the hour; casts every segment; and writes the segment briefs (cast pair + profiles + repertory truth + the segment's job). The Writer may flag a casting problem back; Producer decides — the Writer never recasts.
 - HOW LONG IT MOVES: Per chunk, one chunk ahead of air.
 
 ### C2. The told register (the book)
@@ -214,3 +214,5 @@
 *Corrections, second round (2026-12-21, Alex's re-examination, incorporated by Remmy's hand): §A2/F2 — INTERACTION now stands in the rundown's slot kinds, as F2 already declared it a kind of its own; the contradiction is closed by aligning A2 to F2, not by nesting interaction inside PRESENTER. §D2 — a slot's three end-states named (FILLED / SHORT ON SUPPLY / SHORT ON WRITING). §E2 with §D1 — joins after folding are recalculated at the receiving hour's production against the final assembled sequence. §B1 — Scout (editorial) and the Gatherer (retrieval) stand as distinct responsibilities. §D4 — bumpers trigger at eligible joins in the final produced sequence. Ben's ruling the same evening: the scope is what he has already ruled; the work stands approved; nothing he has decided is to be handed back to him as an open question.*
 
 *Correction, third round (2026-12-21 18:45, BEN's ruling, superseding the second round's A2/F2 alignment): the schedule is an outline and cannot dictate interactions; interactions solely exist in the writing, and in what Scout finds. §A2 no longer lists INTERACTION among the rundown's slot kinds, and §F2 is rewritten to carry the ruling. The A2/F2 contradiction Alex found is therefore closed the other way than the second round closed it: not by scheduling interaction, but by Ben's word that interaction was never the schedule's to command. Named here as a change, at his direction — nothing overwritten silently.*
+
+*Addition, fourth round (2026-12-21 18:50, BEN's ruling, fleshing out the Producer–Scout mechanic): the Producer looks at the schedule and tells Scout exactly the different kinds of things Scout can fill that time with; what Scout decides is up to Scout — he has his time, he knows his chunks, and he has the prompt from the Producer explaining what he needs and what's allowed, the feel, the vibe. §B2 is rewritten to carry it (the brief is the Producer's prompt to Scout: needs, allowed kinds, feel, vibe) and §C1 gains the duty upstream of the gather. Sent to the Stage 3 builder in flight, in Ben's own words, the same evening.*
