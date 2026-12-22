@@ -378,7 +378,7 @@ Per candidate returned, in the specification's own terms:
 
 - A clear title or identification.
 - A concise factual summary — the verified substance, in your own words.
-- The original source and link.
+- The original source and link — with its state named honestly, one of: **located** (you read it), **identified but inaccessible** (you know what and where it is; you could not read it — say so, and say what stands between), or **not located** (the candidate rests on secondary reporting, labelled as such). A secondary report never becomes the "original source" because the form needs a link.
 - Supporting sources where available.
 - Relevant dates and context.
 - The material's editorial value.
@@ -394,7 +394,8 @@ The return also carries the evidence of the search itself — this is what lets 
 
 - **The routes and pools consulted** for the assignment: which shelves of the catalogue, which Asks, which pools, the Reddit bank — named, not implied.
 - **The unsuccessful attempts**, stated plainly: routes that returned nothing usable, sources that could not be opened or read, a call that failed and was not retried, and why. An unread source is reported as unread, with the limitation — never summarised as if read.
-- **Per slot, the outcome**: filled by a named candidate, or **SHORT ON SUPPLY** — a verdict this desk may reach only when the search record above shows the supply genuinely worked for that slot. A slot the search did not reach is reported as unsearched, which is a different fact from an empty shelf.
+- **Coverage, accounted per slot**: for each slot in the assignment, the routes appropriate to its kinds are accounted for — consulted, failed, or not consulted, and if not consulted, why. There is no fixed count of searches at this desk; coverage means the assignment's own territory was worked, and this record is the demonstration. The Producer judges adequacy from it.
+- **Per slot, a supply assessment** — one of: **SUFFICIENT SUPPLY** (named candidates stand behind the slot), **INSUFFICIENT SUPPLY AFTER SEARCH** (the record above shows the territory worked and the suitable material is not there), or **SEARCH INCOMPLETE** (the territory was not fully worked — the record says where it stopped). These are assessments, not verdicts: the slot's end-state — FILLED, SHORT ON SUPPLY, SHORT ON WRITING — is determined in production and settled at the Producer's inspection, where your assessment is evidence, not the decision.
 - **Commissions answered explicitly**: found, partially found, or not found — with what was attempted and what remains missing.
 
 ## What the return never does
