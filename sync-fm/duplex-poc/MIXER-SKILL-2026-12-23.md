@@ -1,4 +1,6 @@
-# MIXER SKILL — sync fm (draft, 2026-12-23)
+# MIXER SKILL — sync fm (ADOPTED 2026-12-23)
+
+*Status: ADOPTED by Ben's tap, 2026-12-23 13:06, on Alex's closed examination (second examination: CLOSE, amendments applied). This skill governs the Mixer's assembly from here. It amends the settled Stage B design's Mixer section in the three named places below; the design's authorship boundaries stand.*
 
 *The Mixer's assembly procedure. Drafted by Remmy from the mixing research (`MIXING-RESEARCH-2026-12-23.md`, sourced) and Ben's rulings, for Alex's examination. It does not govern anything until Ben adopts it on Alex's closed examination. Where it changes the settled Stage B design (`STAGE-B-DESIGN-JOINT-2026-12-23.md`, `cb9a9358`), the change is named as a change, in the open, below.*
 
