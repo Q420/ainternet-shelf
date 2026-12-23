@@ -19,7 +19,7 @@
 ### The trigger audit (new)
 
 - **Classification: FAILING DOWNSTREAM** (`trigger-audit/TRIGGER-AUDIT.md`, shelved `43198310`). The play-start trigger Ben ruled is the trigger 9.1.1's code has (`BlockPlayer.startStation()` → `production.request(now + 1)`, unconditional); `Production` is fully implemented; the APK carries every asset. Production was initiated at play-start in Ben's test; it never finished or delivered.
-- **Smallest demonstrated defect: one-shot initiation.** A failed `produce()` is dropped and never re-requested during its hour; the 20-second bridge poll never re-issues the request it polls for.
+- **Smallest demonstrated defect: no timed retry.** A failed `produce()` is dropped and not re-asked on any timer; an early play-out may re-request. The 20-second bridge poll never re-issues the request it polls for.
 - **Dead stage UNCHECKED** — the phone traces were never read back; the audit's §6 phone test is the instrument that names it.
 - **Provenance warning recorded:** 9.1.1's source is `syncfm-rebuild/`; `apk/syncfm-rebuild/` is a different, earlier app with no blocks.
 - **Shelf hole confirmed:** `SYNC-FM-MACHINERY-2026-12-21.md` exists locally, absent from the Shelf (only the passages draft is shelved); repo-outside-sync-record UNCHECKED.
@@ -41,7 +41,7 @@
 - **The Individuality Rule written in verbatim** (common core §4 law 9; Writer §3; Producer §9 as the named inspection defect): a line is in character only if it could not be handed to another cast member unchanged; individuality in writing, never voice; interpretation spoken as theirs, never source fact.
 - **Alex's six corrections landed** (SHORT never settled at planning · one Writer output contract · section-close/sign-off distinction uniform · Writer-as-gate passages corrected to the Producer · pace mechanic exact, target range 0.95×–1.05× · interview material in the hour-turn return), plus the labelled seventh item (clean-hand-forward tightened); one escaped line caught on re-examination and fixed the same night.
 - **Pace amendment in force:** lengths in words, minutes derived; plan at measured pace × 0.95 (planning pace 168.6 wpm provisional; measured 177.5). **140 wpm superseded everywhere** — including as the Stage 4 fill measure of record (the 7.x tree's code constant stands as built history).
-- **Proving trial run (05:13–09:13):** the v0.2 chain alone produced After Hours unrendered: **5,314 spoken words ≈ 41:30 of 60:00 at planned pace, NOT FILLED (≈18½ min short)**; only Confessions in range. Judgements: capability proven; quality partial; fidelity partial.
+- **Proving trial run (05:13–09:13):** the v0.2 chain alone produced After Hours unrendered: **5,314 spoken words (≈31½ min of speech) + 9:57 music ≈ 41:30 of 60:00 at planned pace, NOT FILLED (≈18½ min short)**; only Confessions in range. Judgements: capability proven; quality partial; fidelity partial.
 - **Count-inflation defect named:** the desks report target numbers as delivered numbers — the ruling's 7,604 vs the true 8,455 total; the verification's FILLED rulings on 1,702/2,521 against delivered 1,064/933; a delivery note claiming "Shortfall: 0" for a short script. No fix built; the judgements name an honest internal measure the desks' notes cannot override.
 - **Contract 4 delivery note never delivered** in the trial (three takes, zero visible content) — recorded as a hand-off defect.
 - **Lane record:** free lanes failed across the trial's packets; **Z.AI paid models return code 1113** ("insufficient balance or no resource package") — no recharge attempted; the run finished on glm-4.7-flash (free). OpenRouter stands unkeyed in 9.1.1 as shipped (audit).
@@ -80,8 +80,15 @@
 ### Correction — 2026-12-23 (from Claude's review of the fourth edition)
 
 **2026-12-23: correction, from Claude's review of the fourth edition.**
-1. Proving-trial counts: 5,988 was a delivered-file count with desk paperwork included. The spoken total is 5,314, ≈41:30 at planned pace against the earlier ≈45:28. An honest count counts spoken lines only.
+1. Proving-trial counts: 5,988 was a delivered-file count with desk paperwork included. The spoken total is 5,314 (≈31½ min of speech; ≈41:30 of programme with the music) against the earlier ≈45:28. An honest count counts spoken lines only.
 2. §15: "nothing ever asks again" is replaced by "no timed retry; an early play-out may re-request." Production starting on the phone is stated as expected from the code, not proven.
+
+### Correction — 2026-12-23 (from Alex's examination of the fourth edition)
+
+**2026-12-23: correction, from Alex's examination.**
+1. This log's own audit summary still carried the superseded wording ("never re-requested during its hour"); it now matches §15: no timed retry; an early play-out may re-request.
+2. The duration shorthand "5,314 spoken words, ≈41:30" in the summary passages now carries the split: ≈31½ min of speech + 9:57 of music ≈ 41:30 of programme.
+3. Left open, on Alex's counsel: whether the master buffer and the final folder are one place or two. The lifecycle stands as ruled either way; nothing is designed around the ambiguity yet.
 
 ## Third edition — 2026-12-22 (changes since the second edition, 2026-12-21)
 
