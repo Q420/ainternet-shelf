@@ -2,6 +2,8 @@
 
 Built on: Stage A results (STAGE-A-REPORT.md), Ben's authored pacing gradient, and the curriculum filed in CONVERSATION-LAYER-TAXONOMY-2026-12-23.md. Alex examined the Stage A evidence and designed the gradient's pipeline shape; Remmy concurs. This remains a proposal for Ben's ruling.
 
+**Reconciled 2026-12-23 (Ben's tap, 04:11)** to the full four-part assembly Ben named at 04:07 — "We have the full system. Everything the writer needs" — closing the omission Alex flagged at 04:10: the design now explicitly carries all four parts of the writer's instrument: **(1) the Individuality Rule** (who is speaking), **(2) the pacing gradient** (when they respond), **(3) the conversation-layer taxonomy** (how people interact beneath the words), **(4) the Phonon punctuation craft** (how the writing steers the actual voice). Alex holds the assembly as the scope; the Stage B run tests the complete instrument, not the gradient alone.
+
 ## Alex's assessment of Stage A
 
 Stage A proves floor correction and self-overlap enforcement work; it does not yet prove the full system. Its key finding: Stage A replaced incorrect timing with correct but uniform timing — the reason Stage B tests authored pacing. Two carries: (1) the word ruler's line-head precision was ~±0.16 s, so Stage B's mid-line anchor tolerance should be at least ±0.2 s; (2) render tails are inside the floor arithmetic — if a gap is to mean reflection, it must be measured from the end of the WORDS, not the end of the audio file; a tail must not consume the reflection.
@@ -22,6 +24,16 @@ The gradient applies to EVERY speaker and EVERY ordinary foreground turn. Each c
 
 Backchannels and other listening-layer events remain distinct from foreground turns: they are authored where they serve the exchange, not used to evade the foreground pace requirement. No quota requires every category or every mark to appear.
 
+## The Individuality Rule — who is speaking (part 1 of the assembly)
+
+In force verbatim across the station's papers: every line is written for one person, from their profile; a line is in character only if it could not be handed to another cast member unchanged. Interpretation is spoken as the presenter's, never as source fact. Stage B's two voices are held to the same authorship standard — equal for every cast member, no speaker written thinner because the other carries the scene. The review applies the hand-over test to the finished page: any line that could pass to the other speaker unchanged is an individuality failure, named as a writing failure, however well it is paced. Pacing cannot rescue a line that belongs to nobody.
+
+## The Phonon punctuation craft — how the writing steers the voice (part 4 of the assembly)
+
+The writer controls the voice itself through the text, and the evidence is measured, not hoped: the Phonon punctuation experiment (2026-12-21, 26 recordings, same voice, same words, punctuation only; PHONON-PUNCTUATION-EXPERIMENT-MEASUREMENTS-2026-12-21.md). Ellipses and sentence breaks lengthen delivery 18–34% and usually cut loudness 8–25%; reflective and hushed shapings lower median pitch 1–2.2 semitones; exclamation widens pitch range but barely lifts median pitch (best +0.64 semitones) — excitement must be carried by the words themselves, and the skill must never teach "exclamation mark equals excited." Two shapings measured no effect at all; the null results are part of the teaching. Shaping is voice-specific: Harper and Preston answer the same punctuation differently, so the craft is taught per voice from the measurements, never as universal promises.
+
+Pacing and punctuation are separate controls, and the design keeps them separate: the gradient governs the interval BETWEEN speakers; punctuation shapes delivery WITHIN a line. The mixer applies the authored gap from the end of the last spoken word and does not subtract, extend, or otherwise compensate for punctuation-shaped delivery inside the line — a punctuation-created pause is never counted twice. The writer, in turn, composes knowing both instruments: a line already trailing off on an ellipsis under a held mark compounds, and that compounding is the writer's choice to make deliberately, visible in the pace audit against the line's own ending.
+
 ## Named Stage B deliverable — Playwright skill revision
 
 **Deliverable:** a revised Playwright skill, teaching conversational pacing as craft, not merely listing notation. It must be completed before the Stage B writing run and used to brief the writer. The skill must teach the reasoning behind the gradient:
@@ -32,6 +44,8 @@ Backchannels and other listening-layer events remain distinct from foreground tu
 - Pace is a deliberate expressive resource. Spend it where it communicates something; do not distribute it uniformly or add pauses as decoration.
 - This applies to every speaker. Timing follows the intensity of each speaker's current thought, never a character-level habit or default.
 - The writer must understand the conversational layer beneath the words and choose selectively. The purpose is lived interaction, not a checklist of mannerisms.
+- Every line is written for one person, from their profile, under the Individuality Rule: word choice, rhythm, concerns and reactions belong to that character. The skill teaches the hand-over test as the writer's own check — if a line could be handed to another cast member unchanged, it is not yet in character.
+- The writer steers the voice through punctuation, taught from the Phonon measurements: what ellipses, breaks, reflective and hushed shapings, and exclamation actually do on this engine (including the null results and the per-voice differences), and the standing consequence — excitement is written into the words, never punctuated in. Punctuation inside a line and the pace mark between lines are separate instruments; the skill teaches both, and how they compound.
 
 The skill must incorporate Ben's curriculum in CONVERSATION-LAYER-TAXONOMY-2026-12-23.md. Teach its ten categories in their three families:
 
@@ -57,6 +71,7 @@ Evidence of learning is assessed from the finished page and its pace audit:
 4. **Selective use of the conversation layer:** the page uses backchannels, overlap, pauses, repairs, fillers, reactions, prosody, alignment, softened disagreement and turn-taking signals only where they serve the exchange. Their absence is valid where they would be artificial. No category quota.
 5. **Natural unevenness:** the page does not mechanically alternate marks, insert a mannerism at regular intervals, or use all four marks merely to demonstrate vocabulary. A stretch of clean dialogue is acceptable when the scene calls for it.
 6. **Counterfactual understanding:** during review, the writer must be able to identify at least one moment where a different mark would change the implied thought or emotional meaning, and explain why the chosen mark is better. This is a short explanation of craft judgement, not extra spoken copy or a request to add more marks.
+7. **Individuality and voice-craft:** every line passes the hand-over test (it could not be given to the other speaker unchanged), and the page's punctuation shaping stays inside the measured Phonon behaviour — effects claimed in the writing are effects the experiment demonstrated, per voice, null results respected.
 
 Mechanical compliance — marks present, all speakers labelled, taxonomy items sprinkled in — is NOT proof of learning. If the marks are formally valid but the reasoning is generic, the distribution is patterned, or the conversational layer feels checklist-driven, the writing has not passed. The test is whether the writer makes context-sensitive decisions without being told where to place them.
 
@@ -66,7 +81,7 @@ Pace rides inside the event's placement object and is carried as faithfully as t
 
 ## The mixer
 
-An executor, not an improviser: (1) measure word positions in each individual render; (2) find the end of the last spoken word in each foreground event; (3) resolve the floor; (4) apply the authored pace from the frozen profile, measured from the spoken-word end; (5) place unders at their exact word anchors; (6) preserve written interruptions and simultaneous speech; (7) reject unintended same-speaker foreground overlap. Render tails stay measurable; tail overlap is reported separately from word-level overlap. The same pace profile applies to every voice; the mixer does not infer timing from speaker identity.
+An executor, not an improviser: (1) measure word positions in each individual render; (2) find the end of the last spoken word in each foreground event; (3) resolve the floor; (4) apply the authored pace from the frozen profile, measured from the spoken-word end; (5) place unders at their exact word anchors; (6) preserve written interruptions and simultaneous speech; (7) reject unintended same-speaker foreground overlap. Render tails stay measurable; tail overlap is reported separately from word-level overlap. The same pace profile applies to every voice; the mixer does not infer timing from speaker identity. The mixer never compensates for punctuation-shaped delivery inside a line: the authored gap is applied whole from the spoken-word end, so a punctuation-created pause is never counted twice — compounding between a line's own trailing shaping and its incoming mark is the writer's deliberate choice, audited as such.
 
 ## Stage B terms
 
@@ -84,9 +99,9 @@ The review also checks the conversation layer selectively: whether chosen backch
 
 ## Success and failure
 
-Success requires ALL of: page and JSON agree exactly · pace marks survive translation for every speaker · measured latency matches the frozen profile · the mid-line under lands at its named word · floor correct · no unintended self-overlap · contrasting moments appropriately paced · every speaker demonstrates context-sensitive timing · conversation-layer behaviours are selective rather than quota-driven · the writer can explain the meaning of a consequential pacing choice · ~300 words independently counted · Ben hears a natural conversation.
+Success requires ALL of: page and JSON agree exactly · pace marks survive translation for every speaker · measured latency matches the frozen profile · the mid-line under lands at its named word · floor correct · no unintended self-overlap · contrasting moments appropriately paced · every speaker demonstrates context-sensitive timing · conversation-layer behaviours are selective rather than quota-driven · the writer can explain the meaning of a consequential pacing choice · every line passes the hand-over test (no line could be handed to the other speaker unchanged) · the page's punctuation shaping claims only effects the Phonon measurements support, per voice · ~300 words independently counted · Ben hears a natural conversation. The run tests the complete four-part instrument; a pass on the gradient alone is not a pass.
 
-Failure is named by layer: right mark + wrong delay = mixer · right delay + emotionally wrong mark = writing · mark lost in translation = typesetter · one speaker left on a default = writing/specification failure · taxonomy treated as a checklist = writing failure · every measurement passes but Ben hears a metronome = NOT PASSED.
+Failure is named by layer: right mark + wrong delay = mixer · right delay + emotionally wrong mark = writing · mark lost in translation = typesetter · one speaker left on a default = writing/specification failure · taxonomy treated as a checklist = writing failure · a line that could be handed to the other speaker unchanged = individuality failure (writing) · delivery promised beyond the measured Phonon behaviour = writing/specification failure · every measurement passes but Ben hears a metronome = NOT PASSED.
 
 Centre principle: **the playwright writes the words and rhythm; the skill teaches the judgement; the typesetter preserves it; the mixer performs it.**
 
