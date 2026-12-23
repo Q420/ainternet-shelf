@@ -1,0 +1,22 @@
+Stage A mix verification transcript (Whisper base, segments only) — duplex-poc-stageA-2026-12-23.mp3
+  0.00-  8.84  The 1117 from Euston, listener calls it she's in the quiet carriage, seat 42, and a man sits opposite, doesn't speak.
+  8.84- 10.68  Just watches.
+ 10.68- 12.72  And knows her name.
+ 12.72- 17.92  Before she says a word, opens with evening Sarah. She never told him.
+ 17.92- 20.28  Beat, did she look up?
+ 20.28- 26.68  She's telling it straight, she freezes. Ticket in hand. He nods at it like he's reading the name there.
+ 26.68- 29.88  But the ticket says S, Jenkins.
+ 29.88- 31.52  Exactly.
+ 31.52- 37.72  He said Sarah, full first name, not S, not men's, Jenkins.
+ 37.72- 40.08  Delia, the travel desk.
+ 40.08- 42.72  And what happened to the woman afterward?
+ 42.72- 46.32  We're at time. The desk is waiting on the line.
+ 46.32- 49.72  The man on the train. Did he get off at crew?
+ 49.72- 52.84  She doesn't say. The call ends there.
+ 52.84- 55.60  Convenient.
+ 55.96- 57.28  Huh.
+ 57.28- 59.36  Next week then.
+ 59.36- 60.76  Next week.
+Key checks: e5's line begins 17.92, AFTER e3's line ends (17.92) — baseline had it at ~14.43, mid-e3.
+e15 begins 49.72, after e13 ends (49.72) — baseline had it at 44.53, over e13's tail.
+No "Right" (e4) and no "Mm" (e14) anywhere — the A3 exclusions are absent from the audio, as declared.

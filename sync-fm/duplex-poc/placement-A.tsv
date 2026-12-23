@@ -1,0 +1,22 @@
+event	speaker	kind	rel	of	start_s	end_s	duration_s	status	resolution
+e1	WILLIAM	line	start		0.0	10.64	10.64	placed	scripted start
+e2	DELIA	line	after	e1	10.79	12.63	1.84	placed	after e1 (end 10.64) + 0.15
+e3	WILLIAM	line	after	e2	12.78	17.9	5.12	placed	after e2 (end 12.63) + 0.15
+e4	WILLIAM	under_ack	under	e3	12.78	13.98	1.2	EXCLUDED-A3	A2 word rule (HYPOTHETICAL): start(e3) 12.78 + measured start of 'before' in host render (0.00)
+e5	DELIA	line	after	e4	18.05	20.21	2.16	placed	FLOOR RULE: scripted of=e4 is an under_ack (never an anchor); resolved to last foreground end 17.90 + 0.15
+e6	WILLIAM	line	after	e5	20.36	26.52	6.16	placed	after e5 (end 20.21) + 0.15
+e7	DELIA	line	after	e6	26.67	29.71	3.04	placed	after e6 (end 26.52) + 0.15
+e8	WILLIAM	line	after	e7	29.86	31.3	1.44	placed	after e7 (end 29.71) + 0.15
+e9	DELIA	line	after	e8	31.45	37.53	6.08	placed	after e8 (end 31.30) + 0.15
+e10	WILLIAM	line	after	e9	37.68	40.24	2.56	placed	after e9 (end 37.53) + 0.15
+e11	DELIA	cut_in	cut_in	e10	40.04	42.52	2.48	placed	cut_in: end(e10) 40.24 - 0.20
+e12	WILLIAM	line	after	e11	42.67	46.11	3.44	placed	after e11 (end 42.52) + 0.15
+e13	DELIA	line	after	e12	46.26	49.54	3.28	placed	after e12 (end 46.11) + 0.15
+e14	DELIA	under_ack	under	e13	46.26	47.7	1.44	EXCLUDED-A3	A2 word rule (HYPOTHETICAL): start(e13) 46.26 + measured start of 'the' in host render (0.00)
+e15	WILLIAM	line	after	e14	49.69	52.65	2.96	placed	FLOOR RULE: scripted of=e14 is an under_ack (never an anchor); resolved to last foreground end 49.54 + 0.15
+e16	DELIA	line	after	e15	52.8	54.32	1.52	placed	after e15 (end 52.65) + 0.15
+e17	WILLIAM	with	with	e16	52.8	54.32	1.52	placed	with: start(e16) 52.80
+e18	NONE	pause	after	e17	54.47	55.67	1.2	placed	after e17 (end 54.32) + 0.15
+e19	WILLIAM	reaction	after	e18	55.82	57.02	1.2	placed	after e18 (end 55.67) + 0.15
+e20	DELIA	line	after	e19	57.17	59.09	1.92	placed	after e19 (end 57.02) + 0.15
+e21	WILLIAM	line	after	e20	59.24	60.76	1.52	placed	after e20 (end 59.09) + 0.15
