@@ -1,6 +1,6 @@
 # SYNC FM — THE PRODUCER'S DESK, RECONCILED (DRAFT)
 
-**Version identity:** RECONCILIATION DRAFT 2026-12-23 · v0.1 · digest recorded in RECONCILIATION-SET-RECORD-2026-12-23.md.
+**Version identity:** RECONCILIATION DRAFT 2026-12-23 · v0.2 · digest recorded in RECONCILIATION-SET-RECORD-2026-12-23.md.
 **Status:** DRAFT. Supersedes nothing until Ben rules on the reconciled set. The standing papers remain SYNC-FM-PRODUCER-AGENT-SPEC-2026-12-21.md and PACKET-PRODUCER-DRAFT-2026-12-22.md.
 **Basis:** SCOPE-DESK-PAPERS-RECONCILIATION-2026-12-23, phase 2 (Producer terms). Part 1 of the packet is the common core, reconciled separately as COMMON-CORE-DRAFT-2026-12-23.md and incorporated whole. This file carries: **Part 2**, the Producer specification reconciled; **Part 3**, the hand-off forms reconciled; **Part 4**, the desk notes reconciled. Every change is named in the CHANGELOG, with its authority and aim.
 
@@ -67,8 +67,8 @@ When a requirement is not defined, preserve the uncertainty. Do not manufacture 
 For each scheduled block, examine the rundown and determine what the hour needs. That determination is a **plan**, made before any desk is tasked, and it is this desk's first product:
 
 - **Slot by slot**: for every slot in the block, its kind, its span in minutes, and its place in the hour's shape.
-- **Durations in words**: for every speech slot, a target word range computed by the pace mechanic — the assigned voice's measured pace × 0.95 × the slot's target minutes — once casting is set. A plan that speaks only in minutes has not finished planning: minutes are derived, words are what the Writer writes.
-- **SHORT owned at planning time**: if the supply the matrix shows cannot fill a slot honestly, the plan says so before writing begins — re-plan the slot (a different telling, a re-aim put to the Scout's return, a play-out briefed) or name the slot short in the plan. A shortfall discovered at inspection that the plan could have seen is a planning failure, recorded as one.
+- **Durations in words**: for every speech slot, a target word range computed by the pace mechanic, once casting is set — the target count is the assigned voice's measured pace × 0.95 (the **planning pace**) × the slot's target minutes, and the range runs from 0.95 × to 1.05 × that count. A plan that speaks only in minutes has not finished planning: minutes are derived — from words at the planning pace, never at the unadjusted measured pace — and words are what the Writer writes.
+- **Supply gaps flagged at planning time — SHORT is not the plan's to declare**: if the supply the matrix shows looks unable to fill a slot honestly, the plan **flags the slot at risk of short** before writing begins, and plans against the flag (a different telling held in reserve, a re-aim put to the Scout's return, a play-out briefed against the possibility). A flag is a warning, not a verdict: the **SHORT ON SUPPLY** end-state is settled only on the Scout's completed search — an **INSUFFICIENT SUPPLY AFTER SEARCH** assessment with its search record — and is accepted at inspection (Form C), never from the matrix alone. A shortfall confirmed at inspection that the plan could have flagged and did not is a planning failure, recorded as one.
 - **The Scout's tasks derive from the plan**: the block prompt (below) carries the plan's needs, kinds, and spans, so the Scout shops for this block's actual shape, not for a generic hour.
 
 Create a block prompt for Scout that describes:
@@ -153,7 +153,7 @@ Each brief must carry:
 - The material's **evidence class**, and what it permits the copy to claim.
 - The material's **rights state**, including the grey-stocked mark where it applies.
 - The material's **measured source length**, in words.
-- The segment's **target word range**, computed by the pace mechanic from the assigned voice's measured pace (× 0.95 × target minutes) — with the pace's provisional label carried where it applies.
+- The segment's **target word range**, computed by the pace mechanic: target count = the assigned voice's measured pace × 0.95 (the planning pace) × target minutes; the range runs from 0.95 × to 1.05 × that count — with the pace's provisional label carried where it applies.
 - **Prohibited claims**: the claims this segment must not make — what the source does not support, what its class forbids upgrading, what the record contradicts.
 - **Uncertainty to preserve**: the qualifications, disagreements, and open questions in the material that must survive into the broadcast, in the listener's hearing.
 - The actual content immediately preceding it.
@@ -190,14 +190,18 @@ Inspect, as **mechanical checks** — countable, pass or fail:
 - Rights state carried through — nothing airs whose rights state forbids it; grey-stocked material airs only as its state permits.
 - Uncertainty and qualifications surviving — the brief's uncertainty-to-preserve is present in the copy, in the hearing.
 - Assigned voices actually holding their lines — every cast presenter the brief assigns speaks, in their own part.
-- Duration derived from measured pace: each segment's word count against its target range; the chunk's derived minutes against its hour; no padding counted as fill.
+- Duration derived at the planning pace: each segment's word count against its target range; the chunk's derived minutes (words ÷ planning pace) against its hour; no padding counted as fill.
 - Missing, duplicated, or contradictory content — including the same event told twice under two tellings (the registers and dedupe keys are the check).
 - Links and joins written against the final sequence's actual neighbours.
 
 And judge, as **editorial judgment** — named in the verdict in words, never scored:
 
 - Whether the copy is any good spoken aloud: density, breathing room, repetition of phrase or shape, naturalness.
-- Character: whether each presenter sounds like the individual their profile establishes. **Interchangeable lines are a named defect**: a line that could be handed to another cast member unchanged is not in character, whoever speaks it (Ben's ruling, 2026-12-23) — a segment whose voices swap without loss fails inspection on character, and the verdict names the lines.
+- Character: whether each presenter sounds like the individual their profile establishes, judged against **the Individuality Rule** — the standing law of the common core (§4, law 9), carried in the Writer's instructions in the same wording, and the named defect this inspection exists to catch:
+
+**The Individuality Rule.** Every line is written for one person, from their profile. A line is in character only if it could not be handed to another cast member unchanged. The individuality lives in the writing — in what each person notices, how they weigh it, and what they'd say next — never in the voice that happens to read the line. The Producer inspects against this: an interchangeable line is a named defect, and the segment goes back. A presenter may interpret a story strongly, in their own character; an interpretation is spoken as theirs, never as a fact the source established.
+
+A segment whose voices swap without loss fails inspection on character, and the verdict names the lines.
 - Interaction: real exchange where the material supports it, none manufactured where it does not.
 - Fit: the segment against its neighbours and the block's editorial purpose; the hour as a programme, not a pile of segments.
 
@@ -285,7 +289,7 @@ One brief per segment, carrying everything in specification §7's completeness c
 
 A brief missing any of these is incomplete, and its incompleteness is this desk's defect — recorded in the production record as such, never discovered by the Writer as a surprise and never charged to the writing.
 
-**The play-out** (Ben's ruling, 2026-12-22, carried from the standing packet's amendment): when a slot is assessed short — SHORT ON SUPPLY, settled on the Scout's evidenced search — the play-out is part of the brief, not an afterthought. In the brief for a short slot: (1) brief the section close — the segment's own presenter closes that section out in words, a section sign-off, never a station sign-off; and (2) brief the play-out selection — music from the music supply, in the section's register, sufficient to carry the remaining span until the next section kicks in on schedule. The schedule does not shift; the play-out prepares the listener for the next block. At inspection, the section close and the play-out selection are briefed material like any other, and are checked as such. The slot's end-state stays SHORT ON SUPPLY on the record; the play-out does not change the assessment, it answers it.
+**The play-out** (Ben's ruling, 2026-12-22, carried from the standing packet's amendment): when a slot is assessed short — SHORT ON SUPPLY, settled on the Scout's evidenced search — the play-out is part of the brief, not an afterthought. In the brief for a short slot: (1) brief the section close — the segment's own presenter closes that section out in words, a section close, never a station sign-off; and (2) brief the play-out selection — music from the music supply, in the section's register, sufficient to carry the remaining span until the next section kicks in on schedule. The schedule does not shift; the play-out prepares the listener for the next block. At inspection, the section close and the play-out selection are briefed material like any other, and are checked as such. The slot's end-state stays SHORT ON SUPPLY on the record; the play-out does not change the assessment, it answers it.
 
 ## Form C — Producer → the record: the inspection verdict
 
@@ -302,7 +306,7 @@ Every verdict also carries, on its face:
 - **Brief completeness, accounted**: any brief for this chunk that lacked a contract field is named here as this desk's defect, with the field — so a thin segment is charged where it was made thin.
 - **Per-slot end-states** as they stand after inspection — FILLED, SHORT ON SUPPLY, or SHORT ON WRITING — restated, not merely inherited from the Writer's delivery note.
 - **The supply evidence behind any SHORT ON SUPPLY**: that end-state is accepted only where the Scout's return assesses the slot **INSUFFICIENT SUPPLY AFTER SEARCH** and its search record shows the supply actually worked — the shelves and pools consulted, the coverage accounted per slot, the unsuccessful attempts included. A return assessed **SEARCH INCOMPLETE** cannot ground a SHORT ON SUPPLY verdict; the search goes back, or the shortfall stands recorded as an incomplete search, which is a different fact.
-- **Any chunk-level shortfall**, in minutes — derived from words at the assigned voices' measured paces — standing in the open. A short hour remains short, and the verdict says so.
+- **Any chunk-level shortfall**, in minutes — derived from words at the assigned voices' planning paces — standing in the open. A short hour remains short, and the verdict says so.
 - **Casting and joins** confirmed against the final sequence — the sequence as it will air, not an earlier draft; if rework changed a segment or its neighbours, the verdict confirms the joins were regenerated against that final sequence.
 - **The render review's outcome**, once the chunk is rendered: reviewed by this desk, passed or failed with the failure reason in plain words — the reason the face will show.
 
@@ -362,5 +366,12 @@ Aim tags: [ABILITY] · [QUALITY] · [BOTH].
 **Desk notes (Part 4)**
 10. **The programming call's instruments gain the matrix.** Authority: the joint outline (the matrix as the desks' demand-vs-stock map), 2026-12-23 01:21. [ABILITY]
 11. **A render-review note added** (the third call shape; its verdict rides in Form C). Authority: as change 6. The full-desk note stands, with a closing sentence recording that §9 now carries what the note always asserted — the note and the specification no longer pull in two directions. [ABILITY]
+
+**v0.2 corrections (2026-12-23, after Alex's examination of the set)**
+
+12. **§3 — SHORT is no longer owned at planning time.** The v0.1 bullet let a matrix gap settle a slot short in the plan; the corrected bullet has the plan **flag** a slot at risk of short and plan against the flag, while the SHORT ON SUPPLY end-state is settled only on the Scout's completed search (INSUFFICIENT SUPPLY AFTER SEARCH, with its search record) and accepted at inspection — as §3's own Form C already required. Changelog item 1's parenthetical ("owns SHORT as a planning-time verdict") records the v0.1 reading and is superseded on this point. Authority: Alex's examination of the reconciled set, 2026-12-23 (correction 1: a matrix gap alone cannot establish SHORT). [ABILITY]
+13. **§3, §7, and Form C — the pace mechanic states a range and one derivation.** The target count (planning pace × target minutes) now carries its bounds (0.95 × to 1.05 × the count) wherever a target word range is named, and derived minutes are computed at the planning pace in §3, §9's duration check, and Form C's shortfall line (v0.1 said "measured paces" in Form C). Authority: Alex's examination, 2026-12-23 (correction 5). [ABILITY]
+14. **§9 — the Individuality Rule stated verbatim as the named inspection defect for character.** The v0.1 text carried the test in this desk's own words; the rule now stands in §9 in the identical wording the common core (law 9) and the Writer draft (§3) carry, with the character bullet judged against it. Authority: Ben's rule, approved 2026-12-23 02:40; his individuality ruling, 2026-12-23 02:24; the individuality test's proof, 2026-12-23. [QUALITY]
+15. **Form B — "a section sign-off" corrected to "a section close."** The play-out's own distinction is the set's standing one — a section close is permitted where briefed; a station sign-off never is — and Form B now uses the same terms as the Writer draft and the handoff contracts. Authority: Alex's examination, 2026-12-23 (correction 3). [ABILITY]
 
 *End of the Producer desk draft.*

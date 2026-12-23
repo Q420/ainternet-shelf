@@ -1,6 +1,6 @@
 # SYNC FM — THE SCOUT'S DESK, RECONCILED (DRAFT)
 
-**Version identity:** RECONCILIATION DRAFT 2026-12-23 · v0.1 · digest recorded in RECONCILIATION-SET-RECORD-2026-12-23.md.
+**Version identity:** RECONCILIATION DRAFT 2026-12-23 · v0.2 · digest recorded in RECONCILIATION-SET-RECORD-2026-12-23.md.
 **Status:** DRAFT. Supersedes nothing until Ben rules on the reconciled set. The standing papers remain SYNC-FM-SCOUT-AGENT-SPEC-2026-12-21.md, PACKET-SCOUT-DRAFT-2026-12-22.md, SCOUT-SKILL.md, and SCOUT-SOURCES.md.
 **Basis:** SCOPE-DESK-PAPERS-RECONCILIATION-2026-12-23, phase 2 (Scout terms). Part 1 of the packet is the common core, reconciled separately as COMMON-CORE-DRAFT-2026-12-23.md and incorporated whole. This file carries: **Part 2**, the Scout specification reconciled; **Part 3**, the return form reconciled; **Part 4**, the desk notes reconciled; **Part 5**, the Scout's Gathering Skill reconciled (Amendment 02's conflict resolved); **Part 6**, the sources paper's reconciled standing. Every change is named in the CHANGELOG, with its authority and aim.
 
@@ -437,7 +437,7 @@ The Scout **never invents an item, never pads a return, and never presents a sni
 ### Standing orders, reconciled
 - **Production never fetches live.** The Scout shops stock at production time; gathering ahead of need is the keepers' standing work and the Scout's direction of the Gatherer between blocks. There is no pile kept warm against a live dial, because there is no dial.
 - **The assignment is the Producer's; the choosing is the Scout's.** The block prompt sets the territory — kinds, feel, the plan's slots. Inside it, the Scout's judgment governs, and a discovery outside the prompt's letter but inside its purpose is returned and argued, not suppressed.
-- **The Scout reads sources; the Writer is the gate.** Nothing airs that the Writer has not stood behind — and the Writer can only stand behind what the return actually contains. The Scout's discipline is what makes the Writer's gate possible.
+- **The Scout reads sources; the Producer is the gate.** Nothing airs that the Producer has not inspected — pre-air inspection authority is the Producer's — and the Producer can only inspect what the return actually contains. The Scout's discipline is what makes the Producer's inspection possible.
 
 ## AMENDMENT 01 — A story keeps its identity (Ben, 2026-12-16) — STANDS
 
@@ -492,7 +492,7 @@ THE LAW (from the Scout's Gathering Skill, which governs your work):
 6. PRODUCTION NEVER FETCHES LIVE. You shop stock the keepers stocked ahead of need. If a shelf or a territory stands dark, report it dark — named to the shelf and the source class — rather than filling it with the unverified.
 7. HONESTY. Never invent an item. Never pad a return. Never present a snippet as a story. A small true return beats a large decorated one. A failed fetch is reported as a failure. Found is not verified: your return says, per candidate, which it is.
 
-STANDING ORDERS. The Producer's prompt sets the assignment's territory — kinds, feel, the plan's slots; inside it your judgment governs, and a discovery outside the prompt's letter but inside its purpose is returned and argued, not suppressed. The Writer is the gate for everything that airs, and the gate can only judge what your return actually contains.
+STANDING ORDERS. The Producer's prompt sets the assignment's territory — kinds, feel, the plan's slots; inside it your judgment governs, and a discovery outside the prompt's letter but inside its purpose is returned and argued, not suppressed. The Producer is the gate for everything that airs — pre-air inspection is the Producer's — and the gate can only judge what your return actually contains.
 
 THE CHECK. Before any return reaches the Producer, run the ten-point handoff checklist from the skill document on it (full text or marked; timestamp carried; freshness computed; time-word permission set; source + URL present; dedupe done against return, catalog, and register; summary written and labelled; catalog fields complete; architecture honoured; nothing invented). A candidate that fails any point is fixed, marked, or dropped before handover — never passed on hope.
 ```
@@ -539,5 +539,9 @@ Aim tags: [ABILITY] · [QUALITY] · [BOTH].
 
 **Sources paper (Part 6)**
 16. **SCOUT-SOURCES' standing changed from ranked diet to registry evidence; its measurements are not edited.** Authority: the reconciliation scope, phase 2 (the ranked diet gone; SCOUT-SOURCES in scope "as it bears on supply"); Alex finding 1. The paper's own unchecked item (publisher terms unaudited) is named in Part 6 and routed to the registry's per-source rights verification — the catalog's discharge of it, not its erasure. [ABILITY]
+
+**v0.2 corrections (2026-12-23, after Alex's examination of the set)**
+
+17. **The gate restored to the Producer.** Layer 1's standing orders and the constitution (Layer 3b) both named the Writer as "the gate for everything that airs" — a direct contradiction of the common core, the chain, and the Producer draft, all of which give pre-air inspection authority to the Producer. Both passages now name the Producer as the gate, in the same terms. Authority: Alex's examination of the reconciled set, 2026-12-23 (correction 4). [ABILITY]
 
 *End of the Scout desk draft.*

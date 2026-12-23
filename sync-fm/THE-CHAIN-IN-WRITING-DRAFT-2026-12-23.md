@@ -1,6 +1,6 @@
 # sync fm — THE CHAIN IN WRITING (RECONCILED DRAFT)
 
-**Version identity:** RECONCILIATION DRAFT 2026-12-23 · v0.1 · digest recorded in RECONCILIATION-SET-RECORD-2026-12-23.md.
+**Version identity:** RECONCILIATION DRAFT 2026-12-23 · v0.2 · digest recorded in RECONCILIATION-SET-RECORD-2026-12-23.md.
 **Status:** DRAFT. This draft supersedes nothing until Ben rules on the reconciled set. The standing text remains THE-CHAIN-IN-WRITING-2026-12-22.md.
 **Basis:** SCOPE-DESK-PAPERS-RECONCILIATION-2026-12-23 (Ben's approval, 2026-12-23 02:14–02:15), phase 1. Every change from the 2026-12-22 text is named in the CHANGELOG at the end of this file, with its authority. Both of the scope's aims are held in every change: restoring the desks' ability to write the next block, and lifting the quality of what they write.
 
@@ -150,10 +150,13 @@ its theme, its slots, their spans — and makes the block's
 minutes and its target in words. Targets are computed from the
 **pace mechanic**: each voice's pace is measured from produced
 work, lengths are planned in words, and minutes are derived —
-target words = the assigned voice's measured pace × 0.95 × the
-slot's target minutes. The 0.95 plans as if each voice speaks
-5% slower than measured, erring toward finishing inside the
-span. A voice's pace is labelled provisional until it has been
+the target count = the assigned voice's measured pace × 0.95
+(the planning pace) × the slot's target minutes, and the
+target word range runs from 0.95 × to 1.05 × that count. The
+0.95 plans as if each voice speaks 5% slower than measured,
+erring toward finishing inside the span; minutes are derived
+from words at the planning pace, never at the unadjusted
+measured pace, so the headroom is taken once, in the pace. A voice's pace is labelled provisional until it has been
 trusted by measurement — three produced blocks and 10,000
 measured words — and every plan that rests on a provisional pace
 says so. There is no universal words-per-minute number anywhere
@@ -192,8 +195,9 @@ WRITING, named on the record. SHORT ON SUPPLY is a supply
 failure, not a resting state: the keepers' standing work exists
 so the condition does not arise, and where it is named it is
 named as a failure of the supply, with the search record behind
-it. A short slot closes honestly: the presenter closes it in
-words, and register music plays out the span.
+it. A short slot closes honestly: the presenter closes that
+section in words — a section close, never a station sign-off —
+and register music plays out the span.
 
 ## 5 · Render — synthesis lives here, never on the air path
 
@@ -293,10 +297,12 @@ standing beside the road. A checkout expires if the block it was
 drawn for passes without it.
 
 What never played is settled at the turn: unplayed NEWS is
-deleted at the turn; unplayed STORY and VIDEO return to supply
-as UNTOLD (Ben's ruling, 2026-12-22) — back into the catalog
-stock or the master unit, available to a later block, never
-counted as told.
+deleted at the turn; unplayed STORY, VIDEO, and INTERVIEW
+material returns to supply as UNTOLD (Ben's ruling,
+2026-12-22; interview material carries the same treatment as
+the common core's master-unit entry, §5, already states) —
+back into the catalog stock or the master unit, available to a
+later block, never counted as told.
 
 ## Named open — the record has not settled these
 
@@ -362,5 +368,12 @@ Aim tags: [ABILITY] restores the desks' ability to write the next block · [QUAL
 24. **§9 — the two books named together as the told ledger for checkout purposes (the books stay two, with separate responsibilities — the merge is of the checkout read, not of the books); the catalog lifecycle written in (quarantined → stocked → checked out → aired; rejected with reasons kept; superseded); checkout expiry at its block's passing.** Authority: Machinery §C2 (two registers, non-overlap — unchanged); the joint outline's lifecycle, 2026-12-23 01:21; call 4's expiry-on-checkouts, approved 2026-12-23 01:46. [BOTH]
 25. **§9 — unplayed story and video return to supply as UNTOLD.** Authority: Ben's ruling, 2026-12-22 22:11 (item 5). Closes the old open item 8 for story and video. [ABILITY]
 26. **Named-open list revised.** Items settled by Ben's 2026-12-22 22:11 rulings and the approved calls are removed and their settlements recorded in the list's closing note; news expiry and server-side gathering stand open untouched, per the scope's hard rule; pause-at-the-turn, the YouTube-link pool, and the unadopted inspection findings carry over open from the 2026-12-22 text. [—]
+
+**v0.2 corrections (2026-12-23, after Alex's examination of the set)**
+
+27. **§4 — the pace mechanic states its range and its one derivation**: the target word range (0.95 × to 1.05 × the target count) and minutes derived at the planning pace, in the same formula every other paper now states. Authority: Alex's examination of the reconciled set, 2026-12-23 (correction 5). [ABILITY]
+28. **§9 — interview material added to the hour-turn return.** The v0.1 text named only story and video; the common core's master-unit entry (§5) returns unplayed story, video, and interview material as untold, and §9 now matches it, with the same treatment. Changelog item 25 and the named-open list's closing note record the story-and-video settlement of 2026-12-22 as it stood; this entry extends the same ruling to interview material, per the core. Authority: Alex's examination, 2026-12-23 (correction 6). [ABILITY]
+29. **§4 — the short slot's close named in the set's standing terms**: a section close, never a station sign-off — the distinction the Writer draft and the handoff contracts state, now stated here too. Authority: Alex's examination, 2026-12-23 (correction 3). [ABILITY]
+30. **A note on correction 1 (SHORT) and this file**: the early SHORT trigger stood in the Producer draft's §3, where the correction landed (Producer changelog, v0.2 item 12). This chain's §4 never carried it — §4 settles SHORT ON SUPPLY "with the search record behind it," which is the corrected shape — so no §4 text changed on this correction. Changelog item 15's parenthetical ("owns SHORT as a planning-time verdict") records the v0.1 reading of Ben's 2026-12-23 00:31 direction and is superseded on that point by the same correction. Authority: Alex's examination, 2026-12-23 (correction 1). [ABILITY]
 
 *End of the reconciled chain draft. Companion: MACHINERY-PASSAGES-DRAFT-2026-12-23.md carries the Machinery passages this reconciliation amends (A3, B3, B4, D2, E3, G2, H1) in the same form.*
