@@ -1,0 +1,22 @@
+event	speaker	kind	rel	of	start_s	end_s	duration_s
+e1	WILLIAM	line	start		0.0	10.64	10.64
+e2	DELIA	line	after	e1	10.79	12.63	1.84
+e3	WILLIAM	line	after	e2	12.78	17.9	5.12
+e4	WILLIAM	under_ack	under	e3	13.08	14.28	1.2
+e5	DELIA	line	after	e4	14.43	16.59	2.16
+e6	WILLIAM	line	after	e5	16.74	22.9	6.16
+e7	DELIA	line	after	e6	23.05	26.09	3.04
+e8	WILLIAM	line	after	e7	26.24	27.68	1.44
+e9	DELIA	line	after	e8	27.83	33.91	6.08
+e10	WILLIAM	line	after	e9	34.06	36.62	2.56
+e11	DELIA	cut_in	cut_in	e10	36.42	38.9	2.48
+e12	WILLIAM	line	after	e11	39.05	42.49	3.44
+e13	DELIA	line	after	e12	42.64	45.92	3.28
+e14	DELIA	under_ack	under	e13	42.94	44.38	1.44
+e15	WILLIAM	line	after	e14	44.53	47.49	2.96
+e16	DELIA	line	after	e15	47.64	49.16	1.52
+e17	WILLIAM	with	with	e16	47.64	49.16	1.52
+e18	NONE	pause	after	e17	49.31	50.51	1.2
+e19	WILLIAM	reaction	after	e18	50.66	51.86	1.2
+e20	DELIA	line	after	e19	52.01	53.93	1.92
+e21	WILLIAM	line	after	e20	54.08	55.6	1.52

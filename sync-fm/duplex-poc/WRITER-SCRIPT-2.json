@@ -1,0 +1,215 @@
+{
+  "segment_title": "The Name on the Night Train",
+  "events": [
+    {
+      "id": "e1",
+      "speaker": "WILLIAM",
+      "kind": "line",
+      "text": "The 11:17 from Euston, listener calls it — she's in the quiet carriage, seat 42, and a man sits opposite. Doesn't speak. Just watches.",
+      "place": {
+        "rel": "start"
+      }
+    },
+    {
+      "id": "e2",
+      "speaker": "DELIA",
+      "kind": "line",
+      "text": "And knows her name.",
+      "place": {
+        "rel": "after",
+        "of": "e1"
+      }
+    },
+    {
+      "id": "e3",
+      "speaker": "WILLIAM",
+      "kind": "line",
+      "text": "— before she says a word. Opens with \"Evening, Sarah.\" She never told him.",
+      "place": {
+        "rel": "after",
+        "of": "e2"
+      }
+    },
+    {
+      "id": "e4",
+      "speaker": "WILLIAM",
+      "kind": "under_ack",
+      "text": "Right",
+      "place": {
+        "rel": "under",
+        "of": "e3"
+      }
+    },
+    {
+      "id": "e5",
+      "speaker": "DELIA",
+      "kind": "line",
+      "text": "(beat) Did she look up?",
+      "place": {
+        "rel": "after",
+        "of": "e4"
+      }
+    },
+    {
+      "id": "e6",
+      "speaker": "WILLIAM",
+      "kind": "line",
+      "text": "She's telling it straight — she freezes. Ticket in hand. He nods at it like he's reading the name there.",
+      "place": {
+        "rel": "after",
+        "of": "e5"
+      }
+    },
+    {
+      "id": "e7",
+      "speaker": "DELIA",
+      "kind": "line",
+      "text": "But the ticket says \"S. JENKINS.\"",
+      "place": {
+        "rel": "after",
+        "of": "e6"
+      }
+    },
+    {
+      "id": "e8",
+      "speaker": "WILLIAM",
+      "kind": "line",
+      "text": "Exactly.",
+      "place": {
+        "rel": "after",
+        "of": "e7"
+      }
+    },
+    {
+      "id": "e9",
+      "speaker": "DELIA",
+      "kind": "line",
+      "text": "He said \"Sarah.\" Full first name. Not \"S.\" Not \"Ms. Jenkins.\"",
+      "place": {
+        "rel": "after",
+        "of": "e8"
+      }
+    },
+    {
+      "id": "e10",
+      "speaker": "WILLIAM",
+      "kind": "line",
+      "text": "Delia, the travel desk",
+      "place": {
+        "rel": "after",
+        "of": "e9"
+      }
+    },
+    {
+      "id": "e11",
+      "speaker": "DELIA",
+      "kind": "cut_in",
+      "text": "And what happened to the woman afterward?",
+      "place": {
+        "rel": "cut_in",
+        "of": "e10"
+      }
+    },
+    {
+      "id": "e12",
+      "speaker": "WILLIAM",
+      "kind": "line",
+      "text": "We're at time. The desk is waiting on the line.",
+      "place": {
+        "rel": "after",
+        "of": "e11"
+      }
+    },
+    {
+      "id": "e13",
+      "speaker": "DELIA",
+      "kind": "line",
+      "text": "The man on the train. Did he get off at Crewe?",
+      "place": {
+        "rel": "after",
+        "of": "e12"
+      }
+    },
+    {
+      "id": "e14",
+      "speaker": "DELIA",
+      "kind": "under_ack",
+      "text": "Mm",
+      "place": {
+        "rel": "under",
+        "of": "e13"
+      }
+    },
+    {
+      "id": "e15",
+      "speaker": "WILLIAM",
+      "kind": "line",
+      "text": "She doesn't say. The call ends there.",
+      "place": {
+        "rel": "after",
+        "of": "e14"
+      }
+    },
+    {
+      "id": "e16",
+      "speaker": "DELIA",
+      "kind": "line",
+      "text": "Convenient.",
+      "place": {
+        "rel": "after",
+        "of": "e15"
+      }
+    },
+    {
+      "id": "e17",
+      "speaker": "WILLIAM",
+      "kind": "with",
+      "text": "Convenient.",
+      "place": {
+        "rel": "with",
+        "of": "e16"
+      }
+    },
+    {
+      "id": "e18",
+      "speaker": "NONE",
+      "kind": "pause",
+      "text": "",
+      "place": {
+        "rel": "after",
+        "of": "e17",
+        "length": "long"
+      }
+    },
+    {
+      "id": "e19",
+      "speaker": "WILLIAM",
+      "kind": "reaction",
+      "text": "Ha.",
+      "place": {
+        "rel": "after",
+        "of": "e18"
+      }
+    },
+    {
+      "id": "e20",
+      "speaker": "DELIA",
+      "kind": "line",
+      "text": "Next week, then.",
+      "place": {
+        "rel": "after",
+        "of": "e19"
+      }
+    },
+    {
+      "id": "e21",
+      "speaker": "WILLIAM",
+      "kind": "line",
+      "text": "Next week.",
+      "place": {
+        "rel": "after",
+        "of": "e20"
+      }
+    }
+  ]
+}
