@@ -1,35 +1,93 @@
 # STAGE B — JOINT DESIGN (Alex + Remmy, for Ben's ruling, 2026-12-23)
 
-Built on: Stage A results (STAGE-A-REPORT.md) and Ben's pacing gradient (2026-12-23 03:57–03:58: intensity dictates response latency; a gap implies reflection before speaking; the writer should use that power). Alex examined the Stage A evidence and designed the gradient's pipeline shape (ferry reply, 2026-12-23 04:01); Remmy concurs, with the two Ben additions noted at the end still being carried to Alex (his thread hit its limit mid-ferry; they follow by the continuation route).
+Built on: Stage A results (STAGE-A-REPORT.md), Ben's authored pacing gradient, and the curriculum filed in CONVERSATION-LAYER-TAXONOMY-2026-12-23.md. Alex examined the Stage A evidence and designed the gradient's pipeline shape; Remmy concurs. This remains a proposal for Ben's ruling.
 
 ## Alex's assessment of Stage A
-Stage A proves floor correction and self-overlap enforcement work; it does not yet prove the full system. Its key finding: Stage A replaced INCORRECT timing with CORRECT BUT UNIFORM timing — the reason Stage B tests authored pacing. Two carries: (1) the word ruler's line-head precision was ~±0.16 s, so Stage B's mid-line anchor tolerance should be at least ±0.2 s; (2) render tails are inside the floor arithmetic — if a gap is to mean reflection, it must be measured from the end of the WORDS, not the end of the audio file; a tail must not consume the reflection.
 
-## The gradient on the page — four named marks (Alex)
-Named marks, never numbers (numbers invite false precision and make the author an engineer). The mark belongs to the INCOMING turn and describes its relationship to what was just said:
+Stage A proves floor correction and self-overlap enforcement work; it does not yet prove the full system. Its key finding: Stage A replaced incorrect timing with correct but uniform timing — the reason Stage B tests authored pacing. Two carries: (1) the word ruler's line-head precision was ~±0.16 s, so Stage B's mid-line anchor tolerance should be at least ±0.2 s; (2) render tails are inside the floor arithmetic — if a gap is to mean reflection, it must be measured from the end of the WORDS, not the end of the audio file; a tail must not consume the reflection.
+
+## The gradient on the page — four named marks
+
+Named marks, never numbers. The mark belongs to the INCOMING foreground turn and describes its relationship to what was just said:
 - snap — shock, correction, sharp interjection: near-instant.
 - urgent — strong urgency, immediate concern: very short gap.
 - natural — ordinary exchange: normal conversational gap.
-- held — casual, weighted, reflective: longer gap (the listener hears the speaker thinking).
-snap ≠ cut_in: snap starts immediately AFTER the previous speaker finishes; a cut_in is an explicitly written interruption over speech still running. The marks' actual timing values live in a FROZEN PROFILE, set before the run — never on the page.
+- held — casual, weighted, reflective: longer gap; the listener hears the speaker thinking.
 
-## The typesetter (Alex)
-Pace rides inside the event's placement object and is carried as faithfully as the words. Pace is MANDATORY for ordinary foreground turns; the typesetter copies it exactly; a missing or invalid mark is REPORTED, never silently replaced with natural. place.of names the foreground event answered; an ack can never become the floor anchor. The mid-line under preserves its word position exactly: {rel: under, of: <host>, at_word: <word>, occurrence: <n>} — occurrence because a word can repeat in a line; the typesetter resolves it to the exact word position. Run 2's lesson generalised: preserving the event is not enough; preserve the event's RELATIONSHIPS.
+A gap implies reflection. Shock cannot wait. Pace is spent deliberately, not applied as decoration. snap is not cut_in: snap starts immediately AFTER the previous speaker finishes; a cut_in is an explicitly written interruption over speech still running. The marks' actual timing values live in a FROZEN PROFILE, set before the run — never on the page.
 
-## The mixer (Alex)
-An executor, not an improviser: (1) measure word positions in each individual render; (2) find the end of the last SPOKEN WORD in each foreground event; (3) resolve the floor; (4) apply the authored pace from the frozen profile, measured from the spoken-word end; (5) place unders at their exact word anchors; (6) preserve written interruptions and simultaneous speech; (7) reject unintended same-speaker foreground overlap. Render tails stay measurable; tail overlap is reported SEPARATELY from word-level overlap.
+## Universal, per-speaker application — nobody on a default
 
-## Stage B terms (joint design's constants, plus the gradient)
-CONSTANT: same assignment and story premise · same two voices and free lanes · same rendering pipeline · ~300 words, independently counted · the three notation corrections · Ben's ear final. CHANGED: four authored pace marks · typesetter preserves pace + exact word anchors · mixer executes the frozen pace profile from spoken-word ends · word-level alignment governs mid-line placement. REQUIRED IN THE MATERIAL: one lawful mid-line under beneath the OTHER speaker (A2's live exercise at last), and an assignment containing contrasting moments — shock, urgency, casual exchange, reflection — so the playwright can demonstrate judgement across the gradient (situations varied, placements never scripted).
+The gradient applies to EVERY speaker and EVERY ordinary foreground turn. Each cast member's timing is authored from the intensity and character of their own thought at that moment. No speaker has a permanent pace, speaker-specific default, or silent natural fallback. A speaker may move between held, natural, urgent and snap within one exchange. The same frozen timing profile applies to all voices; the authored mark, not speaker identity, selects the timing. A pace audit that covers only one speaker is incomplete.
 
-## The pace audit — catching the metronome in disguise (Alex)
-Every foreground turn listed with: its pace mark · the line it answers · the MEASURED response latency · the emotional/conversational reason for the mark read from the page. Uniform marks (all natural, all urgent) are an immediate review flag — not automatically wrong, but they must be justified from the text. The test is not whether all four labels appear; it is whether each mark MAKES SENSE against the line it answers. Random use of four labels fails too.
+Backchannels and other listening-layer events remain distinct from foreground turns: they are authored where they serve the exchange, not used to evade the foreground pace requirement. No quota requires every category or every mark to appear.
 
-## Success and failure (Alex)
-Success requires ALL of: page and JSON agree exactly · pace marks survive translation · measured latency matches the frozen profile · the mid-line under lands at its named word · floor correct · no unintended self-overlap · contrasting moments appropriately paced · ~300 words independently counted · Ben hears a natural conversation. Failure is named by layer: right mark + wrong delay = mixer · right delay + emotionally wrong mark = writing · mark lost in translation = typesetter · every measurement passes + Ben hears a metronome = NOT PASSED.
-Centre principle (Alex): the playwright writes the rhythm; the typesetter preserves it; the mixer performs it.
+## Named Stage B deliverable — Playwright skill revision
 
-## Ben's two additions — being carried to Alex by the continuation ferry
-(1) The gradient applies to EVERY speaker: each cast member's timing is authored from the intensity of their own thought; nobody on a default pace. (Alex's design already implies this — marks belong to every incoming turn — but Ben's words go to him as Ben's.) (2) "The writer will have to be taught this": the Playwright skill revision is a named Stage B deliverable, teaching the gradient as craft (the why, not just the marks), with the test able to distinguish a writer that learned it from one merely complying. Alex has offered a parallel pass drafting the Playwright and Typesetter notation amendments.
+**Deliverable:** a revised Playwright skill, teaching conversational pacing as craft, not merely listing notation. It must be completed before the Stage B writing run and used to brief the writer. The skill must teach the reasoning behind the gradient:
+
+- A gap communicates reflection. Use it when the thought needs room to land or the speaker is considering what was said.
+- Shock, correction and immediate interjection cannot wait for a reflective gap. Do not insert a pause that implies thought where the response is instinctive.
+- Urgency compresses the response interval; casual or weighted thought earns more space; ordinary exchange uses natural conversational timing.
+- Pace is a deliberate expressive resource. Spend it where it communicates something; do not distribute it uniformly or add pauses as decoration.
+- This applies to every speaker. Timing follows the intensity of each speaker's current thought, never a character-level habit or default.
+- The writer must understand the conversational layer beneath the words and choose selectively. The purpose is lived interaction, not a checklist of mannerisms.
+
+The skill must incorporate Ben's curriculum in CONVERSATION-LAYER-TAXONOMY-2026-12-23.md. Teach its ten categories in their three families:
+
+**Listening behaviours** — backchannels; social alignment; turn-taking signals.
+
+**Timing behaviours** — conversational overlap; micro-pauses; conversational repairs; fillers and hesitation sounds.
+
+**Emotional behaviours** — recognition and reaction sounds; prosodic nuances; softened disagreement.
+
+These families are a teaching framework, not a quota or rigid taxonomy. The skill should explain what each behaviour can communicate, show that superficially similar signals can mean different things in context, and teach restraint. Not every subtlety belongs in every exchange. Sometimes a speaker acknowledges; sometimes they do not. Sometimes they overlap; sometimes they wait. Sometimes they let a thought breathe. Unevenness is what makes conversation feel lived rather than performed.
+
+The Playwright remains the author of words and rhythm. The skill teaches judgement; it does not prescribe a fixed density, force mannerisms into dialogue, or turn the writer into a timing technician. The four marks are a compact notation for the timing decision, not a substitute for understanding the decision.
+
+## How Stage B tests learning rather than mechanical compliance
+
+The assignment must contain contrasting conversational situations — surprise or correction, urgency, ordinary exchange, and casual or reflective thought — but must NOT prescribe which line receives which mark or where conversational subtleties must appear.
+
+Evidence of learning is assessed from the finished page and its pace audit:
+
+1. **Contextual reasoning:** each foreground turn has a mark, and the audit explains why that response interval fits the preceding thought and the incoming speaker's own intensity. Reasons must be grounded in the actual exchange, not generic definitions of the labels.
+2. **Discrimination:** contrasting situations receive appropriately different treatment where the dialogue warrants it. Shock is not given a reflective gap; a reflective thought is not rushed merely to keep the exchange moving.
+3. **Per-speaker judgement:** the audit covers every speaker. No voice is consistently assigned one pace, and each speaker can change pace as their thought changes.
+4. **Selective use of the conversation layer:** the page uses backchannels, overlap, pauses, repairs, fillers, reactions, prosody, alignment, softened disagreement and turn-taking signals only where they serve the exchange. Their absence is valid where they would be artificial. No category quota.
+5. **Natural unevenness:** the page does not mechanically alternate marks, insert a mannerism at regular intervals, or use all four marks merely to demonstrate vocabulary. A stretch of clean dialogue is acceptable when the scene calls for it.
+6. **Counterfactual understanding:** during review, the writer must be able to identify at least one moment where a different mark would change the implied thought or emotional meaning, and explain why the chosen mark is better. This is a short explanation of craft judgement, not extra spoken copy or a request to add more marks.
+
+Mechanical compliance — marks present, all speakers labelled, taxonomy items sprinkled in — is NOT proof of learning. If the marks are formally valid but the reasoning is generic, the distribution is patterned, or the conversational layer feels checklist-driven, the writing has not passed. The test is whether the writer makes context-sensitive decisions without being told where to place them.
+
+## The typesetter
+
+Pace rides inside the event's placement object and is carried as faithfully as the words. Pace is mandatory for ordinary foreground turns; the typesetter copies it exactly; a missing or invalid mark is reported, never silently replaced with natural. The placement's 'of' identifies the foreground event answered; an acknowledgement can never become the floor anchor. The mid-line under preserves its word position exactly: {rel: under, of: <host>, at_word: <word>, occurrence: <n>} — occurrence because a word can repeat in a line; the typesetter resolves it to the exact word position. Run 2's lesson generalised: preserving the event is not enough; preserve the event's relationships. The typesetter preserves every speaker's authored mark without speaker-specific substitution.
+
+## The mixer
+
+An executor, not an improviser: (1) measure word positions in each individual render; (2) find the end of the last spoken word in each foreground event; (3) resolve the floor; (4) apply the authored pace from the frozen profile, measured from the spoken-word end; (5) place unders at their exact word anchors; (6) preserve written interruptions and simultaneous speech; (7) reject unintended same-speaker foreground overlap. Render tails stay measurable; tail overlap is reported separately from word-level overlap. The same pace profile applies to every voice; the mixer does not infer timing from speaker identity.
+
+## Stage B terms
+
+CONSTANT: same assignment and story premise · same two voices and free lanes · same rendering pipeline · ~300 words, independently counted · the three notation corrections · Ben's ear final.
+
+CHANGED: four authored pace marks on every foreground turn · explicit per-speaker application · revised Playwright skill as a required pre-run teaching deliverable · typesetter preserves pace + exact word anchors · mixer executes the frozen pace profile from spoken-word ends · word-level alignment governs mid-line placement.
+
+REQUIRED IN THE MATERIAL: one lawful mid-line under beneath the OTHER speaker (A2's live exercise at last), and an assignment containing contrasting moments — shock, urgency, casual exchange, reflection — so the playwright can demonstrate judgement across the gradient. Situations are varied; placements and mannerisms are never scripted for the writer.
+
+## The pace audit — catching the metronome in disguise
+
+Every foreground turn, for every speaker, is listed with: its pace mark · the foreground line it answers · the measured response latency · the emotional/conversational reason for the mark grounded in the page. The audit must expose any speaker-specific default or habitual timing. Uniform marks (all natural, all urgent) are a review flag, not automatically wrong, but they must be justified from the text. The test is not whether all four labels appear; it is whether each mark makes sense against the line it answers. Random use of four labels fails too.
+
+The review also checks the conversation layer selectively: whether chosen backchannels, overlaps, pauses, repairs, fillers, reactions, prosodic cues, alignment signals, softened disagreement and turn-taking signals have a clear conversational purpose. Their absence is not a defect by itself.
+
+## Success and failure
+
+Success requires ALL of: page and JSON agree exactly · pace marks survive translation for every speaker · measured latency matches the frozen profile · the mid-line under lands at its named word · floor correct · no unintended self-overlap · contrasting moments appropriately paced · every speaker demonstrates context-sensitive timing · conversation-layer behaviours are selective rather than quota-driven · the writer can explain the meaning of a consequential pacing choice · ~300 words independently counted · Ben hears a natural conversation.
+
+Failure is named by layer: right mark + wrong delay = mixer · right delay + emotionally wrong mark = writing · mark lost in translation = typesetter · one speaker left on a default = writing/specification failure · taxonomy treated as a checklist = writing failure · every measurement passes but Ben hears a metronome = NOT PASSED.
+
+Centre principle: **the playwright writes the words and rhythm; the skill teaches the judgement; the typesetter preserves it; the mixer performs it.**
 
 *Status: PROPOSAL. Nothing runs until Ben rules.*
