@@ -1,11 +1,18 @@
 %% sync fm — THE FLOW. Redrawn whole, 2026-12-23, under Ben's order
 %% ("update it completely based on today — or totally redraw it").
 %% Amended 2026-12-23 21:05 (Ben): the recycling road drawn in —
-%% unlistened written stock returns to the catalog (scope paper §3.5).
+%% an unlistened block's eligible items return to the catalog
+%% as UNTOLD material (scope paper §3.5; U1 form, 2026-12-23 21:43).
 %% Label tidy 2026-12-23 (corrections package): the road label's
 %% doubled "the main gallery — the main gallery" removed; the
 %% wording is Ben's, the destination the main gallery (not the
 %% master buffer — Ben, 2026-12-23 21:09–21:10).
+%% Amended 2026-12-23 21:43 settlements (fixes run): D6 — the free
+%% stream and the dial REMOVED from the drawing (both removed from
+%% the design in 9.1.0; Alex settled the redraw as a correction,
+%% not a design change). U1 — the recycling road's label aligned
+%% to the settled form: items return individually as UNTOLD;
+%% the block never returns as a block; news never travels it.
 %% This file is the diagram's home; the redraw replaces the
 %% 2026-12-22 drawing that stood here. Settled record only: the
 %% reconciled desk set v0.2, the full-loop scope paper as corrected,
@@ -43,7 +50,7 @@ flowchart TB
 
     subgraph LISTEN["THE LISTENER'S SIDE — the listener's hand on the station"]
         TOPICS["TOPICS in THREE STATES<br/>picked · untouched · VETOED<br/>a veto drops the topic's standing<br/>block the moment it is set"]
-        MODES["TWO MODES<br/>programme mode: the clock governs<br/>(ON by default, big toggle on the face)<br/>free stream: the DIAL governs<br/>the dial is MY PICKS ↔ DISCOVER,<br/>fixed size always, and steers<br/>the free stream ONLY —<br/>the dial does NOT affect the programme"]
+        MODES["ONE MODE<br/>programme mode: the clock governs<br/>(ON by default, big toggle on the face)<br/>nothing else steers the station"]
         SETUP["THE SETUP DRAWER<br/>five SETUP cards — card 04 carries<br/>the register count and diagnostics<br/>the ALL-FILES GRANT lives here:<br/>given once, on a fresh install"]
         GRANT["Until the grant stands, the register<br/>lives in the app's private folder<br/>and shelf files do not come home"]
         SETUP --> GRANT
@@ -95,7 +102,7 @@ flowchart TB
         PAUSE["PAUSE reaches the engine<br/>position inside the unit is kept<br/>resume continues from where it stopped"]
         FACE["THE FACE<br/>mouth ← voice level: moves only while a voice sounds<br/>phase word ← air state: never STANDING BY over sound<br/>on any failure the face shows the ACTUAL<br/>failure reason in plain words"]
         DLINK["DEAD YOUTUBE LINK AT AIR TIME<br/>the link does not play<br/>the face shows the actual<br/>failure reason in plain words"]
-        SKIPN["SKIP — does NOT work during scheduled programming<br/>skip works ONLY in live-room free roam"]
+        SKIPN["SKIP — does NOT work<br/>during scheduled programming"]
         TURN{{"THE HOUR'S TURN<br/>the ready block plays — no wait"}}
         BRIDGE["HOST BRIDGE — the next block<br/>is NOT ready at its hour:<br/>the host talks until the next<br/>chunk is ready to start<br/>no dead air at the boundary<br/>the face shows the reason"]
         PLAY --> OWNER --> FACE
@@ -127,11 +134,10 @@ flowchart TB
     EG --> SCOUT
     LANES -.->|"the in-phone desks draw on the lanes"| WRITE
     TOPICS -->|"the listener's picks and vetoes<br/>steer what the desks may programme"| PROD
-    MODES -.->|"free roam is where skip lives"| SKIPN
     GRANT -->|"the grant is what lets the shelf<br/>stand as the store"| SHELF
     ED -->|"the edited block joins the written stock"| WSTOCK
     WSTOCK -->|"the next eligible stocked block"| MAX
-    WSTOCK -->|"THE RECYCLING ROAD — an unlistened written block<br/>goes back into the main gallery, never discarded,<br/>to be picked again by Scout, or gathered again by Gabe<br/>WRITTEN STOCK ONLY — freshness applies on the road:<br/>the block travels with its age and its kind on its face<br/>TOLD never travels this road — a played item is expired<br/>rendered audio never travels it — rendering stock is perishable"| KIP
+    WSTOCK -->|"THE RECYCLING ROAD — an unlistened block's eligible<br/>items go back into the main gallery ONE BY ONE:<br/>STORY and VIDEO return as UNTOLD material, never discarded,<br/>to be picked again by Scout, or gathered again by Gabe<br/>the block itself NEVER returns as a block<br/>NEWS unplayed is deleted at the turn — never recycled<br/>freshness applies on the road: each item travels<br/>with its age and its kind on its face<br/>TOLD never travels this road — a played item is expired<br/>rendered audio never travels it — rendering stock is perishable"| KIP
     PLAY -.->|"pressing play starts the RENDER of<br/>what is already written — render only,<br/>never the writing"| MAX
     REVIEW -->|"passed review"| RSTOCK
     COLD -->|"the first block, shipped inside"| PLAY

@@ -133,7 +133,7 @@
 
 ### E3. The Speaker and Phonon
 - WHAT'S MOVING: Speech. Phonon is the ONLY voice engine (Kokoro retired outright; device voice removed whole). Every script section carries its character/voice tag into the voice queue; synthesis renders each section in its character's voice, one step ahead of speaking.
-- WHERE IT MOVES: From the buffer to the listener, live — nothing pre-rendered, nothing banked.
+- WHERE IT MOVES: From the rendered audio queue to the listener, live — nothing pre-rendered, nothing banked.
 - HOW IT MOVES: Pause pauses the stream (and the pause must land in every face state — the 6.15 lesson); stop ends the stream while production stays warm under pause only as designed; off shuts the newsroom down. Synthesis one step ahead — no constant draw (battery law: drain is fixed by removing waste, never by capping the station).
 - HOW LONG IT MOVES: For as long as the station is on.
 
