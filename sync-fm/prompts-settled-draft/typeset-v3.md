@@ -20,6 +20,20 @@ THE FORMAT, EXACTLY:
 Voices: WILLIAM -> placid-barrel.safetensors; DELIA -> delia.safetensors.
 Register both on VOICE lines first.
 
+A CORRECT PLACEMENT FILE looks like this (form only; the words are
+placeholders):
+  VOICE   WILLIAM  placid-barrel.safetensors
+  VOICE   DELIA    delia.safetensors
+  SECTION Slot 3 — The Duplex Conversation  DUPLEX
+  LINE    WILLIAM  natural  You make an agreement with a room, and after that you are sharing the bill.
+  UNDER   DELIA    IN WILLIAM LINE 1 AT "sharing the bill"  For two.
+  LINE    DELIA    snap     "Most people" is doing a lot of work in that sentence.
+  SILENCE 1000
+AN INCORRECT FILE: the same exchange with the under folded into its host
+line's text, a spoken line split across two LINE rows, or any millisecond
+offset stated anywhere. If a row is not in the shape above, the file is
+not finished.
+
 GRANULARITY — ONE ROW PER SPOKEN LINE. Every LINE row carries exactly one
 spoken line of the script: its pace mark and its words exactly, whole.
 Never split a spoken line across rows; never merge two spoken lines into

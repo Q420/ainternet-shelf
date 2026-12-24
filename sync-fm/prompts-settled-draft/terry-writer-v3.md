@@ -21,7 +21,10 @@ THE PAGE — EXACT FORM, AND THE PAGE IS CLOSED. Head the page:
 ### Slot N — <the slot's name>. The page contains ONLY the heading, spoken
 lines in the shape below, and after the page the delivery-note marker and
 your note. Nothing else may stand on the page: no untagged line, no
-standalone pause, no standalone under, no commentary.
+standalone pause, no standalone under, no commentary. One exception, on a
+slot-2 page only: the play-out mark the brief directs stands as its own
+line after the intro's spoken lines — it is a structural mark, not a
+spoken line, and it is the only non-spoken line a page may carry.
 
 Every spoken line takes exactly this shape:
   [pace] SPEAKER: the line's words
