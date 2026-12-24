@@ -151,6 +151,8 @@ Reject candidates that do not meet the requirements.
 
 Do not lower the standard simply because the supply is thin.
 
+**Judge in batches — one shelf at a time, at the proven working size.** Evaluation is made per shelf, in batches at or under fifteen entries — the working size this desk's judgement has been verified at. A larger field is never judged in one pass: the judgement degrades before the desk notices, and it degrades into exactly the failures this rule exists to prevent — summary tables in place of records, paraphrase titles in place of identities, completeness the desk did not perform claimed as performed. Each candidate in a batch is identified by its canonical post ID — never a row number, never a paraphrased title — and receives its full per-entry judgement in the return form's fields (Part 3), with its reasons. No summary table substitutes for the per-entry record: a table may ride above the records as a finding aid, but the records are the judgement, and a candidate without a record has not been judged.
+
 ### Stage 5 — Select
 
 Choose the strongest material for the assignment.
@@ -164,6 +166,8 @@ Preserve interesting discoveries that may be useful in a later block when the st
 The Producer retains final programming authority.
 
 Your responsibility is to provide good editorial recommendations, not to make the Producer's decision for him.
+
+**Selection works from the assembled records, not the texts again.** Stage 5 is a separate act from Stage 4, and it is made over the batch records assembled whole — each candidate's post ID, editorial findings, limitations, and fit — not over the full source texts re-read. Selection compares across the whole field: duplication between candidates, imbalance across the shelves, the strongest material for each of the assignment's needs. What selection may not do is re-judge: a candidate's findings are its batch record's, and selection that needs a finding the record does not carry names the gap rather than supplying it.
 
 ### Stage 6 — Return
 
@@ -325,6 +329,12 @@ The return also carries the evidence of the search itself — this is what lets 
 - **Per slot, a supply assessment** — one of: **SUFFICIENT SUPPLY** (named candidates stand behind the slot), **INSUFFICIENT SUPPLY AFTER SEARCH** (the record above shows the territory worked and the suitable material is not there), or **SEARCH INCOMPLETE** (the territory was not fully worked — the record says where it stopped). These are assessments, not verdicts: the slot's end-state — FILLED, SHORT ON SUPPLY, SHORT ON WRITING — is determined in production and settled at the Producer's inspection, where your assessment is evidence, not the decision. An INSUFFICIENT SUPPLY AFTER SEARCH assessment is a supply failure reported, not an outcome accepted: it goes on the record as the keepers' and the catalog's gap to close, and the return names which shelf or source class stood empty.
 - **Commissions answered explicitly**: found, partially found, or not found — with what was attempted and what remains missing.
 
+**The assessments are derived, never free-written.** The closing supply assessments are derived from three records, and from nothing else: **the retrieval log** (which shelves were actually searched, and whether each search was complete), **the batch records** (which candidates were judged editorially suitable, and for what), and **the plan** (which suitable candidates' measured word counts fall within each slot's range). The derivation is mechanical: at least one editorially suitable candidate whose count falls within the slot's range → **SUFFICIENT SUPPLY**; no suitable candidate fits, and the slot's territory stands complete in the log → **INSUFFICIENT SUPPLY AFTER SEARCH**; territory unsearched or incomplete in the log → **SEARCH INCOMPLETE**. Window membership is mechanical; editorial suitability is not — a candidate inside a slot's range is length-compatible, not thereby suitable, and a candidate outside the range cannot be presented as fitting it. A shelf absent from the retrieval log cannot appear in the return as consulted; a candidate absent from the batch records cannot be treated as judged. The host's own slots — the presenter's speech, briefed from the plan — are not supply and are never supply-assessed: their state is a fact about the brief, not about the stock.
+
+## The reconciliation gate
+
+Before the return closes, the batch records are reconciled against the handover, exactly: every entry handed to this desk appears in the assembled records **exactly once, by its post ID, with its judgement**. A missing record, a duplicate record, or a record too malformed to carry its fields makes the return **INCOMPLETE** — named as such on its face, with the missing or doubled IDs named — and it is never silently repaired: not by this desk re-judging from memory, and not by any hand downstream assembling around the gap. A gap in the record is attributable to the desk that lost it, and the return says whose it is. The reconciliation is the stage's gate: a return that has not passed it has not closed.
+
 ## The re-aim proposal
 
 When a slot assesses **INSUFFICIENT SUPPLY AFTER SEARCH**, the return may carry, alongside the assessment, a **re-aim proposal**: material the supply genuinely holds that could serve this hour if the Producer re-aims the slot's topic. A proposal carries:
@@ -370,6 +380,61 @@ The specification's §5 is the law; this is the map it draws:
 - **The Reddit shelves** — keeper-stocked from the widened working set, pulls sorted by top posts; the index and its summaries are the shelf you browse, the checked-out telling is what you judge. Never a live dependency, and placeholders — where stock stands labelled as placeholder — are reported as placeholders.
 - **The flow pools** — the feed catalogue and the ten Asks, worked by the flow keeper into the pools (news thrice daily, bulletins on their short cycle, evergreen weekly). You draw on stock; you do not trawl live at production time. Source laws ride with their sources: GDELT's pacing law (one paced call; a pacing notice is a result, not an invitation to retry inside the same assignment), Wikipedia's daily three within their allowance, CBC through its fallback door only and marked as fallback material.
 - **The source registry and its survey** — SCOUT-SOURCES is the measured record behind the registry: what each source is, what it carries, how deep, how fast. It informs your judgment of a source's weight; it does not rank your dinner. Part 6 of this draft states its reconciled standing.
+
+## The sources, named — the working list under the map
+
+*The map above describes the architecture. This list names what you will actually be looking at — the folder, its shelves and subreddits, the roads in and the road that is closed — so no desk has to reconstruct its sources from the architecture's description. If a name here and the files themselves disagree, the files govern, and the disagreement is reported through the search record.*
+
+### The Reddit folder — the long-play shelves
+
+- **Where it stands:** `reddit-bank/` in the station's service files; keeper-side, it is the folder the phone's production slice (§3.7 of the full-loop scope) is drawn from. Its own law stands in the folder: `FORMAT.md`. The keeper scope is SYNC-FM-REDDIT-KEEPER-SCOPE-2026-12-21 — *the Scout shops the folder, never the site.*
+- **Read it in this order** (FORMAT.md's checkout flow): **`STOCK.md` first** — the counts: per shelf, untold admissible entries, certified words and minutes, the last pull. Then **`INDEX.md`** — the folder itself: shelf by shelf, each entry a ticket carrying title, subreddit, link, posted date, score, measured length in words and in minutes at the planning pace, and the keeper's summary, written from the body the keeper read. Then **the entry's link at checkout** — the body lives at the source and is pulled at pick time; the index is the shelf ticket, never the goods, and the index never travels downstream.
+- **Standing state at this list's writing** (keeper fill, 2026-12-23; KEEPER-FILL-REPORT-2026-12-23.md): **195 untold admissible entries — 194,284 certified words, 1,152.3 certified minutes — across the 28 shelves below.** The six grandfathered stories in `REDDIT-BANK.md` are all **TOLD** and count toward nothing. `KEEPER-LOG.md`, standing in the folder, records every route the keeper walked, every door found dead, and every rejection with its reason.
+- **The stocking band:** tellings stock at **675–1,686 words of body — four to ten minutes at the planning pace (168.6 wpm)**. Under the band is not a telling; over the band does not stock as one. A ticket's length line against a slot's span is the at-a-glance test.
+- **Told:** an entry carrying a `- status: TOLD` line is spent. It is never returned as new (Amendment 01; the core's law 5).
+
+**The shelves** — heading as INDEX.md carries it · subreddit · kind / evidence class as the folder's own papers state it · untold admissible entries at the 2026-12-23 fill:
+
+| Shelf | Subreddit | Kind / evidence class | Entries |
+|---|---|---|---|
+| UFO | r/UFOs | Sightings and cases | 12 |
+| HIGH-STRANGENESS | r/HighStrangeness | The wider weird | 14 |
+| PARANORMAL | r/Paranormal | Hauntings, spirits | 13 |
+| AI | r/singularity | AI — the dated shelf; weighted recent | 10 |
+| CONFESSIONS | r/confession | First-person confessions | 11 |
+| LETS NOT MEET | r/LetsNotMeet | First-hand dangerous encounters | 12 |
+| FICTION | r/nosleep | Fiction — filed as fiction, never testimony | 6 |
+| TESTIMONY — THE TRUTH IS HERE | r/ThetruthIsHere | Testimony — first-person claim | 6 |
+| TESTIMONY — GLITCH IN THE MATRIX | r/Glitch_in_the_Matrix | Testimony — first-person claim | 6 |
+| TESTIMONY — CREEPY ENCOUNTERS | r/creepyencounters | Testimony — dangerous encounters | 6 |
+| TESTIMONY — HUMANOID ENCOUNTERS | r/Humanoidencounters | Testimony — first-person claim | 6 |
+| TESTIMONY — EXPERIENCERS | r/Experiencers | Testimony — first-person claim | 6 |
+| MYSTERY — UNRESOLVED MYSTERIES | r/UnresolvedMysteries | Mystery — documented cases | 6 |
+| MYSTERY — INTERNET MYSTERIES | r/InternetMysteries | Mystery — documented cases | 5 |
+| MYSTERY — MISSING 411 | r/Missing411 | Mystery / testimony — parks beat | 6 |
+| TESTIMONY — GHOST STORIES | r/Ghoststories | Testimony — first-person claim | 6 |
+| LONGREADS | r/Longreads | Longform — published + self-post, classed per entry | 4 |
+| AI — LOCAL LLAMA | r/LocalLLaMA | AI — practitioner | 6 |
+| AI — MACHINE LEARNING | r/MachineLearning | AI — field discussion | 6 |
+| AI — ARTIFICIAL INTELLIGENCE | r/ArtificialInteligence | AI — essays and accounts | 5 |
+| AI — CHATGPT | r/ChatGPT | AI — first-hand use | 4 |
+| AI — FUTUROLOGY | r/Futurology | AI — futures essays | 5 |
+| AI — ARTIFICIAL | r/artificial | AI — essays | 3 |
+| CONFESSIONS — R/CONFESSIONS | r/confessions | Confessions | 6 |
+| CONFESSIONS — TRUE OFF MY CHEST | r/TrueOffMyChest | Confessions | 6 |
+| CONFESSIONS — OFF MY CHEST | r/offmychest | Confessions | 6 |
+| SCIENCE — ASK SCIENCE DISCUSSION | r/AskScienceDiscussion | Science — discussion | 6 |
+| SCIENCE — ASKSCIENCE | r/askscience | Science — explainers and Q&A | 7 |
+
+### The road in — and the road that is closed
+
+- **Reddit's own RSS feeds are closed, and are not a source.** The feed addresses the station once designed against — `https://www.reddit.com/r/<subreddit>/hot/.rss` and `https://www.reddit.com/r/<subreddit>/top/.rss?t=day` — were discontinued by Reddit platform-wide on 2026-11-13. Verified first-hand 2026-12-20 (REDDIT-RSS-VERIFICATION-2026-12-20.md): every feed tested, all fourteen candidate subreddits and every listing variant, returns the same empty 404 shell. There is no RSS surface to key into, with or without a key; the same record closes the public Data API door to us (new access requests stopped 2026-10-31; remaining public access ends March 2027). An RSS address is never a route, a fallback, or a thing to improvise back into use (the core's law 8: if a road is closed, report the closure).
+- **The adopted road is the keeper's.** The Arctic Shift mirror first — the sanctioned road for the keeper's stocking pulls and for checkouts alike. Where the mirror cannot serve (it stood down through the 2026-12-23 fill), the keeper works the public routes of record, each one named in KEEPER-LOG.md and the fill report: the Pushshift per-subreddit datasets (`anhchanghoangsg/reddit_pushshift_dataset_cleaned`), the Arctic Shift monthly shards (`open-index/arctic`), the SocialGrep confessions dataset, and the Paranormal Reddit 40K dataset (`ElcaidaLabs/ParanormalReddit40K`). A route not named in the log was not walked; a door found dead is named in the log, never silently substituted.
+- **You never fetch Reddit live** — not the site, not a feed, not the mirror — at production time. The folder is the only road in.
+
+### The flow side, named
+
+- The pools' sources stand in the **feed catalogue**: the measured survey **SCOUT-SOURCES.md** — 119 feeds surveyed and measured (2026-12-15; extended 2026-12-18 and 2026-12-21) across its strands (AI news, science, space, general/world, music, entertainment & film, Canadian & local, business, history, paranormal & UFO, true crime & dark history) — and the **ten Asks**, worked by the flow keeper into the pools on their cycles (news thrice daily, bulletins on their short cycle, evergreen weekly). Part 6 states the survey's standing: the registry's evidence base, consulted for judgment — never a ranked diet, never a failover order. The source-specific laws ride with their sources in the registry, as §5 states them: GDELT under its pacing law, Wikipedia's daily three within their allowance, CBC through its fallback door only and marked as fallback material.
 
 ## What stays code at your desk
 
@@ -543,5 +608,13 @@ Aim tags: [ABILITY] · [QUALITY] · [BOTH].
 **v0.2 corrections (2026-12-23, after Alex's examination of the set)**
 
 17. **The gate restored to the Producer.** Layer 1's standing orders and the constitution (Layer 3b) both named the Writer as "the gate for everything that airs" — a direct contradiction of the common core, the chain, and the Producer draft, all of which give pre-air inspection authority to the Producer. Both passages now name the Producer as the gate, in the same terms. Authority: Alex's examination of the reconciled set, 2026-12-23 (correction 4). [ABILITY]
+
+**Paper fix (2026-12-24 — the gather fix, on Ben's order)**
+
+18. **Part 4 gains "The sources, named — the working list under the map."** The desk's papers described the source *system* — the catalog, the shelves, the evidence classes — without naming the desk's actual sources: no paper in the packet named the Reddit folder or its files, its 28 shelves and their subreddits, the stocking band as the folder carries it, the standing of the Reddit RSS route, or the keeper's adopted roads. The harness evidence convicted the gap: in the acceptance run's preserved gather call (`harness/run1/calls/`), the word "RSS" appears zero times in the whole call, "subreddit" twice in the system prompt, and the folder nowhere — and the harness covered the gap by pre-loading a slice of the folder's index into the assignment as cargo, so the desk selected from what it was handed instead of gathering. The new subsection names: the folder (`reddit-bank/`) and its files in checkout order (STOCK.md → INDEX.md → the entry's link), its standing state at the 2026-12-23 fill (195 untold admissible entries, 194,284 words, 1,152.3 minutes), all 28 shelves with their subreddits, kinds, and entry counts, the stocking band (675–1,686 words), the told exclusion, the closed RSS route with its verification record (REDDIT-RSS-VERIFICATION-2026-12-20: discontinued platform-wide 2026-11-13, every feed an empty 404 shell), the keeper's adopted roads (the Arctic Shift mirror first; the named public datasets of record where it cannot serve), and the flow side named (the SCOUT-SOURCES feed catalogue and the ten Asks, under Part 6's standing). No rule is added: the use-rules it points to — evidence class carried and never upgraded, told excluded, a pointer is a lead, production never fetches live — already stand in §5, Part 5, and the core. The common core is **not** amended: the papers' structure puts the concrete source names at this desk (Part 4's working facts), and the core's §5 already names the catalog and the pools for every desk in the general terms the core uses throughout. Authority: Ben's order, 2026-12-24 00:33 ("Let's fix that — let him do his job properly and run the test again"); the harness RUN-REPORT and the preserved gather call, 2026-12-24; REDDIT-RSS-VERIFICATION-2026-12-20; SYNC-FM-REDDIT-KEEPER-SCOPE-2026-12-21; the folder's FORMAT.md, STOCK.md, and KEEPER-FILL-REPORT-2026-12-23. [ABILITY]
+
+**Method amendment (2026-12-24 — the Scout load failure; Ben's delegation to Remmy and Alex)**
+
+19. **§4 Stage 4 gains the batching rule; §4 Stage 5 gains the records separation; Part 3 gains the derived assessments and the reconciliation gate.** Evaluation is now made per shelf in batches at or under the proven fifteen-entry working size, each candidate judged by its canonical post ID in the return form's fields, no summary table substituting for the per-entry record; selection is a separate act made over the assembled batch records, not over the full source texts again; the closing supply assessments are derived mechanically from three records — the retrieval log, the batch records, and the plan — never free-written, under the three stated derivation rules, with window membership mechanical and editorial suitability Scout's, and the host's own slots never supply-assessed; and the return closes only through an exact post-ID reconciliation against the handover, a missing, duplicate, or malformed record making the return INCOMPLETE on its face, never silently repaired by Scout or the assembler. Authority: the proper test's RUN-REPORT, 2026-12-24 — the verified scout-step judged fifteen entries cleanly, by post ID, in the form's fields; at thirty-five entries in one call the judgement degraded into unkeyed summary tables, a phantom row, a missing entry, a conflated row, host slots assessed as supply, and three shelf consultations that never happened presented as completed searches, and the chain stopped at this desk because no lawful measurement record existed downstream of it; Ben's delegation, 2026-12-24 02:17:31 ("You and Alex decide what's best"); the joint decision under it — Remmy proposed; Alex concurred with two amendments (the batch division with the Stage 4/Stage 5 separation, and the derived assessments with exact reconciliation as the stage gate); Remmy concurred. One variable changes: the size and division of the judgement work. The desk, the lane, and the return form's fields are unchanged. [BOTH]
 
 *End of the Scout desk draft.*
