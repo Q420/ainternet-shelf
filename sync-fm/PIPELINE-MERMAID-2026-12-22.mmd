@@ -1,0 +1,140 @@
+%% sync fm — THE FLOW. Redrawn whole, 2026-12-23, under Ben's order
+%% ("update it completely based on today — or totally redraw it").
+%% Amended 2026-12-23 21:05 (Ben): the recycling road drawn in —
+%% unlistened written stock returns to the catalog (scope paper §3.5).
+%% This file is the diagram's home; the redraw replaces the
+%% 2026-12-22 drawing that stood here. Settled record only: the
+%% reconciled desk set v0.2, the full-loop scope paper as corrected,
+%% Ed's seat as founded and settled with Alex (2026-12-23), and
+%% Ben's rulings named in the boxes. Where the record has not
+%% settled a connection, the drawing leaves it out.
+flowchart TB
+    subgraph SCHED["1 · THE SCHEDULE — ships inside the app"]
+        RUN["24 named chunks<br/>Overnight 00–11 · Daylight 12–23<br/>each chunk = slots at fixed minutes"]
+        CLOCK["ProgrammeClock<br/>the phone's LOCAL hour<br/>picks the current chunk<br/>the reckoning stands checked-but-unproven<br/>on the phone (VERIFICATIONS-LANE-CLOCK-2026-12-23)"]
+        RUN --> CLOCK
+    end
+
+    subgraph GATHER["2 · GATHER — Gabe gathers · the only fetching there is"]
+        SRC["News wires · Reddit keeper bank<br/>YouTube links · evergreen sources"]
+        GABE["GABE — the Gatherer<br/>does the fetching the supply needs<br/>writes to the pools and nowhere else<br/>production never fetches live"]
+        SRC --> GABE
+    end
+
+    subgraph CATALOG["3 · THE CATALOG — the main gallery · a larder, not an archive · entry lifetime ONE WEEK (Ben, 2026-12-22)"]
+        KIP["KIP — the Keeper<br/>keeps the catalog, with REJECTION AUTHORITY<br/>a pointer is a lead, never stock"]
+        REGISTRY["THE SOURCE REGISTRY<br/>every source the station draws on:<br/>its route in, its terms and rights basis, its health"]
+        NP["News pool<br/>refreshed 3× a day"]
+        BP["Bulletin pool<br/>short cycle"]
+        SB["Story bank<br/>keeper-stocked shelves"]
+        EG["Evergreen pool<br/>weekly"]
+        KIP ~~~ REGISTRY ~~~ NP ~~~ BP ~~~ SB ~~~ EG
+    end
+
+    subgraph LANES["THE LANES — the in-phone desks' model supply (Ben's ruling, 2026-12-23)"]
+        LREG["THE WIDENED REGISTRY<br/>Cloudflare · Groq · NVIDIA · OpenRouter · Gemini<br/>Z.AI standing as a connector<br/>independent provider-family fallbacks —<br/>one family refusing no longer starves the chain<br/>keys ride in the app's existing embedded-keys<br/>mechanism · the build is for Ben only"]
+        LNOTE["configured ≠ a credential present ≠ proven<br/>a lane is proven only by a real call on the phone"]
+        LREG ~~~ LNOTE
+    end
+
+    subgraph LISTEN["THE LISTENER'S SIDE — the listener's hand on the station"]
+        TOPICS["TOPICS in THREE STATES<br/>picked · untouched · VETOED<br/>a veto drops the topic's standing<br/>block the moment it is set"]
+        MODES["TWO MODES<br/>programme mode: the clock governs<br/>(ON by default, big toggle on the face)<br/>free stream: the DIAL governs<br/>the dial is MY PICKS ↔ DISCOVER,<br/>fixed size always, and steers<br/>the free stream ONLY —<br/>the dial does NOT affect the programme"]
+        SETUP["THE SETUP DRAWER<br/>five SETUP cards — card 04 carries<br/>the register count and diagnostics<br/>the ALL-FILES GRANT lives here:<br/>given once, on a fresh install"]
+        GRANT["Until the grant stands, the register<br/>lives in the app's private folder<br/>and shelf files do not come home"]
+        SETUP --> GRANT
+    end
+
+    subgraph WRITE["4 · THE WRITING LOOP — the desks write on their own lead, decoupled from play"]
+        TRIG["THE WRITING TRIGGER — a drafted mechanism, drawn as designed<br/>the chain starts WITH THE APP, not with play<br/>whenever the finished written stock ahead stands<br/>BELOW FIVE, the chain takes the next block<br/>in clock order and writes it<br/>when the buffer stands full, the chain idles<br/>play-start neither starts it nor speeds it"]
+        PROD["PROD — the Producer<br/>plans the block from the rundown<br/>briefs it, and writes Scout's prompt per block —<br/>needs, the kinds allowed, the feel<br/>may COMMISSION specific content<br/>owns the rework decision and render review"]
+        SCOUT["SCOUT<br/>supplies from the catalog · judges fit and freshness<br/>partitions the take between the blocks<br/>reads the told books — a told item<br/>is never supplied again"]
+        TERRY["TERRY — the Writer<br/>writes the script<br/>creative in presentation, never in evidence"]
+        CAST["CAST INTERACTION — in the WRITING<br/>the cast interact with each other<br/>based on the content: ONE piece,<br/>written from ONE brief carrying<br/>all its characters<br/>interactions are never a schedule slot"]
+        INSP{{"GATE · PROD'S INSPECTION<br/>claim by claim, before air<br/>Prod's mechanical count of the final<br/>script decides FILLED"}}
+        VERD["THE INSPECTED BLOCK<br/>FILLED — airs<br/>a slot short of its span stands in its<br/>RULED SHORT SHAPE, named on the record:<br/>the presenter closes in words, register<br/>music plays out the span to the<br/>unshifted boundary"]
+        ED["ED — the Editor<br/>reads the inspected script as a listener:<br/>conversation · individuality · pacing · mixability<br/>one editor, one pass, one report — to Prod<br/>ADVISORY: the block is not held at this seat"]
+        OBS["OBSERVATIONS — no action requested<br/>a leaf of Ed's report: things he notices,<br/>worth keeping on the record<br/>nobody is obliged to turn them into work"]
+        TRIG --> PROD
+        PROD --> SCOUT --> TERRY --> CAST --> INSP --> VERD --> ED
+        ED -.->|"his one report — advisory"| PROD
+        ED -->|"a leaf of the report"| OBS
+        PROD -.->|"if Prod calls rework: his rework call<br/>carries Ed's selected notes to Terry"| TERRY
+        TERRY -.->|"the revision — re-inspected by Prod"| INSP
+    end
+
+    subgraph RENDER["5 · RENDER — Max renders and assembles · never on the air path"]
+        MAX["MAX — the Mixer<br/>takes the next eligible stocked block<br/>typeset under the Joint Performance Skill v0.2<br/>Phonon voices only — synthesis lives here<br/>Max ASSEMBLES the finished file:<br/>the room bed under everything, he owns the gaps,<br/>trims tails at the last spoken word,<br/>never ducks a voice under a voice<br/>music and video are NOT rendered —<br/>they are YouTube links, played at air time"]
+        READY{{"GATE · READY-GATE<br/>a block stands ready ONLY<br/>when rendered in full:<br/>every voice section rendered AND<br/>every music / video link found"}}
+        REVIEW{{"GATE · RENDER REVIEW — Prod's<br/>the rendered chunk is reviewed<br/>before it may broadcast"}}
+        RFAIL["FAILED RENDER REVIEW<br/>the block does NOT air<br/>the face shows the actual<br/>failure reason in plain words"]
+        RTRY["TECHNICAL RENDER FAILURE<br/>a different road from rejection:<br/>the block stays pending, renderable again<br/>the same request is recovered<br/>no queue advance"]
+        MAX --> READY --> REVIEW
+        REVIEW -.->|"review failed"| RFAIL
+        MAX -.->|"the render itself fails"| RTRY
+        RTRY -.->|"rendered again"| MAX
+    end
+
+    subgraph STORE["6 · THE PHONE STORE — syncfm-shelf, survives close and reinstall"]
+        WSTOCK["THE WRITTEN STOCK<br/>finished scripts standing ahead:<br/>FIVE BLOCKS at all times, counted ahead<br/>of the rendered and playing position<br/>a block taken up for render leaves<br/>the written count — replenishment restores the five"]
+        RSTOCK["THE RENDERED — three in hand<br/>the one PLAYING + TWO RENDERED READY<br/>beside it (Ben's ruling, 2026-12-23 19:49)"]
+        SHELF["the TWO told books · the topics file<br/>live in the store beside the chunks"]
+        COLD["COLD START — the app ships with<br/>the approved TEMPORARY BLOCK inside<br/>as proof of the machinery<br/>the shipped block NEVER serves twice:<br/>installed 24h+, the phone's own<br/>production has replaced it"]
+        EVICT["EVICTION RULE<br/>rendered audio does not grow<br/>an hour per hour forever"]
+        WSTOCK ~~~ RSTOCK ~~~ SHELF
+        SHELF --> EVICT
+    end
+
+    subgraph AIR["7 · ON AIR"]
+        PLAY["PRESS PLAY<br/>greeting = the block's OPENING SECTION<br/>switch-on only · then JOIN at the clock's position"]
+        OWNER["ONE PLAYBACK OWNER — the engine<br/>voice units: rendered audio through Phonon<br/>VIDEO + MUSIC slots: YouTube standing in the circle<br/>every video return waits for the player's<br/>OWN ENDED SIGNAL — the video itself finished<br/>never a timer reckoned from run length<br/>carried track: dead-air wait + short-slot play-out ONLY"]
+        PAUSE["PAUSE reaches the engine<br/>position inside the unit is kept<br/>resume continues from where it stopped"]
+        FACE["THE FACE<br/>mouth ← voice level: moves only while a voice sounds<br/>phase word ← air state: never STANDING BY over sound<br/>on any failure the face shows the ACTUAL<br/>failure reason in plain words"]
+        DLINK["DEAD YOUTUBE LINK AT AIR TIME<br/>the link does not play<br/>the face shows the actual<br/>failure reason in plain words"]
+        SKIPN["SKIP — does NOT work during scheduled programming<br/>skip works ONLY in live-room free roam"]
+        TURN{{"THE HOUR'S TURN<br/>the ready block plays — no wait"}}
+        BRIDGE["HOST BRIDGE — the next block<br/>is NOT ready at its hour:<br/>the host talks until the next<br/>chunk is ready to start<br/>no dead air at the boundary<br/>the face shows the reason"]
+        PLAY --> OWNER --> FACE
+        OWNER -.-> PAUSE
+        OWNER -.->|"link dead at air time"| DLINK
+        OWNER -.-> SKIPN
+        TURN -.->|"next block not ready"| BRIDGE
+        BRIDGE -.->|"the block is ready"| TURN
+    end
+
+    subgraph REG["8 · THE REGISTERS — written at air, read by the desks"]
+        BOOKA["THE PRODUCER'S BOOK<br/>the record of told news / stories"]
+        BOOKB["THE PROGRAMME REGISTER<br/>the record of told bank<br/>and video material"]
+        CTX["THE THREE-DAY CONTEXT<br/>rolling theme coverage<br/>beside the two books"]
+        TOLD["TOLD = EXPIRED<br/>a played item never airs again<br/>the two books do NOT catch<br/>each other's repeats"]
+        UNP["Unplayed NEWS → deleted at the turn<br/>unplayed STORY / VIDEO → master unit, UNTOLD"]
+        BOOKA --> TOLD
+        BOOKB --> TOLD
+        BOOKA ~~~ CTX
+    end
+
+    CLOCK -->|"which block, which slots"| PROD
+    GABE -->|"writes to the pools only<br/>production never fetches live"| NP
+    GABE --> SB
+    GABE --> EG
+    SB -->|"supply — the catalog supplies the Scout"| SCOUT
+    NP --> SCOUT
+    BP --> SCOUT
+    EG --> SCOUT
+    LANES -.->|"the in-phone desks draw on the lanes"| WRITE
+    TOPICS -->|"the listener's picks and vetoes<br/>steer what the desks may programme"| PROD
+    MODES -.->|"free roam is where skip lives"| SKIPN
+    GRANT -->|"the grant is what lets the shelf<br/>stand as the store"| SHELF
+    ED -->|"the edited block joins the written stock"| WSTOCK
+    WSTOCK -->|"the next eligible stocked block"| MAX
+    WSTOCK -->|"THE RECYCLING ROAD — an unlistened written block<br/>goes back into the main gallery — the main gallery —<br/>never discarded, to be picked again by Scout,<br/>or gathered again by Gabe<br/>WRITTEN STOCK ONLY — freshness applies on the road:<br/>the block travels with its age and its kind on its face<br/>TOLD never travels this road — a played item is expired<br/>rendered audio never travels it — rendering stock is perishable"| KIP
+    PLAY -.->|"pressing play starts the RENDER of<br/>what is already written — render only,<br/>never the writing"| MAX
+    REVIEW -->|"passed review"| RSTOCK
+    COLD -->|"the first block, shipped inside"| PLAY
+    RSTOCK -->|"the current block, ready to play"| PLAY
+    TURN -->|"the next chunk INITIATES — the engine starts it at its top, no press needed"| OWNER
+    OWNER -->|"an item finishes playing —<br/>written to its book at air"| BOOKA
+    OWNER -->|"bank / video item finishes —<br/>written to its book at air"| BOOKB
+    BOOKA -.->|"read by the Scout and the pools"| SCOUT
+    BOOKB -.->|"read by the Scout and the pools"| SCOUT
+    TURN -.->|"what never played"| UNP
