@@ -1,0 +1,38 @@
+# THE ARCHIVE TEST — COMPARISON: ORIGINAL vs ED'S REPORT vs REVISION
+
+**The test** (Ben's order, 2026-12-23 20:47–20:48): Ed's first pass, on the first block Ben will listen to — 18:00 The Archive — his edit compared against the original stocked script. The chain ran on paper: Ed edited under his settled skill; Prod's call was simulated on the record by the coordinator wearing Prod's hat (the live chain is not running, and this document does not pretend otherwise); Terry revised on Prod's call. Ed never rewrote a line.
+
+**The three texts:**
+- **Original** — `final-folder/1800-the-archive/BLOCK-SCRIPT.md`, MD5 `598b018e565d58fd45a3c8f67d81ca01`, **8,867 spoken words** (Terry's count, spoken lines only). Untouched throughout; verified at that MD5 after every step.
+- **Ed's report** — `ED-REPORT-THE-ARCHIVE.md`: verdict first, then 18 notes (conversation 4 · individuality 5 · pacing 5, as their own section · mixability 4), closing with "Observations — no action requested" (4 items, requesting nothing). One one-line flag (no separate Terry delivery note in the run folder).
+- **Revision** — `BLOCK-SCRIPT-REVISED.md`, MD5 `12aa970ac79545d2bad106af0b075a74`, **8,962 spoken words**. A separate copy; the stocked original was never overwritten.
+
+## What Prod's call did with the report
+
+Nine of Ed's recommendations were **taken** into one rework call; one was **declined with the reason recorded** (Conversation Note 3 as a separate change — its work was already ordered at the one passage Ed named; it stands as guidance for future bumpers). The report's protections were carried into the call as constraints: Bumper 3's words untouchable, no backchannels to be added, passages Ed named as working not to be "improved." The full call stands in `PROD-CALL-THE-ARCHIVE.md`.
+
+## What changed, passage by passage
+
+1. **Bumper 1 now answers itself.** Russell's reply first lands on William's "weather through a wall" — in Russell's own shelf register ("the announcement is known, the sound of it is claimed, and what it is actually doing on the other side is still open") — and only then returns to Peru, whose line stands verbatim. The bumper's one defect (a reply that did not answer) is closed at the join, nowhere else.
+2. **Slot 1's shelves vary their surfacing.** Ukraine keeps the full known/claimed/open frame — the slot's one full frame. Finland, Kenya, the UN and NASA now work the same distinctions inside single sentences ("suspected is not the same as established" is the pattern, and it was already Russell's). Peru was not touched under this item.
+3. **The Dixmude's opening movement has its host back.** Three of William's noticing beats are threaded through the surrender, dimensions and itinerary passages. No fact changed, none reordered, no inspected sentence rewritten — the chronicle is now told by the night host instead of merely read by him.
+4. **Bumper 4 arrives at its close sooner.** Two inventory phrases cut ("A crystal learning a new trick on a bench." / "A page read aloud in the cold." — 17 words); "filed, and waiting to be read again" lands earlier, on a shorter list.
+5. **The page now carries its pacing.** 44 bracketed marks stand in the revision where the original carried none: Zoey's "No" marked **snap**; "And then there is no more" marked **held**; Slot 1's Peru weighing, Finland hands sentence and "Last on the wire" approach marked held, the rest natural; 27 factual-turn joins in the chronicle stretches marked **urgent-natural**; every inter-speaker join in Bumpers 1 and 3 marked. The two silences the writing leaned on are authored: the Andes "quiet second" at **[silence: 2 seconds — a breath]**, the Dixmude stillness at **[silence: 5 seconds]**.
+6. **The Weather correction (the loop's second turn).** Terry's first revision placed item 2's reserved full frame on the Weather item, on his own reasoning (its claimed shelf is empty), and flagged the open judgement himself. On review, Prod ruled it off: Ed's note had named the one-line weather report as the example of the frame wasted. Terry re-surfaced Weather inside single sentences, keeping every fact and keeping his observation as one sentence — "The report claims nothing beyond that line, so its claimed shelf stands empty." The reservation goes unspent; Ukraine's frame is the slot's only one. Net effect of the correction: −9 words, and the revision now matches the call exactly.
+
+## What the change buys
+
+In Ed's own terms, which the revision was measured against: the block's one non-answering exchange now answers; Russell's discipline is audible as a mind at work instead of a form filled seven times; the feature's first movement is William's again; the bumper that closed the hour reaches its best lines sooner; and — the largest structural gain — **the timing of the two-voice passages and the feature's two great beats is now written on the page**, where before it existed only as Ed's reading of it. Max no longer has to invent a single gap, pace or silence in the passages Ed named. The protections held under independent check: Bumper 3's words are the original's (marks aside), no backchannel was added anywhere, Slot 4 is word-for-word the original, and every changed paragraph traces to one of the nine items.
+
+## What it costs
+
+- **Length:** +95 spoken words net (8,867 → 8,962; +104 of beats, acknowledgement and re-surfacing, −17 of cuts, −9 of the Weather correction) — roughly half a minute of speech at the station's planning pace, inside a block Prod had already ruled honestly short of its hour. The revision does not change the block's ruled-short standing, and nothing in it was padded to disguise that.
+- **New page machinery with no reader yet:** the pace and silence marks are bracketed margin marks in Terry's hand. No typesetter contract, performance skill or render path in the current record reads that convention — the marks are a proposal the page makes to a machinery that does not yet exist, exactly as the marks' absence was the defect Ed named. Carrying them into production is a build-side question, not settled by this test.
+- **The revision is uninspected and unrendered.** It has not passed Prod's Form C (this exercise's Prod wore the hat for the call, not for a fresh inspection), and it has not been rendered or heard. The test judges the seat and the loop — report, call, revision, review — not the revised block's fitness to air. The stocked original remains the block of record.
+- **One record defect the test exposed, again:** the Archive's slot in the final folder carries no inspection or delivery paper inside it (Ed's flag; the verdict stands in the write-ahead run folder, as it does for 2000 and 2200). The loop worked around it; the folder's shape is the run's to fix, and it is named here so it is not lost.
+
+## The seat, judged by its first test
+
+Ed's report did what the seat was founded to do and Prod's inspection cannot: it heard the block. Its strongest notes (the shelves worn to a stencil; the unowned chronicle; the unauthored silences) were each anchored, judged and given a margin fix Terry could work straight from, and its protections were as precise as its criticisms. The loop around it also worked as settled — advisory in, decision at Prod, rework on Prod's call only, one decline recorded with its reason, one writer's judgement (Weather) flagged by the writer and ruled on by Prod rather than silently absorbed. That is the whole design, exercised once, end to end.
+
+*— Comparison written by the coordinator, 2026-12-23, from the three texts and the two calls. The test's papers stand together in `ed-test-2026-12-23/`.*
