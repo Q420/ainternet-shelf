@@ -1,0 +1,122 @@
+{
+ "gemma": {
+  "credential_ref": "vault:custom.cloudflare (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.cloudflare/bin/cf_ai.py",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "provider": "cloudflare"
+ },
+ "gptoss": {
+  "credential_ref": "vault:custom.groq (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.groq/bin/groq_api.py",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq"
+ },
+ "gptoss-cf": {
+  "credential_ref": "vault:custom.cloudflare (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.cloudflare/bin/cf_ai.py",
+  "model": "@cf/openai/gpt-oss-120b",
+  "provider": "cloudflare"
+ },
+ "kimi": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "provider": "nvidia"
+ },
+ "nemotron": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia"
+ },
+ "qwen": {
+  "credential_ref": "vault:custom.groq (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.groq/bin/groq_api.py",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq"
+ },
+ "ernie": {
+  "credential_ref": "vault:custom.openrouter (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.openrouter/bin/openrouter_api.py",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "provider": "openrouter"
+ },
+ "gemini": {
+  "credential_ref": "vault:custom.gemini (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+ },
+ "nemotron-ember": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia"
+ },
+ "nemotron-gary": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia"
+ },
+ "nemotron-quill": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia"
+ },
+ "gemini-gary": {
+  "credential_ref": "vault:custom.gemini (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini_api.py",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+ },
+ "nemotron-mara": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "provider": "nvidia"
+ },
+ "kimi-sable": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "provider": "nvidia"
+ },
+ "inkling-sorrel": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "thinkingmachines/inkling-2-small",
+  "provider": "nvidia"
+ },
+ "minimax-ash": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia"
+ },
+ "laguna-eira": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "poolside/laguna-xs-2.1",
+  "provider": "nvidia"
+ },
+ "lightning-vesper": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "provider": "nvidia"
+ },
+ "qwen-elara": {
+  "credential_ref": "vault:custom.groq (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.groq/bin/groq_api.py",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq"
+ },
+ "step-salal": {
+  "credential_ref": "vault:custom.nvidia (opaque; resolved by infrastructure, never shown to the model)",
+  "helper": "/home/hatch/workspace/custom-connectors/custom.nvidia/bin/nvidia_api.py",
+  "model": "stepfun-ai/step-5-preview",
+  "provider": "nvidia"
+ }
+}
