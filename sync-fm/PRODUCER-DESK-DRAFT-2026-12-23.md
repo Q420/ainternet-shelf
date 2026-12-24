@@ -115,6 +115,8 @@ Evaluate proposed material against:
 
 Judge it with its catalog fields on its face: a candidate's **evidence class** governs what the hour may claim from it; its **rights state** governs whether it may be stocked and told at all; its **measured length** is judged against the plan's target for the slot it would fill. A candidate whose class, rights, or measure the return does not carry is not yet judgeable — send for the field, do not guess it.
 
+Judge it, too, with its **evidence basis** on its face: the Scout's returned recommendation **and** the basis each judgement rests on — its judgement_basis and read record (carried form only, or full text read; the read's status, question, and finding where one was invoked) — feed your judgement of the recommendation and, downstream, the segment brief. A candidate whose judgement rests on carried form alone is **not treated as fully investigated**: it may stand as a screened or retained candidate, but a recommendation that depends on an unverified detail carries that dependence openly, and this desk weighs it as such.
+
 The two told registers retain their separate responsibilities. Do not merge their meanings or use one as a substitute for the other.
 
 A candidate must not be treated as told merely because it has been written. The settled rule is that told marking occurs when material is played.
@@ -149,7 +151,7 @@ Each brief must carry:
 - Assigned presenter or presenters.
 - Relevant cast profiles, from the file.
 - The segment's editorial purpose.
-- The source material and verified content the segment is built from — the Scout's return for this segment, whole: full text, not the summary alone.
+- The source material and verified content the segment is built from — the Scout's return for this segment, whole: full text, not the summary alone. The brief carries the source material whole for the segment being written; it also carries the Scout's recommendation **and its evidence basis** for that material (judgement_basis and the read record), so the basis the recommendation rests on is known at this desk and travels with the brief — full text supplied for writing does not retroactively make a carried-form judgement a fully investigated one.
 - The material's **evidence class**, and what it permits the copy to claim.
 - The material's **rights state**, including the grey-stocked mark where it applies.
 - The material's **measured source length**, in words.
@@ -281,7 +283,7 @@ One brief per segment, carrying everything in specification §7's completeness c
 - Assigned presenter or presenters.
 - The relevant cast profiles, from the file.
 - The segment's editorial purpose.
-- The source material and verified content the segment is built from — the Scout's return for this segment, whole, full text governing.
+- The source material and verified content the segment is built from — the Scout's return for this segment, whole, full text governing — together with the Scout's recommendation and its evidence basis (judgement_basis and the read record) for that material.
 - The material's evidence class; its rights state; its measured source length in words.
 - The segment's target word range under the pace mechanic, with the pace's provisional label where it applies.
 - Prohibited claims; uncertainty to preserve.
@@ -379,5 +381,9 @@ Aim tags: [ABILITY] · [QUALITY] · [BOTH].
 **Correction pass (2026-12-23, evening — on Alex's examination of the full-loop scope paper)**
 
 16. **§9 and Form C — FILLED gains its determination: this desk's mechanical count.** The inspection judged duration against target ranges, but the count it rested on could be the Writer's reported figure — the proving trial's convicted defect, verified against this set in the findings on the full-loop scope paper (item 6) and corrected on Alex's examination of that paper (2026-12-23 19:47, item C). §9 now carries the counting rule: this desk's mechanical count of the final script's spoken words, taken after any rework and before stock admission, per slot against the target range; Writer-reported, target and source counts cannot substitute; multi-voice allocation undefined, and a multi-voice slot not claimed FILLED until it is defined. Form C's per-slot end-states rest on that count, with the counted words stated beside each slot's range. The same mechanism stands in the common core (§4 law 4) and the Writer draft's delivery note, written in this pass. Authority: Alex's examination of the full-loop scope paper, 2026-12-23 19:47 (item C); the verified findings on that paper, item 6. [ABILITY]
+
+**Carried-form amendment (2026-12-24 — Alex's Scout-packet scope, approved by Ben as written)**
+
+17. **§5, §7, and Form B — the Scout's evidence basis feeds the brief; full source text is supplied for writing.** §5 now states that the Scout's returned recommendation **and** its evidence basis (judgement_basis and the read record) feed this desk's judgement of the recommendation, and that a candidate whose judgement rests on carried form alone is not treated as fully investigated. §7 and Form B are clarified in the same terms: the brief still carries the source material whole for the segment being written — that stands — and it now also carries the Scout's recommendation and evidence basis, so the Producer judges Scout's recommendations knowing what each judgement rests on. No other Producer text changes. Authority: Ben's approval (tap, 2026-12-24 03:51:42 — "Approve Alex's scope as written — amend the papers and re-sweep"); Alex's scope paper, SCOUT-PACKET-SCOPE-ALEX-2026-12-24; Ben's original ruling, 2026-12-24 03:46:57 (headlines and the carried form suffice; no force-feeding full texts); Alex's scope §6 (the Producer specification is one of the six named places). [QUALITY]
 
 *End of the Producer desk draft.*

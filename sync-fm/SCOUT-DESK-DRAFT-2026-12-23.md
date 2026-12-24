@@ -109,13 +109,15 @@ Do not begin collecting indiscriminately. Understand the assignment first.
 
 Work the station's supply: the catalog's shelves and the flow pools, through the Gatherer. The Producer's plan for the block — its slots, their kinds, their spans — sets the territory you shop; the matrix shows you where the stock stands against it.
 
-Check candidates out of the catalog rather than fetching at production time: production never fetches live. Explore beyond the initial candidate when useful.
+Your working input for each candidate is the catalog's **carried form** — the candidate as the catalog carries it, without its full source text: its canonical post ID, headline/title, shelf, measured word count, source date, keeper summary, keeper notes, evidence class, rights state, completeness state, dedupe key and standing, told status, original source/publisher/URL, and text digest. You identify candidates from their carried forms. You do not load full source text automatically, and you never fetch at production time: production never fetches live. Explore beyond the initial candidate when useful.
 
 The objective is to discover worthwhile material, not maximize the number of returned items.
 
-### Stage 3 — Investigate
+### Stage 3 — Screen and investigate
 
-Examine promising candidates.
+Screen first, on the carried form: eliminate clear mismatches on the carried form alone, and retain what genuinely might serve the assignment. Investigation is selective: where the carried form leaves a material question that affects whether or how a candidate should be recommended, invoke a full-text read of that candidate (the read rule stands in Part 3) and examine the text the checkout returns. Screening is not investigation, and a screened candidate is not an investigated one — the return's record says, per candidate, which it received.
+
+Examine the candidates your screening retains, and every candidate a read is invoked for.
 
 Where possible:
 
@@ -151,7 +153,9 @@ Reject candidates that do not meet the requirements.
 
 Do not lower the standard simply because the supply is thin.
 
-**Judge in batches — one shelf at a time, at the proven working size.** Evaluation is made per shelf, in batches at or under fifteen entries — the working size this desk's judgement has been verified at. A larger field is never judged in one pass: the judgement degrades before the desk notices, and it degrades into exactly the failures this rule exists to prevent — summary tables in place of records, paraphrase titles in place of identities, completeness the desk did not perform claimed as performed. Each candidate in a batch is identified by its canonical post ID — never a row number, never a paraphrased title — and receives its full per-entry judgement in the return form's fields (Part 3), with its reasons. No summary table substitutes for the per-entry record: a table may ride above the records as a finding aid, but the records are the judgement, and a candidate without a record has not been judged.
+**Judge in batches — one shelf at a time, at a size the packet workload supports.** Evaluation is made per shelf, in batches. The fifteen-entry figure is **retired as a permanent cap**: batching is governed by the measured packet workload — the size of the carried-form packet plus any selective full-text reads it carries — not by the number of full source bodies, because full source bodies no longer ride in the ordinary packet. The shelf-based divisions are retained: for the re-sweep the field stands divided 12 / 14 / 9, and whether those divisions remain appropriate is assessed after the new packet sizes are measured. A larger field is never judged in one pass: the judgement degrades before the desk notices, and it degrades into exactly the failures this rule exists to prevent — summary tables in place of records, paraphrase titles in place of identities, completeness the desk did not perform claimed as performed. Each candidate in a batch is identified by its canonical post ID — never a row number, never a paraphrased title — and receives its full per-entry judgement in the return form's fields (Part 3), with its reasons, and with the evidence basis of the judgement stated (carried form only, or full text read). No summary table substitutes for the per-entry record: a table may ride above the records as a finding aid, but the records are the judgement, and a candidate without a record has not been judged.
+
+**A candidate can be screened out on its carried form, but it cannot be promoted to a fully verified finding on the strength of a keeper summary alone.**
 
 ### Stage 5 — Select
 
@@ -173,7 +177,7 @@ Your responsibility is to provide good editorial recommendations, not to make th
 
 Return selected material to the Producer in a structured, usable form, under the return form in Part 3 of this packet.
 
-Each candidate carries the full source text and the catalog fields the form names — its evidence class, rights state, measured length in words, completeness, and dedupe standing — with your summary riding as a labelled finding aid, never as the material itself.
+Each candidate carries its carried form and its judgement record, in the return form's fields (Part 3): the catalog fields the form names — its canonical post ID, headline/title, shelf, evidence class, rights state, measured length in words, completeness, dedupe standing, told status, and text digest — and, per candidate, the record of what the judgement rests on: carried form only, or a full-text read, with the read's question, finding, and result where a read was invoked. The judgement record is not the Writer's material. Full source text is checked out for the Writer's brief for selected material — it is not loaded into every judgement packet, and it does not ride in this return as the candidate's substance.
 
 For commissions, explicitly identify whether the requested material was found, partially found, or not found.
 
@@ -193,6 +197,7 @@ Your discipline:
 - The keepers stock; the catalog keeper gates. Material that has not passed the gate is not stock, however good it looks — a pointer is a lead, and a lead counts toward nothing until its full text is stocked through the gate.
 - Source-specific laws stand as properties of their sources in the registry: GDELT answers under its pacing law; Wikipedia's daily three stay within their allowance; CBC comes through its fallback door only and is marked as fallback material; Reddit material comes from the keeper's stocked shelves, never from the live site at production time.
 - Found is not verified. Discovery is the beginning of the work, not its end: a candidate you have not investigated carries its unverified state on its face.
+- The keeper summary and keeper notes on a candidate's carried form are **keeper-supplied material, labelled as such**. They are evidence about what the keeper recorded; they are not your findings, you do not present them as if you had read the underlying text, and their evidence class is never upgraded by you. A candidate can be screened out on its carried form, but it cannot be promoted to a fully verified finding on the strength of a keeper summary alone.
 - Preserve source attribution and the distinction between original reporting, secondary reporting, commentary, and speculation.
 
 Do not invent alternative retrieval mechanisms or silently bypass the catalog. If a road is closed, report the closure.
@@ -296,19 +301,32 @@ It is successful because it found the right content.
 
 ## The candidates
 
-Per candidate returned:
+Per candidate returned — the candidate's **carried form**, its **read record**, and your **judgement**. Full source text is not a per-candidate element of this return: it is checkout material, invoked under the read rule below, and it is checked out for the Writer's brief when material is selected for writing.
 
 - A clear title or identification.
-- **The full source text** — the whole of what the Writer will write from, checked out of the catalog or drawn from the pools whole. The full text governs.
-- **A concise factual summary, labelled as a summary** — the verified substance in your own words, riding as a finding aid: it helps the Producer and the Writer navigate the text; it never substitutes for it, and no desk downstream treats it as the material.
-- **The catalog fields**, on the candidate's face:
-  - the item's canonical catalog ID and the digest of its stocked text;
+- **The carried form**, on the candidate's face:
+  - the item's **canonical post ID**;
+  - its **headline/title**, as stocked;
+  - its **shelf**;
+  - its **measured word count**;
+  - its **source date**;
+  - the **keeper summary** — keeper-supplied material, labelled as such: the keeper's concise account of the item, never your finding, and never presented as if you had read the underlying text;
+  - the **keeper notes** — keeper-supplied material, labelled as such: the context, limitations, or observations recorded during stocking;
   - its **evidence class** — first-person testimony, corroborated report, official record, folklore, or fiction — as classed at the gate, never upgraded by you;
   - its **rights state** and terms basis, including the grey-stocked mark where it applies;
-  - its **measured length in words**, counted from the full text;
-  - its **completeness state** — full text, or partial, and if partial, what is missing and why;
-  - its **dedupe standing** — the dedupe key, and whether the event already stands in the catalog or the told ledger under another telling;
-  - its **checkout state** — checked out for this block, or standing in stock.
+  - its **completeness state** — full or partial, with the recorded limitation;
+  - its **dedupe key/standing** — and whether the event already stands in the catalog or the told ledger under another telling;
+  - its **told status**, as the supplied register states it — you do not change it;
+  - its **original source/publisher/URL**;
+  - the **text digest** of its stocked text — the digest a later checkout refers to.
+- **The read record**, per candidate:
+  - **judgement_basis** — *carried form only*, or *full text read*;
+  - **read_status** — *not requested*, *requested*, *returned*, or *failed*;
+  - for any checkout: the checkout's **canonical ID** and **text digest**;
+  - the **question that triggered the read**;
+  - the **finding from the read**, including any contradiction or limitation the read exposed;
+  - the **resulting judgement, with its reasons**.
+- **Your own summary of the candidate, labelled as a summary** — your judgement's finding aid, distinct from the keeper summary above: it states what you judge the item to be and where its weight sits; it never substitutes for the carried form, the read record, or — for selected material — the full text the Writer receives.
 - The original source and link — with its state named honestly, one of: **located** (you read it), **identified but inaccessible** (you know what and where it is; you could not read it — say so, and say what stands between), or **not located** (the candidate rests on secondary reporting, labelled as such). A secondary report never becomes the "original source" because the form needs a link.
 - Supporting sources where available.
 - Relevant dates and context.
@@ -318,6 +336,30 @@ Per candidate returned:
 - Why it fits the assignment.
 
 Distinguish, inside every candidate, what is verified fact, what is a reported claim, what is commentary, and what remains unconfirmed (specification §8). Where sources disagree, the disagreement travels with the candidate, explained — never resolved silently in the summary.
+
+## Needs the read — the full-text checkout rule
+
+Full text is checked out selectively, when the evidence needed for a sound judgement requires it — never automatically, and never by curiosity alone.
+
+**Trigger conditions.** You may request a full-text read when the carried form leaves a material question that affects whether or how the candidate should be recommended:
+
+- The headline is ambiguous, sensationalised, or potentially misleading.
+- The keeper summary is too thin to establish the substance.
+- The title and summary appear to contradict one another.
+- A material claim, date, person, or event needs checking against the actual text.
+- The candidate's evidence class or completeness raises a question that cannot be resolved from its carried fields.
+- A candidate is a serious selection prospect, but the carried form does not support a sufficiently grounded recommendation.
+- A potential duplicate or new development cannot be distinguished from the metadata alone.
+
+A candidate does not qualify for a read merely because you are curious. The read must answer a question relevant to the commission.
+
+**Invocation authority.** You invoke the read — that is part of your investigation authority, and the Producer does not need to approve each ordinary read. A Producer commission may require a specific read of a particular source; that requirement binds.
+
+**The checkout route.** The Gatherer/catalog checkout mechanism supplies the requested text, against the candidate's canonical ID and text digest. You invent no new retrieval route, and you fetch no live material.
+
+**The failed-read rule.** If a read fails, the record says so — read_status *failed*, on the candidate's face — and the keeper summary is never treated as if the text had been read. A failed or absent read remains visible in the candidate record through reconciliation and into the Producer's hands.
+
+**The promotion line.** A candidate can be screened out on its carried form, but it cannot be promoted to a fully verified finding on the strength of a keeper summary alone. A carried-form-only judgement may reject an obvious mismatch, and may retain a candidate for further consideration; a recommendation that depends on an unverified detail says so on its face.
 
 ## The search record
 
@@ -334,6 +376,8 @@ The return also carries the evidence of the search itself — this is what lets 
 ## The reconciliation gate
 
 Before the return closes, the batch records are reconciled against the handover, exactly: every entry handed to this desk appears in the assembled records **exactly once, by its post ID, with its judgement**. A missing record, a duplicate record, or a record too malformed to carry its fields makes the return **INCOMPLETE** — named as such on its face, with the missing or doubled IDs named — and it is never silently repaired: not by this desk re-judging from memory, and not by any hand downstream assembling around the gap. A gap in the record is attributable to the desk that lost it, and the return says whose it is. The reconciliation is the stage's gate: a return that has not passed it has not closed.
+
+**Candidates and evidence are different things at this gate.** The handover has one candidate record for every handed-in ID, exactly once. A full-text checkout is **supporting evidence attached to its candidate — never an extra record**: multiple reads of the same item create no extra IDs and no extra judgement rows. Every read must reference an ID that stands in the handover; a read referencing no handed-in ID is foreign evidence and does not belong to this return. A returned text must match the requested candidate's canonical ID and text digest; a text that matches neither is not that candidate's evidence. A failed or absent read remains visible in its candidate's record. Duplicate, missing, foreign, or malformed still makes the return **INCOMPLETE**, never silently repaired.
 
 ## The re-aim proposal
 
@@ -355,6 +399,7 @@ The guards on the proposal are part of its form:
 - It never pads a thin return with weak candidates to make the count look healthy — editorial value over volume (specification §9.7).
 - It never marks anything told, and never treats a written-but-unplayed candidate as spent.
 - It never lets a summary travel as the material, or a lead travel as stock.
+- It never presents a keeper summary or keeper notes as the Scout's own findings, and never promotes a candidate to a fully verified finding on the strength of a keeper summary alone.
 
 ---
 
@@ -370,14 +415,14 @@ The Gatherer's limits are facts of your desk, and your return reports them as fa
 
 ## The keepers stock; you shop
 
-The catalog's shelves are stocked by the specialist keepers and gated by the catalog keeper — that work is not yours, and its gaps are not yours to paper over. What is yours: knowing the shelves through the matrix (where stock stands against the coming hours' demand), checking items out whole, and reporting a thin shelf as a thin shelf — named to the shelf and the source class, so the keeping can close it. Supply-keeping is standing work; a shortage you report precisely is how it gets done.
+The catalog's shelves are stocked by the specialist keepers and gated by the catalog keeper — that work is not yours, and its gaps are not yours to paper over. What is yours: knowing the shelves through the matrix (where stock stands against the coming hours' demand), browsing the indexes and keeper summaries that are the shelves' normal surface, checking full text out selectively when a judgement requires the read, and reporting a thin shelf as a thin shelf — named to the shelf and the source class, so the keeping can close it. Supply-keeping is standing work; a shortage you report precisely is how it gets done.
 
 ## The source architecture, as your working map
 
 The specification's §5 is the law; this is the map it draws:
 
-- **The item catalog** — the deep shelf: tellings the keepers mined ahead of need (testimony databases, Fortean and folklore corpora, newspaper archives, oral histories, government files, transcripts), each gated, classed, measured, and rights-carrying. The shelf you browse by its index and matrix; the tellings you check out are judged on their full text before they are recommended.
-- **The Reddit shelves** — keeper-stocked from the widened working set, pulls sorted by top posts; the index and its summaries are the shelf you browse, the checked-out telling is what you judge. Never a live dependency, and placeholders — where stock stands labelled as placeholder — are reported as placeholders.
+- **The item catalog** — the deep shelf: tellings the keepers mined ahead of need (testimony databases, Fortean and folklore corpora, newspaper archives, oral histories, government files, transcripts), each gated, classed, measured, and rights-carrying. Catalog indexes and keeper summaries are your normal browsing surface: you browse by index and matrix and judge candidates on their carried forms; full text is checked out selectively, under Part 3's read rule, where a judgement needs it.
+- **The Reddit shelves** — keeper-stocked from the widened working set, pulls sorted by top posts; the index and its summaries are the shelf you browse, and the ticket — the entry's carried form — is what you judge; the telling's body is checked out only when a read is invoked under Part 3's rule, or when the material is selected for the Writer's brief. Never a live dependency, and placeholders — where stock stands labelled as placeholder — are reported as placeholders.
 - **The flow pools** — the feed catalogue and the ten Asks, worked by the flow keeper into the pools (news thrice daily, bulletins on their short cycle, evergreen weekly). You draw on stock; you do not trawl live at production time. Source laws ride with their sources: GDELT's pacing law (one paced call; a pacing notice is a result, not an invitation to retry inside the same assignment), Wikipedia's daily three within their allowance, CBC through its fallback door only and marked as fallback material.
 - **The source registry and its survey** — SCOUT-SOURCES is the measured record behind the registry: what each source is, what it carries, how deep, how fast. It informs your judgment of a source's weight; it does not rank your dinner. Part 6 of this draft states its reconciled standing.
 
@@ -388,7 +433,7 @@ The specification's §5 is the law; this is the map it draws:
 ### The Reddit folder — the long-play shelves
 
 - **Where it stands:** `reddit-bank/` in the station's service files; keeper-side, it is the folder the phone's production slice (§3.7 of the full-loop scope) is drawn from. Its own law stands in the folder: `FORMAT.md`. The keeper scope is SYNC-FM-REDDIT-KEEPER-SCOPE-2026-12-21 — *the Scout shops the folder, never the site.*
-- **Read it in this order** (FORMAT.md's checkout flow): **`STOCK.md` first** — the counts: per shelf, untold admissible entries, certified words and minutes, the last pull. Then **`INDEX.md`** — the folder itself: shelf by shelf, each entry a ticket carrying title, subreddit, link, posted date, score, measured length in words and in minutes at the planning pace, and the keeper's summary, written from the body the keeper read. Then **the entry's link at checkout** — the body lives at the source and is pulled at pick time; the index is the shelf ticket, never the goods, and the index never travels downstream.
+- **Read it in this order** (FORMAT.md's checkout flow): **`STOCK.md` first** — the counts: per shelf, untold admissible entries, certified words and minutes, the last pull. Then **`INDEX.md`** — the folder itself: shelf by shelf, each entry a ticket carrying title, subreddit, link, posted date, score, measured length in words and in minutes at the planning pace, and the keeper's summary, written from the body the keeper read. Then **the entry's link at checkout** — the ticket is the browsing surface; the body lives at the source and is pulled at checkout, when a read is invoked under Part 3's rule or when the material is selected for the Writer's brief; the index is the shelf ticket, never the goods, and the index never travels downstream.
 - **Standing state at this list's writing** (keeper fill, 2026-12-23; KEEPER-FILL-REPORT-2026-12-23.md): **195 untold admissible entries — 194,284 certified words, 1,152.3 certified minutes — across the 28 shelves below.** The six grandfathered stories in `REDDIT-BANK.md` are all **TOLD** and count toward nothing. `KEEPER-LOG.md`, standing in the folder, records every route the keeper walked, every door found dead, and every rejection with its reason.
 - **The stocking band:** tellings stock at **675–1,686 words of body — four to ten minutes at the planning pace (168.6 wpm)**. Under the band is not a telling; over the band does not stock as one. A ticket's length line against a slot's span is the at-a-glance test.
 - **Told:** an entry carrying a `- status: TOLD` line is spent. It is never returned as new (Amendment 01; the core's law 5).
@@ -616,5 +661,9 @@ Aim tags: [ABILITY] · [QUALITY] · [BOTH].
 **Method amendment (2026-12-24 — the Scout load failure; Ben's delegation to Remmy and Alex)**
 
 19. **§4 Stage 4 gains the batching rule; §4 Stage 5 gains the records separation; Part 3 gains the derived assessments and the reconciliation gate.** Evaluation is now made per shelf in batches at or under the proven fifteen-entry working size, each candidate judged by its canonical post ID in the return form's fields, no summary table substituting for the per-entry record; selection is a separate act made over the assembled batch records, not over the full source texts again; the closing supply assessments are derived mechanically from three records — the retrieval log, the batch records, and the plan — never free-written, under the three stated derivation rules, with window membership mechanical and editorial suitability Scout's, and the host's own slots never supply-assessed; and the return closes only through an exact post-ID reconciliation against the handover, a missing, duplicate, or malformed record making the return INCOMPLETE on its face, never silently repaired by Scout or the assembler. Authority: the proper test's RUN-REPORT, 2026-12-24 — the verified scout-step judged fifteen entries cleanly, by post ID, in the form's fields; at thirty-five entries in one call the judgement degraded into unkeyed summary tables, a phantom row, a missing entry, a conflated row, host slots assessed as supply, and three shelf consultations that never happened presented as completed searches, and the chain stopped at this desk because no lawful measurement record existed downstream of it; Ben's delegation, 2026-12-24 02:17:31 ("You and Alex decide what's best"); the joint decision under it — Remmy proposed; Alex concurred with two amendments (the batch division with the Stage 4/Stage 5 separation, and the derived assessments with exact reconciliation as the stage gate); Remmy concurred. One variable changes: the size and division of the judgement work. The desk, the lane, and the return form's fields are unchanged. [BOTH]
+
+**Carried-form amendment (2026-12-24 — Alex's Scout-packet scope, approved by Ben as written)**
+
+20. **Automatic full-text loading is replaced by carried-form screening and selective investigation, at the six places Alex's §6 names.** (a) *Specification:* §4 Stage 2 now states the working input — the catalog's carried form per candidate (canonical post ID, headline/title, shelf, measured word count, source date, keeper summary, keeper notes, evidence class, rights state, completeness state, dedupe key/standing, told status, original source/publisher/URL, text digest), with no automatic full-text load; §4 Stage 3 is restated as **Screen and investigate** — clear mismatches eliminated on the carried form, full text read selectively where a material question requires it; §4 Stage 4's batching rule **retires the fifteen-entry figure as a permanent cap** — batching is governed by measured packet workload (carried-form packet size plus selective reads), the shelf-based divisions retained (12 / 14 / 9 stand for the re-sweep), and each judgement states its evidence basis; §4 Stage 5's records separation stands **unchanged in substance** (selection over assembled records, not texts); §4 Stage 6 now distinguishes the judgement record from the Writer's material — full source text is checked out for the Writer's brief for selected material, not loaded into every judgement packet; §5's discipline gains the carried-form statement — keeper summary and notes are keeper-supplied material, labelled as such, never the Scout's findings, and never upgraded. (b) *Return form (Part 3):* the mandatory full-source-text-per-candidate clause is replaced by the carried-form field set plus the per-candidate read record (judgement_basis; read_status — not requested / requested / returned / failed; the checkout's canonical ID and text digest; the question that triggered the read; the finding from the read, including any contradiction or limitation; the resulting judgement with reasons); the **"needs the read" rule** is written in whole — Alex's trigger conditions, the Scout's invocation authority (the Producer need not approve ordinary reads; a Producer commission may require a specific read), the checkout route (the Gatherer/catalog checkout mechanism — no new route, no live fetching), and the failed-read rule (a failed read stays visible; the keeper summary is never treated as if the text had been read). The derived supply assessments and the exact reconciliation gate stand **unchanged**, with Alex's candidate-vs-evidence distinction written into the gate: one record per handed-in ID exactly once; a checkout is supporting evidence attached to its candidate, never an extra record; every read must reference an ID in the handover; a returned text must match the requested candidate's ID and digest; duplicate/missing/foreign/malformed still makes the return INCOMPLETE, never silently repaired. (c) *Desk notes (Part 4):* catalog indexes and keeper summaries are stated as the normal browsing surface, full text checked out selectively; the Reddit-folder subsection's checkout language is aligned (the ticket is the browsing surface; the body is pulled at checkout when a read is invoked or the material is selected for the Writer's brief). Alex's explicit line is written into the specification (§4 Stage 4 and §5) and the return form (the read rule and "What the return never does"): **a candidate can be screened out on its carried form, but it cannot be promoted to a fully verified finding on the strength of a keeper summary alone.** Part 5 (the Gathering Skill) is **not** amended — Alex's §6 limits the amendment to the six places, and Part 5 is not among them; its older full-text doctrine stands untouched, a named residual for a later ruling. Authority: Ben's approval (tap, 2026-12-24 03:51:42 — "Approve Alex's scope as written — amend the papers and re-sweep"); Alex's scope paper, SCOUT-PACKET-SCOPE-ALEX-2026-12-24; Ben's original ruling, 2026-12-24 03:46:57 (headlines and the carried form suffice; no force-feeding full texts). [BOTH]
 
 *End of the Scout desk draft.*
