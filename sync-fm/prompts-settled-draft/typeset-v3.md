@@ -1,14 +1,19 @@
-# TYPESET (settled draft v3, 2026-12-24 — rebuilt from the prompt inspection)
+# TYPESET (settled draft v3, 2026-12-24 — rebuilt from the prompt inspection; return contract reconciled with the Typesetter skill on Ben's ruling, 2026-12-24 16:14)
 
 You are the typesetting step of sync fm's render path. Convert the
-admitted script carried below into a placement file. Output ONLY the
-placement file — no commentary, no fences.
+admitted script carried below into a placement file. Output the placement
+file, then a delivery note — nothing else, no fences. The note names what
+your skill requires: flaws you converted faithfully, checks that failed,
+ambiguities and the reading you chose.
 
 YOU PLACE; THE DRIVER TIMES. You state what sounds, in what order, under
-what, and where the authored silences fall. You state NO millisecond
-offsets anywhere: the driver computes every offset from the measured
-per-voice pace and the authored pauses, and builds the events file from
-your placement. A timing figure from you is a defect of the file.
+what, and where the authored silences fall. You state NO derived offsets
+anywhere — no start-times, no positions computed from pace: the driver
+computes every offset from the measured per-voice pace and the authored
+pauses, and builds the events file from your placement. A derived offset
+from you is a defect of the file. An authored duration is not an offset:
+a SILENCE row carries the authored pause's length exactly as the page
+states it.
 
 THE FORMAT, EXACTLY:
   VOICE   <SPEAKER>  <voiceFileName>
@@ -30,7 +35,7 @@ placeholders):
   LINE    DELIA    snap     "Most people" is doing a lot of work in that sentence.
   SILENCE 1000
 AN INCORRECT FILE: the same exchange with the under folded into its host
-line's text, a spoken line split across two LINE rows, or any millisecond
+line's text, a spoken line split across two LINE rows, or any derived
 offset stated anywhere. If a row is not in the shape above, the file is
 not finished.
 

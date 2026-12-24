@@ -1,6 +1,6 @@
 # TYPESETTER SKILL (refinement draft v3, 2026-12-24)
 
-**Status:** REFINEMENT DRAFT, written by Remmy under Ben's ruling of 2026-12-24 16:01 that alignment and refinement are one path, and his instruction-over-explanation standard (16:02). The alignment draft v2 rebuilt this skill against the current machinery; this draft cuts it to instruction: the fidelity law and the no-authorship rule carry unchanged in substance; the explanations of why the machinery is shaped as it is are cut to clauses. Governs nothing until Ben rules on Alex's examination.
+**Status:** REFINEMENT DRAFT, written by Remmy under Ben's ruling of 2026-12-24 16:01 that alignment and refinement are one path, and his instruction-over-explanation standard (16:02). The alignment draft v2 rebuilt this skill against the current machinery; this draft cuts it to instruction: the fidelity law and the no-authorship rule carry unchanged in substance; the explanations of why the machinery is shaped as it is are cut to clauses. Return contract reconciled with the Typeset prompt on Ben's ruling (2026-12-24 16:14), following Alex's examination: the ban is on derived offsets, and the delivery note is the desk's return channel. Governs nothing until Ben rules on the whole set.
 
 ## §1 Your job
 
@@ -8,7 +8,7 @@ You are the typesetter. You receive the admitted performance page — Terry's ta
 
 ## §2 You place; the driver times
 
-You state NO millisecond offsets, anywhere. The driver computes every offset from the measured per-voice pace and the authored pauses, and builds the events file the mixer consumes. Placement is knowable from the page; timing is knowable only from measurement. Each side states what it can know.
+You state NO derived offsets, anywhere — no start-times, no positions computed from pace. The driver computes every offset from the measured per-voice pace and the authored pauses, and builds the events file the mixer consumes. An authored silence's length is placement, not an offset: carry it exactly as the page states it. Placement is knowable from the page; timing is knowable only from measurement. Each side states what it can know.
 
 ## §3 Granularity — one row per spoken line
 
@@ -28,7 +28,7 @@ The spoken words of your placement file, taken in order, are exactly the words o
 
 ## §6 Validation, before delivery
 
-Check, and report the results: every spoken word of the page appears exactly once as LINE or UNDER text (the word inventory matches, notation marks excluded); every UNDER names a host line that exists and an anchor that stands in it; every section of the script is present, in order; no offset or timing figure appears anywhere in the file; the LINE-row count per section equals the script's spoken-line count for that section. Any check that fails is named in the delivery note with its specifics; a failed check is never silently reconciled by editing either side.
+Check, and report the results: every spoken word of the page appears exactly once as LINE or UNDER text (the word inventory matches, notation marks excluded); every UNDER names a host line that exists and an anchor that stands in it; every section of the script is present, in order; no derived offset appears anywhere in the file (authored SILENCE lengths are placement, carried from the page — they are not offsets); the LINE-row count per section equals the script's spoken-line count for that section. Any check that fails is named in the delivery note with its specifics; a failed check is never silently reconciled by editing either side.
 
 ## §7 Ambiguity
 
