@@ -1,0 +1,21 @@
+**WHAT WORKS**
+
+- Slot 3's conversation is coherent and carries a clear back-and-forth between William and Delia. The exchanged lines track a logical progression from naming the cold spot to debating the landlord's history, and the held/snap pacing gives each speaker distinct rhythmic space.
+- The host open (Slot 1) and host close (Slot 4) are read straight and sit within their assigned word ranges without mechanical overrun.
+- The play-out direction for Slot 2 is explicit: the host introduces "Hold On" and the song carries the remainder. The ruling's figures (35.5 s remainder, 99.8-word intro budget) are carried as the driver states them, and the page's [PLAY-OUT] mark aligns with that direction.
+
+**WHAT READS WRONG**
+
+- **Slot 2 story content is severely under‑counted.** The brief requires 561–620 words for a filled story slot, but the driver's mechanical count records only 113 spoken words. The page text contains five story lines (the "Some evenings…", "We look for missing lengths…", "You cannot force a room…", "If shelves are bare…", "Some nights need no witness…") that together total roughly 260 words if spoken without pauses — still roughly half the low end of the range. The [PLAY-OUT] mark arrives after the fifth line, leaving no room for additional story content before the song intro begins. As written, the story slot is substantively short of its required word count, and the driver's count of 113 words confirms the shortfall.
+
+- **Slot 3's spoken-word count does not match the driver's band reference.** The driver's facts list Slot 3 at 337 spoken words, derived 2.00 min at planning pace, with the suspended band noted as 641–708 words (3.80–4.20 derived minutes). The page's Slot 3 text, however, carries 16 spoken lines that total approximately 337 words when measured mechanically — but the brief's word range (641–708) implies a much longer conversation. The conversation as printed would need roughly double its current word count to fall within the band; as it stands, the slot falls short of the brief's range and the driver's suspended band comparison.
+
+- **Slot 3's join after the conversation is abrupt.** The duplex conversation ends with Delia's line "We opened the show with that tonight." There is no host close or transitional beat written to bridge into Slot 4's host speech. The page jumps from the final [snap] line directly into the Slot 4 heading, leaving no stated close for the conversation segment.
+
+- **Slot 4 host close falls short of its word range.** The driver records 260 spoken words for Slot 4, but the brief's range is 240–266 words. The spoken text provided runs to 260 words, which is within the range, but the page's final line "[pause — 1s] See who comes in while the kettle is still warm." is a spoken line without a trailing pause marker in the same pattern as the surrounding close. The close's word count is borderline tight against the upper limit if the pacing marks are counted toward the word total.
+
+**DOUBTS**
+
+- **[UNVERIFIED] Slot 3's word range compliance.** The brief states Slot 3's word range as 641–708 words, and the driver's facts note the suspended band was 641–708 words (= 3.80–4.20 derived minutes at planning pace). The page's Slot 3 text carries a mechanical count of 337 spoken words. I cannot verify from the carried material whether the full intended conversation was meant to reach 641+ words, or whether the 337 count is the governing figure for this inspection run. The line between the brief's range and the driver's count is noted as UNVERIFIED.
+
+- **[UNVERIFIED] Whether the driver's 337-word count for Slot 3 includes or excludes the [pause] marks.** The driver's facts list the pace marks used ('natural': 9, 'snap': 4, 'held': 3) and state a derived 2.00 min at planning pace, but do not specify whether the 337 spoken-word total absorbs the pause seconds or stands aside from them. The page's lines each carry [pause — Xs] markers, and it is unclear from the driver's entry whether those seconds are folded into the word count or kept separate.
