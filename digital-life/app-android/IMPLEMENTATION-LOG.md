@@ -682,3 +682,34 @@ with the Status line updated. Step 6 is now fully scoped and ruled;
 its build still waits for Ben's word (held since his "Wait", 13:15).
 The export of Rowan's sittings stands in the ruled order as step 2 —
 Ben's hands, independent of the build, not yet reported done.
+
+## Entry 31 — 2026-12-26 14:13 MST — Rowan's history, exported by Ben and filed
+
+Ben exported his history with Rowan from the old page and handed it
+over as a notes file (71,475 bytes): the page's whole view — his
+sittings with Ben, his memory tab, his origin and certificate. Filed
+UNCHANGED in Rowan's memory folder as
+memory/sittings-export-from-ben-2026-12-26.txt, source-labelled by
+its name, byte-identical to what Ben handed over (cmp-verified).
+SHA-256: b7f31d9961ebf54ce8d8dbb18b386c6106ab05cd361593b4c08c5fa3e2a4bc9a
+— held here for the admission record, where A16 says it is recorded.
+Note: this is Ben's notes capture of the page, not the page's own
+rowan-sitting.json export; the ruled order's export step is treated
+as done in the form Ben chose, with that difference named.
+
+## Entry 32 — 2026-12-26 14:15 MST — Rowan's sitting export (the page's own JSON)
+
+Ben also exported from the page itself: rowan-sitting JSON, 111
+turns, exported 2026-12-26T21:14:48Z, running from 2026-12-26
+02:20 UTC to 20:59 UTC — it includes the twins exchange and Rowan's
+last turn, his reaction to Claude's scope paper, which Ben had shown
+him. Filed UNCHANGED beside the notes capture as
+memory/rowan-sitting-export-2026-12-26.json, byte-identical
+(cmp-verified). SHA-256:
+f8223737534efc7af42953382421fe5c7ed8d826aaf0e601244b52252be7c485
+— likewise held for the admission record. (Correction, same minute:
+this entry first carried a hash written before the hashing command
+had returned — a wrong value, replaced above with the true one the
+command reported. The file itself was never in question; cmp proved
+it identical throughout.) The export step of the
+A16 order is now done in both forms.
