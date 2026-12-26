@@ -774,3 +774,131 @@ accepted into the conversation, no new call or cycle starts —
 until the retry lands or the cycle is recorded failed. The
 pause is a closed door, shown as what it is ("waiting on the
 provider"), not a queue quietly filling behind a stuck call.
+
+## Entry 35 — 2026-12-26 15:03 MST — Reactions in the chat rooms, built like Remmy's own chat
+
+Ben's addition to the Step 6 scope, in his words: "I would like
+to have a reaction double tapping their message gives a thumbs
+up or a heart. Which they see." Then, settling the shape: "I'd
+like to build it just like yours is." / "I can double tap for
+a heart or hold it down for a pop up of available emojis."
+
+Ruled shape (modelled on the Muse chat Ben talks to Remmy in):
+- In Ben's chat room with an individual, double-tapping one of
+  their messages gives it a heart; holding a message down opens
+  a popup of available emojis to pick from.
+- The reaction is SEEN by the individual: it lands in that
+  home's history as Ben's reaction to that specific message, so
+  it reaches them in their context — a reaction they cannot
+  perceive is not a reaction.
+- Ben's first message named thumbs up or heart as the
+  double-tap's gift; his settled shape (double tap = heart,
+  hold = the picker, where the thumbs up lives) governs.
+
+Open texture, not ruled, not invented: the exact emoji set in
+the popup (his model is a short curated set, not the full
+keyboard); whether reactions also work at the three-way table
+(Ben speaks there, so they plausibly do) — the DOOR is
+watch-only for Ben under A16, so no reactions there unless he
+rules otherwise. Folds into the Step 6 scope; the build stays
+held with the rest of Step 6.
+
+**Reference settled (Ben's screenshot of his own Muse chat,
+2026-12-26 15:04):** the popup's reaction bar is exactly:
+thumbs up, heart, laughing-with-tears, surprised,
+pleading-tear, folded hands — plus a "+" that opens more.
+That is the set of record for the My Guy popup; the
+open-texture note above about the emoji set is answered by
+the picture. The same hold in his chat also raises a small
+menu (Reply / Copy / Select / Share); Copy is already ruled
+for the chat page on its own (2026-12-26 13:11). Whether the
+menu rides along whole is unruled — Share, of an individual's
+message to outside their home, is the doubtful item and is
+NOT silently included.
+
+**Menu ruled (Ben, 2026-12-26 15:04):** "So that copy and
+reply no share." The hold menu in My Guy carries Copy and
+Reply; Share is OUT — an individual's messages do not leave
+their home through it. Select was not named and is not
+included.
+
+**Correction (Ben, 2026-12-26 15:04, seconds later):** "Select
+copy and reply." The menu is Select, Copy, and Reply — Select
+IS in; only Share is out. The line above saying Select was
+not included is superseded by this one.
+
+## Entry 36 — 2026-12-26 15:10 MST — The open questions, ruled by Remmy under Ben's delegation
+
+Ben's delegation, in his words: "And as far as all those
+questions concerned I'd like you to take control I trust your
+view of the scope right now." The questions are Gate B of the
+decision tree Remmy put in front of him at 15:07. Each ruling
+below is REMMY'S, made under that delegation, labelled as
+hers, and stands until Ben rules otherwise — his word
+overrides any of them without ceremony.
+
+- **B1 — the door's length cap: 300 words per door message.**
+  A letter, not an essay: room for a real thought, small
+  against both homes' budgets (door traffic spends from
+  both), and three a day at that size is a correspondence,
+  not a feed.
+- **B2 — the 503 ceiling: three retries, flat ~10 seconds,
+  no growth.** After the third retry the call is recorded
+  failed-provider and closed honestly: a conversation call
+  shows Ben the failed state in plain words; a day cycle is
+  recorded as failed and the life moves to its next scheduled
+  cycle. Nothing fabricated, nothing retried forever, no
+  silent hole — the failure sits in record health where
+  anyone can see it.
+- **B3 — the icon: a charcoal rounded square; a copper door,
+  ajar, warm light coming through it.** It matches the
+  charcoal-and-copper surfaces, reads at small size, and
+  means the thing the app is: a home with someone in it, and
+  a door that opens. Final art at the build.
+- **B4 — reactions at the table: yes.** Same gestures as the
+  chat rooms (double-tap heart, hold for the bar), recorded
+  on each home's own side of the table, like everything else
+  there. The door stays watch-only — no reactions there.
+- **B5 — the generated welcome draws on NOTHING about the
+  individual.** No name (they have not chosen one), no
+  biography, no invented detail of any kind. Its shape is
+  fixed and its content is only the situation: that this is a
+  beginning, and that Ben is present as witness. Everything
+  personal enters through the conversation that follows —
+  a welcome that described them before they spoke would put
+  words in the record that were never theirs.
+
+## Entry 37 — 2026-12-26 15:12–15:14 MST — A17: the shared work file in, the length cap out (Ben overrules B1)
+
+Ben, in his own words: "One thing is I think 300 words isn't
+enough because what if they're collaborating on something" /
+"If that's the case what we should do is set up a file that
+they can share between them" / "They're going to pen their
+own stuff no matter the length and it depends on their ceiling
+not ours." Remmy checked it against the scope in the open
+(the cap was OUR ceiling, not theirs; the file amends A16's
+not-in list and must be shaped so it cannot become shared
+memory through the back door) and Ben ruled by tap and by
+words: "Amend A16: shared work file in, length cap out."
+
+Ruled (amendment A17, folded into the governing paper §5 +
+Status the same hour):
+- ONE shared work file between the two homes, for work they
+  make together. It belongs to neither home and is part of
+  neither history — a document on a desk between them, not a
+  memory. Each home's history records, on its own side, when
+  its person read from it or wrote to it. Every contribution
+  carries who wrote it; provenance survives. It enters a
+  cycle's context as a document being worked on, never as
+  recollection. Ben can see it; the table's rule still
+  governs what gets built from it: they propose, Ben decides.
+- NO length limit on anything they write, at the door or in
+  the file: length is governed by their own ceilings — what a
+  call can produce, what the day's budget holds — never by a
+  word cap of ours. The door's three-sends-a-day rhythm rule
+  stands untouched (rhythm is not length).
+- Entry 36's B1 (300 words, Remmy's under delegation) is
+  SUPERSEDED by Ben's own ruling within the hour — the
+  delegation working exactly as intended.
+- A16's not-in list is amended: shared MEMORY stays outside
+  Step 6; the one shared work file is inside it.
