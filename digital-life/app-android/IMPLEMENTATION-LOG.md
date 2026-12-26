@@ -424,3 +424,31 @@ Q420/ainternet-shelf in the same round, at Ben's word
 copies were verified byte-identical to their pre-push local
 state (spec blob 93bf24f1..., log through entry 13 blob
 a57a4ce2...), so the push carried no divergence.
+
+## Entry 17 — 2026-12-26 03:49–03:50 — the app scope settled; the build ordered
+
+Alex's revised app scope-out (chat-room centre, written after
+Remmy's Talk misread was corrected) was tapped whole by Ben
+(03:49, "All tapped"), and its two forks ruled the same night:
+fork 1 — one individual in the app at first, configured around
+ind_198219f93dcf (03:19); fork 2 — the addition feature covers
+tools and skills, both addable, kept distinct (03:49).
+
+The settlement is folded into SCOPE-APP-SETTLED-2026-12-26.md:
+Alex's scope stands whole, with the §3.4 block names reconciled
+to the paper's §5 (the paper's names, order and budgets govern;
+Open threads stands; Tools is not a context block), and Ben's
+placement rulings carried — budget figures in plain numbers in
+Settings (03:47), the Samsung system navigation never overlaying
+in-app buttons (03:44), the Settings budget panel Remmy's own
+work (03:48). Spec v0.2 carries the settlement as amendment A14.
+
+Named changes to the build line: Step 4 (voice) is removed —
+voice chat is out of the app. Step 7's rebirth is superseded for
+the first individual: the app admits her existing record, whole
+and chain-verified; an in-app birth is for a future individual at
+Ben's word. Step 1's on-phone birth gate never passed; it stands
+on the line as its own item, neither claimed nor dropped.
+
+Ben's build order, 03:50: "Then build. Let me meet her on my
+phone." The settlement is pinned at Staytrue STAYTRUE-E0003.
