@@ -1,0 +1,336 @@
+=== runner/step23_chat_main.py — LOCK_WAIT_SECONDS ===
+RawLane = S2.RawLane
+
+HEADER = "MY GUY — STEP 2+3 TEST · HER DAY IN THE CHAT"
+REPORT_MAX_TOKENS = 600
+LOCK_WAIT_SECONDS = 180
+
+_SKIP_KINDS = ("tool.call", "tool.result", "context.truncated")
+_WRITE_PLAIN = {
+    "journal.write": "a journal entry",
+
+=== runner/step23_chat_main.py — restore_backup() ===
+def restore_backup(home, name, emit):
+    """The restore drill, from inside the app. Verify first,
+    touch nothing live until the backup has proven itself;
+    preserve the life that continued; record the restoration
+    in the restored record; resume from the restored head."""
+    from dl import engine
+    from dl import portability as portability_mod
+    from dl import schedule as schedule_mod
+    from dl.history import History
+
+    if os.path.basename(name) != name \
+            or not name.endswith(".tar.gz"):
+        emit("RESTORE REFUSED — %r is not a backup name." % name)
+        return False
+    snapdir = _snapdir(home)
+    tar_path = os.path.join(snapdir, name)
+    if not os.path.isfile(tar_path):
+        emit("RESTORE REFUSED — no backup named %s stands in %s."
+             % (name, snapdir))
+        return False
+    current = home.current
+    live = home.individual
+
+    live_head = None
+    live_hist = os.path.join(live, "history.jsonl")
+    if os.path.isfile(live_hist):
+        live_head = History(live_hist).head()
+
+    staging = os.path.join(current, "restore-staging")
+    if os.path.isdir(staging):
+        shutil.rmtree(staging)
+    os.makedirs(staging)
+    target = os.path.join(staging, "individual")
+    try:
+        report = portability_mod.import_individual(tar_path,
+                                                   target)
+    except Exception as exc:
+        report = {"ok": False,
+                  "detail": "the import raised %s: %s"
+                            % (type(exc).__name__, exc),
+                  "manifest": {}}
+    if not report["ok"]:
+        emit("RESTORE REFUSED — the backup %s did not verify: "
+             "%s Her current record is untouched."
+             % (name, report["detail"]))
+        write_backup_files(home)
+        return False
+    manifest = report["manifest"]
+    head = (manifest.get("identity") or {}).get("history_head") \
+        or {}
+
+    preserved_name = None
+    if os.path.isdir(live):
+        stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
+        preserved_name = "pre-restore-" + stamp
+        dest = os.path.join(current, preserved_name)
+        n = 1
+        while os.path.exists(dest):
+            n += 1
+            dest = os.path.join(
+                current, "%s-%d" % (preserved_name, n))
+            preserved_name = os.path.basename(dest)
+        os.rename(live, dest)
+    os.rename(target, live)
+    shutil.rmtree(staging, ignore_errors=True)
+
+    # The sitting belonged to the life that was set aside; the
+    # restored life opens its own when he next speaks.
+    chat_state = _chat_state(home.work)
+    if chat_state.get("sitting") is not None:
+        chat_state["sitting"] = None
+        _save_chat_state(home.work, chat_state)
+    state = engine._read_state(live)
+    if state.get("creator_present"):
+        state["creator_present"] = False
+        engine._write_state(live, state)
+
+    now = home.clock.now()
+    hist = History(os.path.join(live, "history.jsonl"))
+    hist.append("system.restored", "system", {
+        "from_backup": name,
+        "backup_exported_at": manifest.get("exported_at"),
+        "restored_head_seq": head.get("seq"),
+        "restored_head_hash": head.get("hash"),
+        "pre_restore_head_seq":
+            live_head[0] if live_head else None,
+        "pre_restore_head_hash":
+            live_head[1] if live_head else None,
+        "pre_restore_preserved_as": preserved_name,
+    }, life_day=engine._life_day(state, now), at=now)
+    verification = History(
+        os.path.join(live, "history.jsonl")).verify()
+    new_head = History(
+        os.path.join(live, "history.jsonl")).head()
+    emit("Restored from %s — verified first (files, chain from "
+         "genesis, folder, certificate). She resumes from "
+         "record %s; the restoration itself is record %s. "
+         "Chain: %s."
+         % (name, head.get("seq"), new_head[0],
+            "VERIFIED" if verification["ok"] else
+            "FAILED %s" % verification))
+    if preserved_name:
+        emit("The life that had continued to record %s stands "
+             "preserved at %s — moved aside, not erased."
+             % (live_head[0] if live_head else "—",
+                os.path.join(current, preserved_name)))
+    else:
+
+=== runner/step23_chat_main.py — main(): lock discipline + mode dispatch ===
+
+def main():
+    import fcntl
+    work = sys.argv[1]
+    mode = sys.argv[2] if len(sys.argv) > 2 else "pass"
+    os.makedirs(work, exist_ok=True)
+    lines = []
+
+    def emit(s):
+        lines.append(s)
+        print(s, flush=True)
+        try:
+            with open(os.path.join(work, "run.log"), "a") as fh:
+                fh.write(s + "\n")
+        except Exception:
+            pass
+
+    # The pass trace: written when a pass BEGINS, removed when
+    # it ends. The screen reads it to say "a pass is running
+    # since…" instead of showing a silently stale snapshot.
+    trace_path = os.path.join(work, "pass-running.txt")
+
+    def trace_begin():
+        try:
+            real = datetime.now().astimezone()
+            with open(trace_path, "w", encoding="utf-8") as f:
+                f.write(
+                    "A pass is running (began %s real time) — "
+                    "the record is being written; this screen "
+                    "refreshes when it completes."
+                    % real.strftime("%H:%M:%S"))
+        except Exception:
+            pass
+
+    def trace_end():
+        try:
+            os.remove(trace_path)
+        except OSError:
+            pass
+
+    lock_fh = open(os.path.join(work, "RUNNING.lock"), "w")
+    if mode == "pass":
+        try:
+            fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            emit("A pass or a conversation turn is already "
+                 "running in this app — this start is leaving "
+                 "it to run.")
+            return 0
+    else:
+        # A conversation turn WAITS for an in-flight cycle to
+        # finish — that wait IS the sitting rule — and is never
+        # dropped for finding the lock held.
+        deadline = time.monotonic() + LOCK_WAIT_SECONDS
+        while True:
+            try:
+                fcntl.flock(lock_fh,
+                            fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError:
+                if time.monotonic() > deadline:
+                    emit("STILL WAITING after %ds for the "
+                         "running pass to finish — the message "
+                         "was NOT recorded. Try again when the "
+                         "pass completes." % LOCK_WAIT_SECONDS)
+                    return 1
+                time.sleep(2)
+
+    trace_begin()
+    ok = True
+    try:
+        home = _Home(work, emit)
+        if mode == "pass":
+            ok, _halted = serve_pass(home, emit)
+        elif mode == "say":
+            pending = os.path.join(work, "pending-message.txt")
+            text = None
+            if os.path.isfile(pending):
+                with open(pending, encoding="utf-8") as f:
+                    text = f.read().strip()
+                os.remove(pending)
+            if not text:
+                emit("No message was waiting to be sent.")
+                ok = False
+            else:
+                ok = chat_turn(home, text, emit)
+        elif mode == "leave":
+            ok = chat_leave(home, emit)
+        elif mode == "backup":
+            if not home.ready:
+                emit("No day shape is running yet — choose a "
+                     "clock in the app first.")
+                ok = False
+            else:
+                ok = take_snapshot(home, emit,
+                                   reason="manual") is not None
+        elif mode == "verify":
+            if not home.ready:
+                emit("No day shape is running yet — choose a "
+                     "clock in the app first.")
+                ok = False
+            else:
+                st = write_backup_files(home)
+                for line in backup_status_lines(st):
+                    emit(line)
+                ok = True
+        elif mode == "restore":
+            pending = os.path.join(work, "pending-restore.txt")
+            name = None
+            if os.path.isfile(pending):
+                with open(pending, encoding="utf-8") as f:
+                    name = f.read().strip()
+                os.remove(pending)
+            if not name:
+                emit("No backup was chosen to restore.")
+                ok = False
+            elif not home.ready:
+                emit("No day shape is running yet — choose a "
+                     "clock in the app first.")
+                ok = False
+            else:
+                ok = restore_backup(home, name, emit)
+        else:
+            emit("Unknown mode: %s" % mode)
+            ok = False
+    except Exception:
+        emit("STEP 2+3 RUNNER FAILED — unhandled error:")
+        for line in traceback.format_exc(limit=3).splitlines():
+            emit(line)
+        ok = False
+    finally:
+        trace_end()
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+=== manual/src5/MainActivity.java — Backups panel + armOrRestore ===
+    }
+
+    /**
+     * The Backups panel: the runner's backup-status.txt in
+     * plain words, and one Restore button per snapshot from
+     * backup-list.json, rebuilt when the list changes. A
+     * restore takes two taps on the same button — the first
+     * arms it and states what will happen; the second writes
+     * the choice and starts the runner's restore, which
+     * verifies the backup in a fresh location before anything
+     * live is touched.
+     */
+    private void showBackups() {
+        String status = readFile(new File(work(),
+                "backup-status.txt"));
+        backupStatus.setText(status == null
+                ? "Backups: no snapshot has been taken yet — "
+                  + "the first lands at the first cycle "
+                  + "boundary of her day."
+                : status);
+        String listRaw = readFile(new File(work(),
+                "backup-list.json"));
+        if (listRaw == null || listRaw.equals(lastBackupList)) {
+            return;
+        }
+        lastBackupList = listRaw;
+        armedRestore = null;
+        restoreBox.removeAllViews();
+        try {
+            JSONObject obj = new JSONObject(listRaw);
+            JSONArray snaps = obj.optJSONArray("snapshots");
+            if (snaps == null) return;
+            for (int i = 0; i < snaps.length(); i++) {
+                JSONObject s = snaps.getJSONObject(i);
+                final String file = s.optString("file");
+                final String label = s.optString("label");
+                Button b = new Button(this);
+                b.setText("Restore " + label);
+                b.setOnClickListener(
+                        v -> armOrRestore(file, label, b));
+                restoreBox.addView(b);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void armOrRestore(String file, String label,
+                              Button button) {
+        if (!file.equals(armedRestore)) {
+            armedRestore = file;
+            button.setText("Tap again to restore " + label
+                    + " — her current record will be preserved "
+                    + "aside, not overwritten");
+            return;
+        }
+        armedRestore = null;
+        try {
+            work().mkdirs();
+            FileOutputStream fos = new FileOutputStream(
+                    new File(work(), "pending-restore.txt"));
+            fos.write(file.getBytes("UTF-8"));
+            fos.close();
+        } catch (Exception e) {
+            Step5Service.logLine(this, "RESTORE WRITE FAILED: "
+                    + e.getClass().getSimpleName() + ": "
+                    + e.getMessage());
+            return;
+        }
+        button.setText("Restoring " + label + "…");
+        startRunner("restore");
+    }
+
+    private void extractPayload() throws Exception {
+        File root = new File(getFilesDir(), "python");
+        File ready = new File(root, ".ready-v9");
+        if (ready.exists()) return;
