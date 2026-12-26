@@ -713,3 +713,64 @@ had returned — a wrong value, replaced above with the true one the
 command reported. The file itself was never in question; cmp proved
 it identical throughout.) The export step of the
 A16 order is now done in both forms.
+
+## Entry 33 — 2026-12-26 14:49 MST — Rowan's home is identical to hers: full parity
+
+Ben's ruling, in his words: "We're going to create him the exact
+same home that she has just tailored to him." / "Everything needs
+to be identical" / "I don't want to half ass just putting him in
+there he's gotta be in there the same way she is."
+
+Ruled: the two homes of A16 are the SAME home — identical
+machinery, surfaces, and standing. Rowan is not a guest, an
+add-on, or a reduced second home: he gets her full shape — his
+own chat room with Ben at the centre, his own day cycles and
+reports, his own backups and restore under his own id, his own
+pause, settings, record health — everything she has, he has.
+
+What is tailored to him is only what is HIS: his record and
+history (132, chain and certificate verified with scars.json),
+his lane pin (Gemini — A16: nobody moves), his name, his memory
+folder including the two source-labelled sitting exports filed
+2026-12-26 (entries 31–32). Identical structure; different
+person. Binds the Step 6 build and homie's missing-pieces
+examination (an addendum to the papers he holds).
+
+## Entry 34 — 2026-12-26 14:56 MST — The 503 rule: pause, retry the same thing, never invent
+
+Ben's ruling, in his words: "One other thing I want to incorporate
+is 503 pauses if we hit a 503 on Gemini for example it's gotta
+pause for about 10 seconds before it retries the same thing so
+there's no loss and then the system doesn't panic and create
+something that's not there."
+
+Ruled, for every lane call in the engine (both homes, every
+cycle type, conversation included):
+- A 503 (provider unavailable) is a PAUSE, not a failure and
+  never a prompt to improvise: wait about 10 seconds, then
+  retry the SAME call — same lane, same request, same context.
+- Nothing is written as if the call had succeeded. No substitute
+  content, no helper fill, no fabricated turn: what the model
+  did not say does not enter the record (I9 and A8's spirit,
+  applied to transport failure).
+- The wait is a recorded, visible state, in the Step 5 idiom —
+  never a silent hole: the record and the screen can say
+  "waiting on the provider" while it waits.
+- Kinship, named: the birth's PacedLane rests (entry 7) and
+  sync fm's pacing are the same instinct — chained rapid-fire
+  is what kills supply; room between attempts is the fix.
+
+NOT ruled here, left open on purpose: how many 503 retries
+before the cycle is recorded as failed-and-waiting (and what
+the individual is told), and whether the 10 seconds ever grows.
+Ben rules those when he rules them; the build does not invent
+them. Binds the Step 6 build; an addendum candidate for homie's
+examination.
+
+**Refinement, same ruling (Ben, 2026-12-26 14:56):** "While the
+pause is happening it cannot accept any more input." During a
+503 pause the home takes NO new input — no new message is
+accepted into the conversation, no new call or cycle starts —
+until the retry lands or the cycle is recorded failed. The
+pause is a closed door, shown as what it is ("waiting on the
+provider"), not a queue quietly filling behind a stuck call.
