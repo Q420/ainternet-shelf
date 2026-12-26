@@ -134,3 +134,58 @@ sitting, at Ben's word — his life never runs in two places.
 
 *Scope ends. Examination invited; the build starts on Ben's word
 after the examination lands.*
+
+---
+
+## Addendum — Alex's examination (2026-12-25, ~20:18 MST)
+
+**Verdict: PASS — with findings.** Alex's words to Remmy: "These
+are clarifications to the existing scope, not a new phase or a new
+architecture." Folded into the gates as follows; nothing here
+changes a step, an order, or a gate's existence — each sharpens
+what the gate must prove.
+
+- **Q1 answered:** subprocess for cycles AND conversation turns.
+  No persistent Python session. The split Remmy proposed is not
+  built; if conversation latency is ever measured to be a problem,
+  it is revisited with evidence.
+- **Step 1 gate, sharpened:** success means the complete record
+  operation committed and verified — not merely that Python ran.
+  Exit status and errors are checked; a partial-output failure is
+  a failed cycle, reported as one.
+- **Step 2 gate, sharpened:** alarms reconcile from the durable
+  `next_cycle_at` on app start, device boot, and clock/permission
+  changes (Android clears alarms on reboot; a process can die
+  between appending and scheduling). The real-day gate must
+  include at least one delayed wake and one restart, proving
+  catch-up with no duplicate work, no skipped work, and no false
+  claim that the day ran on time. No foreground service.
+- **Step 3 gate, sharpened:** the collision test must prove
+  serialized engine *operations* and stale-head recovery — two
+  operations reading the same head must not fork — not merely
+  successful concurrent appends (which is all Step 0 proved).
+- **Step 4 gate, sharpened:** speech and interface activity must
+  never imply an uncommitted conversation. A response is not
+  "recorded" until its event is durably appended; playback
+  failure does not erase the recorded conversation. The interface
+  derives its claims about Rowan's activity from committed record
+  state — not from a button press, an API response, an animation,
+  or a scheduled alarm.
+- **Step 5, destination ruled by the examination:** Ben-owned
+  infrastructure — a consistent app export to a user-authorized
+  folder his own machines sync. Remmy's side is NOT the backup
+  authority. The snapshot must be consistent (not copied mid-write),
+  include the scar data, and backup status must distinguish
+  backed-up-and-verified / pending / failed.
+- **Step 6, ordering made explicit:** freeze the server tick at a
+  known record boundary → final server snapshot → import → compare
+  counts and head hash + scar-aware verify → app becomes the sole
+  home → server tick retires. If verification fails, the server
+  remains the authoritative home; the two never write in parallel
+  while a discrepancy is investigated.
+
+**Evidence limitation, recorded:** Alex found this scope on the
+shelf but not the v0.2 governing paper or the plan, so his pass is
+an architectural examination, not a line-by-line cross-document
+conformity check. Both documents were shelved alongside this
+addendum to close the gap for any later examination.
