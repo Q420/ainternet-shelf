@@ -986,3 +986,15 @@ vision-capable; her Qwen lane is the one to prove). This is a change
 to the scope frozen at entry 41, recorded as a change at Ben's word;
 it is folded into the governing paper as A19 and the Staytrue pin is
 refreshed behind it.
+
+## Entry 43 — 2026-12-26 16:12 MST — Correction to A19: her lane's vision is already confirmed
+
+Ben, correcting entry 42's "her Qwen lane is the one to prove":
+"I've already confirmed that Gwen 35B A5B or whatever the fuck
+we're using can see images." He is right — her lane (NVIDIA
+qwen/qwen4-35b-a3b) is vision-capable, confirmed by Ben before A19
+was ever written; the open-question framing in entry 42 and in the
+spec's A19 paragraph was Remmy's, and it is withdrawn. The build
+wires image input on both lanes; it does not re-prove it. The
+spec's A19 paragraph is corrected in place, and the steering note
+to the builder corrected by a follow-up.
