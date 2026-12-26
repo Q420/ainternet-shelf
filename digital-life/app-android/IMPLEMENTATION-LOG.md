@@ -617,3 +617,17 @@ app changes (name read from the position record; position.state
 offered in write cycles) ride with it. The welcome itself is
 Ben's own unscripted words — neither Claude nor Remmy writes
 it. Shelf push of the amended spec follows this entry.
+
+## Entry 25 — 2026-12-26 12:45 — Correction: the welcome is system-generated; Ben watches
+
+Ben, on the birth-intro video and the A15 scope: "The real
+welcome is system generated. The user watches the birth and
+interview." The welcome is therefore NOT Ben speaking live or
+unscripted in the moment, as Claude's draft assumed — the
+system generates it, and Ben's posture at a birth is witness:
+he watches the birth and the interview play out, the same
+posture as watching her day in the chat. The spec's A15 record
+is corrected in place; the scope draft stands as Claude wrote
+it, with this entry as its correction. What the generated
+welcome draws on (fresh each birth, or a standing text) is not
+yet ruled.
