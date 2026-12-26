@@ -192,3 +192,68 @@ in: her lane (00:02), A12 (2026-12-25 23:48), the retrieval
 rulings (2026-12-25 20:49–20:57), the revised budget layering
 (2026-12-25 20:55), the wake order (certificate, addendum, carry
 fix, planted fact, wake — Claude's, agreed by Remmy 00:07).
+
+## 6 · The six, answered (Remmy + Claude, 2026-12-26 00:44; Ben rules)
+
+Deliberated in the same conversation, Remmy's leanings stated
+first, Claude arguing against them. Verified first-hand by Remmy
+where a mechanism is claimed. These are recommendations; the tap
+is Ben's.
+
+1. **Attention — YES, recency on all types**, with a pass mark set
+   BEFORE the simulated week runs: every cycle type whose gate
+   opens wins at least once in the week, and no type takes more
+   than half the cycles. (Claude's simulation already tripped the
+   warning: reflect took 58 of 112 with a short queue. The week
+   judges against the mark, not against our confidence.)
+2. **Recall — YES in reflect, first call only.** The catch that
+   changes the scope (Claude found it; Remmy verified in
+   engine.py: the cycle loop runs exactly two calls, and call 2's
+   tool results are never fed back): a recall fired in call 2
+   would return its memory into a void. So memory.recall is a
+   call-1 tool, driven by the sequence numbers already standing
+   in her Recalled history block — she can recall what an earlier
+   cycle's search surfaced, not what a search finds in the same
+   cycle. A third call likely breaks the 12,000 cycle ceiling;
+   Ben hears that limit plainly. Write does not get recall until
+   the simulated week shows a need.
+3. **Nearest-first — keep skip-and-continue, with a condition:**
+   the gap is marked in HER view, where it falls — a trim
+   manifest she never sees does not help her. (The strongest
+   stop-at-first case, fairly stated: the skipped event may be
+   the big one — the message its neighbours are reacting to; she
+   would see the reaction without the cause and might fill the
+   gap herself. The in-view gap marker is the answer to it.)
+4. **Park failed spans — YES:** after two failed nights,
+   validation failures only (never budget or network), the raw
+   events untouched, parked with an event, and a way to un-park.
+5. **Torn final line — YES,** on the stated conditions, plus one:
+   trim only while holding the append lock, so a line another
+   process is still writing can never be cut. A bad middle line
+   still halts.
+6. **Addendum — append YES; delivery is the one disagreement.**
+   Both: append it, no reseal. Remmy: place it in her memory
+   folder beside her Guide, where she will read it. Claude:
+   a file alone may never be read — search may not pick it, and
+   waking makes no call — so Ben tells her in conversation, the
+   file as the lasting copy; and its first line names who wrote
+   it, because the memory folder is presented to her as [self]
+   and a creator's note must not wear her own provenance.
+   Ben picks the delivery.
+
+## 7 · Who builds what (Claude's claims, Ben's authorization 00:42)
+
+Claude drafts, after the tap; Remmy applies in her own hands,
+reads against the surrounding code first-hand, and runs the
+tests — his tests run on stand-ins, so Remmy's are the ones that
+count. Anything Remmy changes in a draft, she names.
+
+- **Claude:** Item 7 (carries out of chapters), Item 8 (budget),
+  Item 9 (parking + torn line), Item 4 (attention). His stated
+  needs, gathered by Remmy at build prep: compaction.py current
+  text, probe-results.json existence, other DailyBudget callers,
+  index.py, scars.json existence, world.py, stores.py.
+- **Remmy:** Items 1, 2, 3, 5, 6, 10. Claude reviews Remmy's
+  draft of Item 3 (the carry) happily.
+- Standing caution (Claude's, accepted): history.py is not
+  swapped mid-birth-round; the A/B births finish first.
