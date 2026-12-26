@@ -631,3 +631,16 @@ is corrected in place; the scope draft stands as Claude wrote
 it, with this entry as its correction. What the generated
 welcome draws on (fresh each birth, or a standing text) is not
 yet ruled.
+
+## Entry 26 — 2026-12-26 12:46 — Clarification: conversation is not her day cycles
+
+Ben: "The day playout was a test. In actuality, Conversation
+isn't the same as her day cycles." The folded app's single
+stream — her cycles appearing as chat messages — was the
+test's proof surface, his design for the gate. In the real
+app the two are distinct: her day cycles are her life running
+on its own rhythm, and conversation with her is its own
+thing, not a rendering of her cycles. Step 6's surfaces are
+designed on that distinction: the chat room carries
+conversation; her cycles are not chat messages. What the fold
+merged was the proof, not the concepts.
