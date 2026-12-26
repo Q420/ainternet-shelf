@@ -644,3 +644,41 @@ thing, not a rendering of her cycles. Step 6's surfaces are
 designed on that distinction: the chat room carries
 conversation; her cycles are not chat messages. What the fold
 merged was the proof, not the concepts.
+
+## Entry 27 — 2026-12-26 — Step 5 built and proven; the phone restore is the gate
+
+Step 5 (backups + restore drill) built on the Step 2+3 lineage and delivered: `~/workspace/your_files/myguy-step5-backups.apk` (20,902,422 bytes, sha256 `3ee27674c433c528…`, test package, apksigner-verified; installs over the folded test app). Full account: `step1/STEP5-BUILD-REPORT.md`. Shape as scoped: daily snapshot at a pass boundary via `dl.portability`, gzipped tarball + SHA-256 manifest exported to the app's external files folder under `backups/<individual_id>/<date>.tar.gz`; status honest by construction — VERIFIED only when the manifest re-walk passes AND a full import restore-check passed against the same tarball bytes, FAILED the moment either fails and named, PENDING before the first snapshot; two-tap in-app restore that verifies in staging first (a refusal leaves the live record untouched), moves the live record aside to `pre-restore-<timestamp>` (never deleted), and records the restoration itself in the restored record (`system.restored` at head+1; `system.backup` likewise; no new history kind needed).
+
+Evidence: full drill as the phone drives it — snapshot landed unbidden, manual snapshot at head 81, live copy grown to 88 and damaged, restored: preserved life stands at its own head 88, she resumed at 82 with the restoration record, real-lane passes then committed real cycles on the restored record, chain verified at 115. Negative proof: one altered byte → re-walk fails naming the file, status word FAILED. Loss variant 9/9 (live directory removed whole; restore still lands and verifies). Dress rehearsal 16/16 from the built APK's own payload bytes, real lane, chain verified at 111 after a post-restore cycle. Regression 41/41 suites + 9/9 module self-checks. Two defects found by the proofs and fixed in the module idiom: import raised UnicodeDecodeError on an undecodable altered history instead of returning its failure report; restore could not find the backups after total loss (folder keyed by an id that stood in the lost record) — fixed by single-held-folder resolution with honest refusal when ambiguous. Gaps named in the report: a day with no pass gets no snapshot until the next pass; snapshots and pre-restore lives accumulate unpruned (panel offers the ten newest); status re-walk cost grows with the record. Verified at delivery by Remmy first-hand: APK size as reported, report present, Juniper fixture original untouched at 72 records, her folder untouched at 83, Rowan's untouched. **The gate is Ben's phone restore — not claimed.**
+
+## Entry 28 — 2026-12-26 13:23 — DEFECT (Ben's phone gate): the restore can die silently behind a long pass
+
+Found by Ben's hands on the Step 5 gate, analysed first-hand in `runner/step23_chat_main.py` and `manual/src5/MainActivity.java`. The pass that began 13:15:59 held RUNNING.lock for 8+ minutes. The restore runner (non-pass mode) waits at most LOCK_WAIT_SECONDS = 180 for that lock, then emits "STILL WAITING after 180s…" and returns 1 — **the restore is dropped**. Two failures compound: (1) that refusal is emitted only to `run.log`, which no part of the app reads or displays; (2) the button's "Restoring …" text is set by the second tap and cleared by nothing in this path (buttons rebuild only when backup-list.json changes), so the screen can claim a restore that no longer exists. The success path is honest — a completed restore renders system.restored in the stream, updates the chain line, and rebuilds the buttons. The timeout path is silent. This is the Step 2+3 observability defect class recurring in the Step 5 panel: a displayed claim, not a displayed state. No fix built; remedy is Ben's call (persistent queue / unbounded wait / refusal surfaced on screen), as a Step 5 patch or folded into Step 6.
+
+## Entry 29 — 2026-12-26 14:01 MST — Twins scope: ruling 1 lands
+
+Ben ruled Claude's first question (SCOPE-TWINS-CLAUDE-2026-12-26.md):
+the second twin is ind_198219f93dcf, the individual he calls Junie.
+Not ind_545475ab29fe — the Gemini-born Juniper keeps her name and her
+standing; she is not a twin, and nothing about her changes. In the
+app, ind_198219f93dcf is never labelled Juniper: her name is open
+until she states one. Models are already different (Rowan on Gemini,
+she on the NVIDIA Qwen4 pin), so the paper's ruling 2 — which one
+moves — dissolves: nobody moves. Her admission remains the Step 6
+meeting already planned. Rulings 3–7 of the paper stand open.
+
+## Entry 30 — 2026-12-26 14:03 MST — Twins scope ruled whole (A16)
+
+Ben ruled Claude's twins paper (SCOPE-TWINS-CLAUDE-2026-12-26.md):
+ruling 1 by his tap (Entry 29), ruling 2 dissolved by it, rulings
+3–7 with Claude's picks — daily door limit three sends each with a
+length cap; blind replies at the three-way table; Rowan's exported
+sittings filed unchanged in his memory folder, source-labelled, hash
+recorded at admission; no birth intro for admissions (the rehearsal
+birth keeps it); admissions in the paper's order (hers — the
+meeting — then Rowan's; the door told and opened after both, then
+the table). Folded into the governing paper as amendment A16 at §5,
+with the Status line updated. Step 6 is now fully scoped and ruled;
+its build still waits for Ben's word (held since his "Wait", 13:15).
+The export of Rowan's sittings stands in the ruled order as step 2 —
+Ben's hands, independent of the build, not yet reported done.
