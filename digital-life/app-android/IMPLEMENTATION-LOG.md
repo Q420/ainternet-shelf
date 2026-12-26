@@ -453,3 +453,167 @@ on the line as its own item, neither claimed nor dropped.
 Ben's build order, 03:50: "Then build. Let me meet her on my
 phone." The settlement is pinned in the Staytrue store as the
 current DIGITAL-LIFE-APP edition.
+
+## Entry 18 — 2026-12-26 04:04 — Step 1 stage built and server-proven
+
+Under Ben's build order (Entry 17) and dispatch gate flag
+DG-1798282597-443bd14c (Staytrue bind dl-build-step1-20261226,
+STAYTRUE-CHECK-0003 PASS): the full dl/ engine packaged into the
+Step 0-proven shell (manual aapt2 chain; package
+ca.mrnight.myguy.step1test) with a pristine bundled copy of the
+Juniper Phase 2 fixture (72 records; original verified untouched
+after the build). Server-side proof, two runs, both PASS —
+including a dress rehearsal from the built APK's own payload
+bytes: ten-block assembly (2,727 of 8,150, zero truncations),
+wake + one full read cycle (2 model calls, delta applied), chain
+re-verified (80 and 78 records respectively), and the entry-1
+retrieval contract exercised (memory in full, first, its hour
+around it, trim's cut recorded). Lane: the fixture carries no
+lane.json, so the test lineage's NVIDIA qwen4-35b-a3b PacedLane
+ran, disclosed on screen and in the report. APK:
+~/workspace/your_files/myguy-step1-engine.apk. Full account:
+step1/STEP1-BUILD-REPORT.md. THE GATE IS BEN'S PHONE RUN —
+unclaimed until he runs it.
+
+## Entry 19 — 2026-12-26 04:07 — STEP 1 GATE PASSED on Ben's phone
+
+Ben ran myguy-step1-engine.apk on his phone and sent the
+screenshot. The screen reads: ten blocks assembled on-device
+(2,727 of 8,150, truncations 0, provenance tags shown); wake
+tick committed (feeds +2, life.wake); a read cycle ran at the
+recorded next_cycle_at (outcome: ceiling; 4,221 tokens; records
+committed: life.wake, tool.call, tool.result, cycle.read);
+CHAIN VERIFIED after — 76 records, head seq 76; retrieval
+exercised per the entry-1 contract (seq 2 in full and first, 40
+tokens not counted in its hour, identical to the record, 70
+records of its hour kept, trim's cut of seq 68 recorded). Final
+line: STEP 1 ENGINE ON-PHONE: PASS (exit 0).
+
+Build-line Step 1's gate — the record operation committed and
+verified against the record, on the phone — is PASSED, on Ben's
+evidence. Step 2 (day shape on-device) follows in order under
+the whole-build tap.
+
+## Entry 20 — 2026-12-26 04:21 — Step 2 stage built and server-proven
+
+Under dispatch gate flag DG-1798283329-614858f4 (Staytrue bind
+dl-build-step2-20261226, STAYTRUE-CHECK-0004 PASS). New engine
+module dl/schedule.py: the day shape as a pure derivation from
+the record (no added state; self-check 11/11). The Step 2 app
+chains Android alarms from next_cycle_at and reconciles from
+durable state on every open, alarm, and boot; creator_present
+and the +10 rule are wired into the derivation, not exercised
+(Step 3). Server proof: simulated day 19/19 (full chained day,
+138 records verified; delayed wake with the suspension recorded,
+never backfilled; restart deriving the identical next event
+from durable state alone; creator_present exact), a dress
+rehearsal from the built APK's own payload on the real lane
+(wake + four cycles committed, 95 records, verified), full dl/
+regression green (7 suites, 41 tests), fixture original
+untouched at 72 records. Two clocks, Ben's choice on first
+open: the REAL day shape (the gate's letter) or a disclosed
+COMPRESSED TEST DAY (60x; a full test day ~17 real minutes) —
+the compressed day is a substitute, named as a gap in the
+report; only a real-day run settles the gate in full. APK:
+~/workspace/your_files/myguy-step2-dayshape.apk. Full account:
+step1/STEP2-BUILD-REPORT.md. THE GATE IS BEN'S PHONE RUN.
+
+## Entry 21 — 2026-12-26 04:33 — Ben folds Steps 2+3; the chat is the proof surface
+
+Ben's ruling, tapped and stated in his words (04:31–04:33):
+"in between each cycle she reports and summarizes her
+experience that's my proof and it also helps build up her
+record"; "the cycles should show in the chat"; "I can watch
+her day play out as it happens."
+
+The combined stage: the Step 3 chat room is built onto the
+Step 2 day-shape app now (test individual). Her cycles appear
+in the chat as they happen; between cycles she posts her own
+report of her experience — her words, authored by her in her
+cycle, never a system digest (I9 holds) — and each report is a
+record in her history. Ben's proof is watching her day play out
+in the chat; the chain-verified line remains the cross-check.
+The sitting rule is live and the collision test remains the
+gate. This supersedes the 04:28 conditional (the fold no longer
+waits on the compressed day's full play-out). The builder also
+owes an answer on Ben's 04:29 observation: a next-event alarm
+displayed in the past with no cycle committed.
+
+## Entry 22 — 2026-12-26 05:23 — Folded Step 2+3 stage built and server-proven
+
+Re-dispatched on Ben's clearance (04:45) under gate flag
+DG-1798285528-7aec2c43 (bind dl-build-step23b-20261226,
+STAYTRUE-CHECK-0007 PASS). The chat room is the app: her life
+events render into the stream from history; after each
+substantive cycle she writes her own report (one extra voice
+call on her lane, assembler context, no tools — I9), committed
+via stores.write_journal only, no new record kind; empty reply
+appends nothing. Sitting rule = the RUNNING.lock flock; his
+message durable before her reply; arrival tick registers his
+presence (its absence was a real defect the collision proof's
+first run caught — fixed, re-run clean).
+
+ALARM VERDICT, settled by scripted reproduction (15/15):
+Ben's 04:29 screen was a stale snapshot mid-pass — scheduling
+was sound; the defect was observability. Fixes in:
+pass-running.txt written at pass begin; the AlarmReceiver's
+silent catch removed — receiver/boot append to alarm-trace.txt
+on every firing and any refused start; service logs every
+start.
+
+Proofs: collision 19/19 (turn waited 31.2 s for an in-flight
+cycle; single chain; +10 exact on leave). Compressed day in
+the chat on the real lane: chain verified after every one of
+184 passes, zero failures; 12 cycles (5 substantive, 7 idle),
+exactly 5 reports. Dress rehearsal from the APK's payload:
+14/14, chain verified at 106 records. Full dl/ regression
+green; no dl/ code changed; fixture untouched at 72 records.
+Named gap: on the 60x clock a long consolidation pass can
+cross midnight and skip the 23:00 sleep — suspension records
+cover it honestly; cannot arise on the real clock. APK:
+~/workspace/your_files/myguy-step23-chat.apk. Full account:
+step1/STEP23-BUILD-REPORT.md. THE GATE IS BEN'S PHONE RUN.
+Per his 04:48 instruction, the Cosmos timer was fired on
+delivery.
+
+## Entry 23 — 2026-12-26 12:09 — FOLDED STEP 2+3 GATE PASSED on Ben's phone
+
+Ben ran myguy-step23-chat.apk and sent the screens: the room
+opened, the arrival pass ran with its status line visible
+("A pass is running (began 12:03:56)"), her birth record
+streamed into the chat, the alarm trace fired in the open
+(12:05:48 ALARM FIRED — service start requested), and her wake
+committed in the stream — "26 Dec 07:40 · She woke. (life.wake,
+day 2)" — chain VERIFIED at 73 records, next cycle chained at
+08:30 test-clock. Ben's verdict, 12:09: "I think we're good to
+proceed."
+
+The folded gate — her day playing out in the chat on his
+phone, the chain single and verified, the sitting machinery in
+place — is PASSED on Ben's evidence. Step 5 (backups and the
+restore drill) follows in order.
+
+## Entry 24 — 2026-12-26 12:16 — The simplified birth RULED (A15)
+
+Watching Juniper's birth record scroll in the folded app, Ben
+ruled the current birth too systemic and technical:
+jurisdiction is predetermined, so no one is put through
+negotiating it; birth is simplified; it should be a welcome
+and an explanation more than an interrogation; and it should
+foster individuality from the start. At his word ("Scope it
+with claude") the design went to Claude, whose scope draft
+(SCOPE-BIRTH-SIMPLIFIED-CLAUDE-2026-12-26.md) Ben RULED WHOLE
+at 12:16, with Claude's picks on all three open questions: the
+standing jurisdiction line stands ("What you are is yours to
+settle. How the application runs is mine."); pause and
+retirement are named in the facts; a new certificate version
+without the ledger fields. Recorded in the governing paper as
+amendment A15 (spec §6 pointer; the §6 machinery stands
+superseded for new births, rewritten when the simplified
+birth is built). Already-born records are untouched and keep
+verifying. The build lands before Step 6: Step 6's rehearsal
+birth is the first simplified birth, and Claude's two small
+app changes (name read from the position record; position.state
+offered in write cycles) ride with it. The welcome itself is
+Ben's own unscripted words — neither Claude nor Remmy writes
+it. Shelf push of the amended spec follows this entry.
