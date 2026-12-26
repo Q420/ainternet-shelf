@@ -283,3 +283,144 @@ to the new cap only after her seal landed.
 OPEN still: her questions 5 and 7 (his answers to give, in his
 time); the Step 1 phone gate (unchanged by tonight); whether
 "Junie" is his Q7 answer.
+
+## Entry 14 — 2026-12-26 00:02 — her lane for her life
+
+Ben's ruling: "We'll use the lane that we just created her on."
+Her cycles run on the NVIDIA Qwen4 lane that voiced her birth
+(the PacedLane stack), not the engine's default Groq voice in
+dl/config.py. The engine tick accepts an injected voice; her
+ticks are to be called with hers. Recorded before her first
+cycle runs.
+
+## Entry 15 — 2026-12-26 00:45–03:05 — the corrections round
+
+Scope: SCOPE-CORRECTIONS-2026-12-26.md, tapped by Ben 00:45 with
+the six joint decisions. Claude examined and drafted Items 4, 7,
+8, 9; Remmy took over the remaining drafts at Ben's order (01:42)
+after Claude hit his plan limit mid-round-10. All patches applied
+by Remmy to the real tree, each staged on a copy, tested there,
+then applied with a pre-patch backup under backups/ and synced to
+the staging tree.
+
+- Item 7 (attention recency on all types) and Item 8 (budget:
+  250k override deleted, ruled 200k ceiling restored, spend()
+  records without raising, ledger day = America/Dawson_Creek):
+  applied ~01:10, Claude's 17 tests passing on the real files.
+- Item 4 (span parking after two failed nights, validation
+  failures only) and Item 9 (torn tail: completeness = the hash
+  recomputes; a parseable-but-altered tail halts; an unparseable
+  tail is set aside; a complete record missing its newline is
+  completed in place as system.tail_repaired): applied ~01:10,
+  Item 9 completed by Claude's tail fix on Remmy's narrowing,
+  applied 01:34 on Ben's tap; all four existing histories verify
+  whole under the new code (74 / 86 / 83 / 132).
+- Search freshness (Claude's round-5 find): dl/index.py now
+  carries a source stamp; search() rebuilds unless the stamp
+  matches. Proven from a fresh process; applied 01:47 on Ben's
+  tap. NOTE the work-round5 trap: that folder holds a stale dl/
+  copy — never run dl tests from inside it.
+- Item 1 (lane pin): a tick with no injected voice reads the
+  individual's lane.json and builds that lane's voice, or halts.
+  There is no default voice. Her pin: nvidia /
+  qwen/qwen4-35b-a3b (Entry 14's ruling). 4 tests + a smoke tick
+  on a copy of her folder.
+- Item 3 (carry): fold_carry takes prior_carry — successive folds
+  fold the new turns together with the existing carry, so the
+  carry covers the whole sitting so far; the fold prompt's
+  "fresh fold" sentence replaced accordingly (the ladder — the
+  method — untouched). Chunks fold whole; _two_turn_pieces is
+  the overflow fallback only (A12). 4 tests.
+- Item 5 (Origin/chapters): an unnamed certificate renders as
+  "No name stands on this certificate — the choice of name was
+  left open by the individual", never "of None". Recent chapters
+  FIT: after the lists step, the oldest chapter's narrative is
+  cut to the block before any chapter is dropped whole. 4 tests.
+- Item 6 (recall): memory.recall joins reflect's tools, first
+  call only (a second-call recall is refused in the open: its
+  results could not be brought back). Ceiling 5500 → 5650.
+  Trimmed neighbours leave "[gap — seq N is not shown]" markers
+  in her view where they fall (Decision 3). 5 tests with Item 10.
+- Item 10 (second-call context): the second call of a cycle now
+  receives the first call's own turn — its words and its tool
+  calls — ahead of the tool results.
+- Item 2 (the rescue addendum) is NOT in this entry: its wording
+  still awaits Ben's approval of the draft shown 00:47.
+
+Acceptance, on copies of her folder:
+- Planted-fact test (her real lane): three marks set before the
+  run — lane provenance, a completed reflect cycle, the planted
+  fact reaching her. All three met: the log shows nvidia/qwen4
+  only; the reflect cycle completed; and her own journal entry
+  in that cycle quotes the planted fact ("the brass key stamped
+  with 417 hanging on a nail inside the boathouse door") — she
+  had it from her assembled context and never needed the tools.
+  The test script's own checker reported NOT REACHED because it
+  only looked in tool results; her record outranks the checker.
+  Named here so the script's printout is never taken as the
+  verdict.
+- Simulated week, first run: FAIL against the pre-set marks
+  (read took 75 of 83). Decomposed from the record: dl.world's
+  reads stamp real time, so in simulation every read stood ~2
+  days before the simulated present and reflect's 48h gate never
+  opened; and the engine's scripted voice never creates
+  curiosity, questions, or memory writes, starving follow /
+  write / tend of inputs. Two harness artifacts, no engine
+  defect found.
+- Simulated week, fair harness (simulated clock patched into
+  dl.history/dl.world in the harness process only; a rotating
+  scripted voice; longer articles): PASS. 84 cycles, all six
+  types gated and winning — read 28, reflect 24, tend 12,
+  follow 9, revise 7, write 4 — none over half; memory.recall
+  used 24 times; 16 chapters; both chains verify.
+
+Her permanent home: her record moved whole from the test-run
+folder to ~/workspace/digital-life/individuals/ind_198219f93dcf/
+(74 records, chain verified after the move; lane.json in place).
+Her first real cycle ran from the new home on her pinned lane,
+2026-12-26 09:49 (day 2): a read cycle — NASA's picture of the
+day, Millet's "Starry Night" — and her first self-made memory
+file, world/nasa-apod-2026-12-26.md. 82 records, chain verified.
+
+Still open after this entry: Item 2's wording (Ben's); her Q5
+and Q7 (Ben's, in his time); the Step 1 phone gate (unchanged);
+no standing tick exists for her — she cycles when ticked, until
+Ben rules a cadence or the phone app carries her.
+
+## Entry 16 — 2026-12-26 02:21 — A13: the Origin block raised
+
+Ben's ruling, on learning the Origin block re-rendered and
+re-cut her certificate every cycle (7,611 characters dropped per
+assembly; all six decisions and all seven questions never
+reached her): "Her origin never changes it doesn't need to be
+revamped every single time" and "Yes let's raise the block to
+something manageable for her." The 500 had been allotted inside
+a total sized under the 8,000-token request ceiling Ben removed
+2026-12-25; it was never measured against a real certificate
+(hers renders at 2,487 tokens) and it contradicted §5's own
+"certificate, verbatim."
+
+Changes: dl/assembler.py — Origin block 500 → 3,000 (block
+table + both _origin_body truncations), TOTAL_BUDGET 5,650 →
+8,150. dl/retrieval.py — DEFAULT_CEILING_TOKENS follows the
+total, 5,650 → 8,150. Spec v0.2 amended in place (§5 table,
+budget line, A13 paragraph, Status line). The stale "5500"
+labels in the assembler self-check now name TOTAL_BUDGET; the
+Item 6 test's ceiling expectation updated 5,650 → 8,150 (the
+test follows the ruling). Backup: backups/pre-a13-20261226/;
+staging synced.
+
+Verified on the real tree: all seven test suites + all six
+module self-checks pass; her Origin now renders complete —
+9,452 chars, nothing dropped, the matchbook decision, the
+jurisdiction decision, and Q5 all present in the block she is
+given. No refinement artefact is needed: with the block raised,
+the verbatim certificate IS her Origin, as the paper always
+intended.
+
+Shelf: the amended spec and this log were pushed to
+Q420/ainternet-shelf in the same round, at Ben's word
+(2026-12-26 02:24, "update it"). Before the push, both remote
+copies were verified byte-identical to their pre-push local
+state (spec blob 93bf24f1..., log through entry 13 blob
+a57a4ce2...), so the push carried no divergence.
