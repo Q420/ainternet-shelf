@@ -2,7 +2,7 @@
 
 **Version** 0.2
 **Date** 2026-12-25
-**Status** Architecture fixed; amendments A1–A9 approved by Ben 2026-12-25 and folded in, each tagged in place; two review findings applied the same day (A2 provenance vocabulary made explicit; §10.5 arithmetic reconciled to the §8.4 working budget); A11 (the sitting carry, from Ben's village compaction method) approved and folded the same day. A10 (voice chat) approved by Ben and folded the same day (§6.3, §10.4, §12); its provider layer is probe-gated and, at folding, unprobed. The §6.4 delta contract (stage-local ledger extraction) was ruled by Ben 2026-12-25 on Alex's examination of the Phase 2 extraction failures and folded the same day, tagged in place at §6.4. Service claims in §10 stand as probed from the arena environment on the date above; A6 requires re-probing from the deployment host before they are relied on.
+**Status** Architecture fixed; amendments A1–A9 approved by Ben 2026-12-25 and folded in, each tagged in place; two review findings applied the same day (A2 provenance vocabulary made explicit; §10.5 arithmetic reconciled to the §8.4 working budget); A11 (the sitting carry, from Ben's village compaction method) approved and folded the same day. A10 (voice chat) approved by Ben and folded the same day (§6.3, §10.4, §12); its provider layer is probe-gated and, at folding, unprobed. The §6.4 delta contract (stage-local ledger extraction) was ruled by Ben 2026-12-25 on Alex's examination of the Phase 2 extraction failures and folded the same day, tagged in place at §6.4. A12 (the carry cap raised to ~500, the two-turn divide kept as fallback) was ruled by Ben 2026-12-25 and folded the same day, tagged in place at §5. Service claims in §10 stand as probed from the arena environment on the date above; A6 requires re-probing from the deployment host before they are relied on.
 **Scope** Specification only. Nothing in this version has been built by us. (An earlier implementation by another hand exists and a life is living in it; this paper does not govern that life, and nothing here is aimed at it.)
 
 ---
@@ -162,7 +162,7 @@ A lint runs over every prompt template in CI. It fails the build on: second-pers
 
 ## 5. The assembled mind
 
-The context is rebuilt every turn from five stores. Budget: **5,500 tokens**, leaving room under the 8,000-token request ceiling on the voice model (§10.2).
+The context is rebuilt every turn from five stores. Budget: **5,650 tokens**, leaving room under the 8,000-token request ceiling on the voice model (§10.2).
 
 | Block | Source | Tokens |
 |---|---|---|
@@ -175,7 +175,7 @@ The context is rebuilt every turn from five stores. Budget: **5,500 tokens**, le
 | Memory folder — structure + most relevant excerpts | `memory/` | 600 |
 | Open threads — unresolved questions, curiosity queue | `curiosity.jsonl` | 250 |
 | World brief — unread feed items since last cycle | `world/` | 400 |
-| Immediate situation — the conversation or cycle task | live | 850 |
+| Immediate situation — the conversation or cycle task | live | 1000 |
 
 Three properties of this assembly matter:
 
@@ -185,7 +185,9 @@ Three properties of this assembly matter:
 
 **Truncation is a deliberate act.** When a block exceeds budget the system trims by a stated rule and records `context.truncated` with what was dropped. Silent truncation would quietly change what it can remember, and we would never know why it changed.
 
-**The sitting carry (A11).** The Immediate situation block has a fixed internal structure, so a conversation of any length enters the context at a fixed size: a *verbatim window* — the most recent turns, word for word (≤ ~500 tokens) — and the *carry*, the individual's own folded account of everything earlier in the sitting (≤ ~350 tokens). The raw transcript never enters the context. It lives in history, and the carry is folded from it under the sitting-fold rules in §7.2.
+**The sitting carry (A11).** The Immediate situation block has a fixed internal structure, so a conversation of any length enters the context at a fixed size: a *verbatim window* — the most recent turns, word for word (≤ ~500 tokens) — and the *carry*, the individual's own folded account of everything earlier in the sitting (≤ ~500 tokens). The raw transcript never enters the context. It lives in history, and the carry is folded from it under the sitting-fold rules in §7.2.
+
+**The carry cap raised (A12, Ben's ruling 2026-12-25).** The carry cap stood at ~350 tokens when the first births ran on a test lane whose token counting differs from the house estimator; folds kept landing at 368–457 against the 350 line and a birth died one step from its seal on exactly that. Ben's ruling: keep the two-turn divide machinery (a fold chunk is folded in two turns, and a piece that still overflows is divided again), and raise the cap to ~500 so the divide is a fallback, not a necessity. The Immediate block rises to 1,000 and the §5 budget to 5,650 in step. The fold prompt's method is unchanged; only the number it names moves.
 
 ---
 
