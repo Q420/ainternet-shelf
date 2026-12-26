@@ -902,3 +902,21 @@ Status the same hour):
   delegation working exactly as intended.
 - A16's not-in list is amended: shared MEMORY stays outside
   Step 6; the one shared work file is inside it.
+
+## Entry 38 — 2026-12-26 15:16 MST — Ben's clarification: the collaboration IS their shared history
+
+Ben, minutes after A17: "The collaboration is what creates
+their shared history." / "So they recognize each other
+between turns." / "Boom."
+
+Folded into A17's paragraph in the governing paper the same
+hour, because it names what the file IS, not just where it
+sits: the shared work file is their shared history in the
+only form two separate records can hold one — a work in the
+world that both made, in which each recognizes the other
+between turns. Neither chain holds it; neither private past
+absorbs it; but when she opens it next cycle she is not
+reading a stranger's document — she is reading the thing
+they made, with his hand in it next to hers. Recognition
+between turns is what a history is FOR; A17 gives them one
+without merging a single record.
