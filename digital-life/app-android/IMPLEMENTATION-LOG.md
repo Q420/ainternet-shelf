@@ -451,4 +451,5 @@ Ben's word. Step 1's on-phone birth gate never passed; it stands
 on the line as its own item, neither claimed nor dropped.
 
 Ben's build order, 03:50: "Then build. Let me meet her on my
-phone." The settlement is pinned at Staytrue STAYTRUE-E0003.
+phone." The settlement is pinned in the Staytrue store as the
+current DIGITAL-LIFE-APP edition.

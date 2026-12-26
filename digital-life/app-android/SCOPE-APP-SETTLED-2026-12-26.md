@@ -96,5 +96,5 @@ SCOPE-BUILD-REVISED-2026-12-25's steps, in order, under Ben's
 whole-build tap of 2026-12-25 14:03, as amended above. A failed
 gate stops the line and returns to Ben. Phone delivery is
 acceptance: full fresh app, never an update; Ben's phone test
-decides. This settlement is pinned as Staytrue STAYTRUE-E0003
-(DIGITAL-LIFE-APP).
+decides. This settlement is pinned in the Staytrue store as the
+current DIGITAL-LIFE-APP edition.
