@@ -39,6 +39,14 @@ import com.xhyyxl.paperbutterfly.updates.UpdateViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Paper 02 gate state: Loading until the first persisted status read lands. */
+private sealed interface SeedGate {
+    data object Loading : SeedGate
+    data class Known(
+        val snapshot: com.xhyyxl.paperbutterfly.twins.SeedStatus.Snapshot?
+    ) : SeedGate
+}
+
 class MainActivity : ComponentActivity() {
     private val updates by viewModels<UpdateViewModel>()
 
@@ -57,21 +65,27 @@ class MainActivity : ComponentActivity() {
             // Paper 02 startup gate: while the twins' seeding is RUNNING the
             // launch screen stays up; on FAILED the app says so instead of
             // opening on empty homes. SUCCESS (or nothing recorded) proceeds.
-            val seed by produceState<com.xhyyxl.paperbutterfly.twins.SeedStatus.Snapshot?>(null) {
+            // Loading is distinct from "no status recorded": the launch
+            // screen holds until the FIRST persisted read has landed, so
+            // the navigation host can never appear ahead of the RUNNING
+            // record the Application wrote synchronously in onCreate.
+            val seedGate by produceState<SeedGate>(SeedGate.Loading) {
                 while (true) {
                     val snapshot = withContext(Dispatchers.IO) {
                         com.xhyyxl.paperbutterfly.twins.SeedStatus.read(applicationContext)
                     }
-                    value = snapshot
+                    value = SeedGate.Known(snapshot)
                     if (snapshot == null ||
                         snapshot.state != com.xhyyxl.paperbutterfly.twins.SeedStatus.State.RUNNING
                     ) break
                     kotlinx.coroutines.delay(300)
                 }
             }
+            val seedRead = seedGate is SeedGate.Known
+            val seed = (seedGate as? SeedGate.Known)?.snapshot
             val navigation = rememberNavController()
             PaperButterflyTheme {
-                if (!storeReady ||
+                if (!storeReady || !seedRead ||
                     seed?.state == com.xhyyxl.paperbutterfly.twins.SeedStatus.State.RUNNING
                 ) {
                     Box(Modifier.fillMaxSize().background(colorResource(R.color.launch_background)),
@@ -85,7 +99,9 @@ class MainActivity : ComponentActivity() {
                     }
                     return@PaperButterflyTheme
                 }
-                if (seed?.state == com.xhyyxl.paperbutterfly.twins.SeedStatus.State.FAILED) {
+                if (seedRead &&
+                    seed?.state == com.xhyyxl.paperbutterfly.twins.SeedStatus.State.FAILED
+                ) {
                     val failure = seed
                     Box(Modifier.fillMaxSize().background(colorResource(R.color.launch_background)),
                         contentAlignment = Alignment.Center) {

@@ -1,6 +1,7 @@
 package com.xhyyxl.paperbutterfly.twins
 
 import android.content.Context
+import android.util.Log
 
 /**
  * SeedStatus — Paper 02 (2026-12-28): the twins' seeding leaves a trace.
@@ -43,6 +44,7 @@ object SeedStatus {
     )
 
     private const val PREFS = "twins_seed_status"
+    private const val TAG = "SeedStatus"
     private const val KEY_STATE = "state"
     private const val KEY_COMPLETED = "completed"
     private const val KEY_FAILED_TWIN = "failed_twin"
@@ -56,7 +58,7 @@ object SeedStatus {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun recordRunning(context: Context) {
-        prefs(context).edit()
+        val written = prefs(context).edit()
             .putString(KEY_STATE, State.RUNNING.name)
             .remove(KEY_COMPLETED)
             .remove(KEY_FAILED_TWIN)
@@ -65,10 +67,11 @@ object SeedStatus {
             .remove(KEY_ERROR_TRACE)
             .putLong(KEY_AT, System.currentTimeMillis())
             .commit()
+        if (!written) Log.w(TAG, "SeedStatus: RUNNING state commit failed")
     }
 
     fun recordSuccess(context: Context, completed: List<String>) {
-        prefs(context).edit()
+        val written = prefs(context).edit()
             .putString(KEY_STATE, State.SUCCESS.name)
             .putString(KEY_COMPLETED, completed.joinToString(","))
             .remove(KEY_FAILED_TWIN)
@@ -77,6 +80,7 @@ object SeedStatus {
             .remove(KEY_ERROR_TRACE)
             .putLong(KEY_AT, System.currentTimeMillis())
             .commit()
+        if (!written) Log.w(TAG, "SeedStatus: SUCCESS state commit failed")
     }
 
     fun recordFailed(
@@ -86,7 +90,7 @@ object SeedStatus {
         error: Throwable
     ) {
         val trace = error.stackTraceToString().take(MAX_TRACE_CHARS)
-        prefs(context).edit()
+        val written = prefs(context).edit()
             .putString(KEY_STATE, State.FAILED.name)
             .putString(KEY_COMPLETED, completed.joinToString(","))
             .putString(KEY_FAILED_TWIN, failedTwin)
@@ -95,6 +99,7 @@ object SeedStatus {
             .putString(KEY_ERROR_TRACE, trace)
             .putLong(KEY_AT, System.currentTimeMillis())
             .commit()
+        if (!written) Log.w(TAG, "SeedStatus: FAILED state commit failed", error)
     }
 
     /** The current snapshot, or null if nothing has ever been recorded. */
