@@ -16,7 +16,7 @@ Dependency order is not execution order — independent items may proceed in par
 - 03 Tools — AgentLoop + per-individual permissions, §9.2 surface (Paper 03)
 - 04 Life engine — §8 lifecycle and budgets (Paper 04)
 - 05 RSS / World — depends on 04 (Paper 05)
-- 07 Cross chat — depends on 04 (Paper 07)
+- 07 Cross chat — depends on 04 and 03 (the Door's cycle verbs sit on the tool surface) (Paper 07)
 
 **Independent work and decisions**
 - 06 Skills — BEN'S DECISION (Paper 06)
