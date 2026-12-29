@@ -75,7 +75,7 @@ The six-step round trip is fundamentally sound and consistent with §9.2, §7.1 
 
 **Results carry their own honesty:** every result distinguishes success, failure, and partial completion. A bounded or truncated result says so — "found some" never becomes "found everything," "queued" never becomes "delivered."
 
-**Alex's recommended rules for the underspecified parts (awaiting Ben's ruling):**
+**Alex's recommended rules for the underspecified parts — RULED by Ben 2026-12-28 17:46 ("Proceed"):**
 1. **Multiple calls in one turn:** permitted, dispatched **sequentially** under a fixed per-turn action limit; no parallel mutations. Reaching the limit ends tool dispatch for that turn.
 2. **Failed call:** the failure returns to the twin; **no automatic retry**. A deliberate retry is a new call and a new event.
 3. **Call identity:** each call carries an identity, so a duplicate delivery (e.g. a retry after an uncertain timeout) cannot execute the same mutation twice.
@@ -87,3 +87,5 @@ The six-step round trip is fundamentally sound and consistent with §9.2, §7.1 
 **Acceptance tests added by the examination:** (a) *False completion* — Rowan says he saved something without calling memory.write; no success event and no file exist; the claim is not accepted as completion. (b) *Rejected call* — Junie emits a malformed or unavailable call; nothing executes; the attempt and refusal are recorded; she receives the refusal. (c) *Interrupted operation* — the app is interrupted during a write; on recovery, the file and the event record agree about whether the operation completed. No phantom success.
 
 **On the probes:** they support keeping Junie's pin question separate — the method must not depend on a reasoning setting to enforce tool permissions; the app's checks are authoritative regardless of hidden reasoning. The probes do not establish that the execution loop itself is secure; that is what the build and the acceptance tests are for.
+
+**Status (2026-12-28 17:46):** Ben ruled the package in — "Proceed." The examination's corrections stand as settled, and Alex's seven recommended rules above are Ben's rules for the method. **Paper 03's method is design-settled.** Three parameters remain open for the build scope, named here so they are settled deliberately and not improvised at the keyboard: the per-turn action limit's value; the per-verb result-size values; and the named creator-facing destination for note.creator and question.ask. **The build itself has not been tapped** — it waits on Ben's separate word.
