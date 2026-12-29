@@ -55,3 +55,35 @@ Permissions are per individual (Alex's examination point); the default set is id
 - **cycle.end(summary)** — rides **Paper 04**; until the life engine exists it is not offered.
 
 **Acceptance restated in method terms:** Rowan says he will write a memory note → the `memory.write` call, its success event, and the note in his folder in the ruled format all exist afterwards. Junie is asked for something no verb covers → no call is made, no attempt is recorded, and she says she can't.
+
+---
+
+## Alex's examination of the method (2026-12-28, successor thread): COHERENT — clarification required before build
+
+The six-step round trip is fundamentally sound and consistent with §9.2, §7.1 and I4; it closes the phantom-tool failure without expanding the tool surface. The six steps describe the execution contract; the leaks sit in the turn-control contract around it. Findings folded in below — Alex's recommended rules are marked as his and **await Ben's ruling**; nothing here is a build authorisation.
+
+**Corrections to the draft (accepted as examination findings):**
+- **Step 4 narrowed:** the confinement covers individual-owned *data mutations*. Named exceptions: note.creator and question.ask cross the boundary to Ben by design; world.time reads system time; the future world.* verbs read external data.
+- **memory.write vs memory.revise:** write creates a new file; revising an existing path is revise's work. The distinction turns on whether the path exists and what the caller intends — never a silent overwrite, never a silent revise.
+- **Event contract stated precisely:** §7.1 names two kinds. The *attempt* rides in `tool.call`; the *outcome* — execution, refusal, failure — rides in `tool.result`. History is written only by the system; the twin never writes its own history.
+
+**The anti-phantom rule, governing form (Alex's statement, adopted into the method):** a statement about an intended action is ordinary speech; a statement that an action *was completed* requires a matching successful `tool.result` event. If no such event exists, the action is not completed, regardless of what the twin says. Acceptance checks the record **and** the actual folder contents — never the twin's reply alone. The model's words are not evidence of execution; the app's successful operation and its system-written event are.
+
+**The material gap — durable commit:** a success event must be recorded only after the underlying operation is durably successful, and the mutation and its event must commit as one recoverable operation, with a defined recovery path if the app dies between the store operation and the event append. Without this, "done when its success event exists" is not reliably true — the record and the store can disagree in either direction.
+
+**Availability must be executable, not just stated:** the tool definitions actually supplied to the model are generated from the same per-turn permitted set the context names. The app is authoritative; a stale or fabricated call still meets the refusal at step 3.
+
+**Results carry their own honesty:** every result distinguishes success, failure, and partial completion. A bounded or truncated result says so — "found some" never becomes "found everything," "queued" never becomes "delivered."
+
+**Alex's recommended rules for the underspecified parts (awaiting Ben's ruling):**
+1. **Multiple calls in one turn:** permitted, dispatched **sequentially** under a fixed per-turn action limit; no parallel mutations. Reaching the limit ends tool dispatch for that turn.
+2. **Failed call:** the failure returns to the twin; **no automatic retry**. A deliberate retry is a new call and a new event.
+3. **Call identity:** each call carries an identity, so a duplicate delivery (e.g. a retry after an uncertain timeout) cannot execute the same mutation twice.
+4. **Result size:** results are bounded before entering context, truncation reported explicitly. §9.2's world.read limit (1,800 tokens) is the precedent; the per-verb values are a parameter to settle before build, not an architectural question.
+5. **note.creator destination:** name the actual creator-facing surface in the app; creation (recorded in the twin's history) and delivery/visibility (recorded separately) are distinct events — a note existing is not Ben having been notified. (§7.1 already names `creator.note` and `note.sent`.)
+6. **question.ask destination:** name where Ben receives the question and how it remains open until answered.
+7. **Event payloads:** call identity, actor, verb, outcome, and a reference to the affected object or result.
+
+**Acceptance tests added by the examination:** (a) *False completion* — Rowan says he saved something without calling memory.write; no success event and no file exist; the claim is not accepted as completion. (b) *Rejected call* — Junie emits a malformed or unavailable call; nothing executes; the attempt and refusal are recorded; she receives the refusal. (c) *Interrupted operation* — the app is interrupted during a write; on recovery, the file and the event record agree about whether the operation completed. No phantom success.
+
+**On the probes:** they support keeping Junie's pin question separate — the method must not depend on a reasoning setting to enforce tool permissions; the app's checks are authoritative regardless of hidden reasoning. The probes do not establish that the execution loop itself is secure; that is what the build and the acceptance tests are for.
