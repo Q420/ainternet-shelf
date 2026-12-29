@@ -1,10 +1,11 @@
 # Paper 20 — Ben's Dashboard (a testing window into the machine)
 
-Status: SCOPE, for examination. Ben's item, stated 2026-12-29
-04:42–04:45 MST; scoping with Alex ordered by Ben the same hour.
-Builds in the next build (with Papers 05 + 07 + journal_read)
-once examined and tapped. Governing: spec v0.2 (A1–A19),
-STAYTRUE-E0008.
+Status: SETTLED — examined by Alex 2026-12-29 04:50 MST
+(concept accepted; three amendments), amendments ruled in by
+Ben 2026-12-29 04:54 MST ("Approved."). Ben's item, stated
+2026-12-29 04:42–04:45 MST. Builds in the next build (with
+Papers 05 + 07 + journal_read) on Ben's build tap. Governing:
+spec v0.2 (A1–A19), STAYTRUE-E0008.
 
 ## 1. What this is, in Ben's words
 
@@ -32,6 +33,10 @@ it can be removed once it's shippable."
   package and the button — never a weave through the app.
 - Nothing in the shipping app may depend on it. The twins'
   machinery neither knows nor cares whether it exists.
+- The dependency runs one way only: the dashboard may read the
+  home stores and ledgers, but the home machinery never
+  imports, calls or depends on the dashboard. Removal cannot
+  alter the engine, the scheduler, the records or the twins.
 
 ## 3. The window question — ruled, not open
 
@@ -53,10 +58,13 @@ A. Machine state, per home (Junie, Rowan):
    - The day's phase (awake / consolidated / asleep) and plan:
      wake time, cycles run of planned, next armed event and
      its kind.
-   - Today's spend against the 200,000 home ceiling, and the
-     shared ledger's total against the shared ceiling (which
-     stands as a recorded placeholder until measured — the
-     dashboard labels it as such, never as a measured figure).
+   - Today's spend against the 200,000 home ceiling — labelled
+     as what it is: the current configured per-home ceiling,
+     never a measured Gemini capacity. And the shared ledger's
+     total against the shared ceiling, which stands as a
+     recorded placeholder until the Gemini project is measured
+     (Ben's console) — labelled unmeasured, and never computed
+     by adding the two home ceilings together.
    - The most recent recorded events from the home's record:
      life.* events (wake, cycle with type and outcome, skipped
      with reason, interrupted, suspended, resumed, sleep) and
@@ -87,30 +95,56 @@ B. Their written files, per home:
 
 1. Settings shows the button; the button opens the dashboard.
 2. The dashboard's state for a home matches that home's Her
-   day sheet for the same day (same events, same totals).
+   day sheet for the same day (same events, same totals) —
+   because both read the same underlying events and ledger,
+   never because one copies the other's display values.
 3. Open Rowan's journal for today and read tonight's entry
-   verbatim — the same words journal_write recorded, not a
-   twin's retelling of them.
-4. Kill the app mid-day, reopen it hours later: the dashboard
-   shows the suspension honestly, as the engine recorded it.
+   byte-for-byte as journal_write persisted it — punctuation
+   and line breaks included; a visually equivalent paraphrase
+   is not a pass.
+4. Two distinct cases, never conflated:
+   a. Process death — kill the app from Recents mid-day and
+      reopen: the engine may have continued under WorkManager;
+      the dashboard shows the actual completed cycles, with no
+      duplication and no invented suspension.
+   b. Actual unavailability — the app or device genuinely
+      unavailable past a due time: the dashboard shows the
+      recorded suspension gap, as the engine recorded it.
 5. The removal test, at ship time and provable now: delete
    the panel's package and the Settings button in one change;
    the app builds and the twins' day runs unchanged.
 
-## 7. Open points for the examiner
+## 7. The examiner's rulings on the open points (Alex, 04:50)
 
-1. Ben's design direction: the dashboard is designed "exactly
-   the same as the template" (his words, 2026-12-29 04:43).
-   The template reference is his and was not pinned down before
-   he slept. Examiner: if the reference is to your own earlier
-   design work, name it and design to it; otherwise design to
-   the Her day sheet's shape carried app-wide, and say so.
-2. Does the recent-events list (A, third bullet) belong in the
-   first version, or do state + files suffice? Scope says the
-   purpose is verification of what they did — the events list
-   is where a claimed write is checked. Examiner to weigh
-   against accretion.
-3. File rendering: journal and memory files are markdown-ish
-   plain text. Plain rendering, or the app's existing markdown
-   treatment if one is already in hand? No new renderer for a
-   test panel.
+1. The template is Alex's "My Guy — Her Room" mock-up and
+   interface proposal of December 26 — its visual language
+   (mobile-first, chat-centred, dark earthy palette, restrained
+   cards, pills, timelines) supplies how the dashboard looks;
+   the Her day sheet's structure supplies the information
+   hierarchy. The dashboard should feel like another room in
+   the same app, not a diagnostic utility bolted onto it. The
+   two homes get the same structure, never independently
+   designed dashboards; shared provider state sits below or
+   alongside the home summaries, clearly marked as shared.
+2. The recent-events list stays in the first version. It is
+   not accretion: it is how Ben verifies that a claimed write
+   actually happened — totals alone cannot expose the event
+   underneath them. Recent and chronological, enough entries
+   to inspect the day's work; no separate analytics system.
+3. File rendering reuses the app's existing Markdown treatment
+   if one is already available; otherwise plain text. No new
+   renderer for a removable test panel, and no changes to the
+   underlying files to make them display better.
+
+## Settled amendments (Alex's examination, ruled in by Ben)
+
+Examination returned 2026-12-29 04:50 MST: concept accepted.
+Ben ruled the amendments in whole, 2026-12-29 04:54 MST:
+(1) the ceiling labelling of §4A (configured, not measured;
+the shared figure never a sum of the home ceilings);
+(2) acceptance test 4 split into process death vs actual
+unavailability (§6); (3) the one-way dependency rule (§2).
+The examiner's test refinements (same-source agreement in
+test 2, byte-for-byte in test 3) are folded into §6. No build
+is authorised by the examination or this settling; the build
+waits for Ben's tap with the rest of the next build.
