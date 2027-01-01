@@ -188,3 +188,26 @@ viewport with the tank row flexing, so the tank absorbs any
 squeeze and the controls cannot clip. The tail rider was in v9
 as built — on a 20 mm hatchling it is simply too small to see;
 it will show as the animal grows.
+
+## v11 — present mode, corrected at Ben's second screenshot (2026-12-31 23:53)
+
+Ben, on v10: "The only thing that should be visible in full screen
+is the tank that fits to the screen. Buttons should be hidden and
+accessible when I tap the screen a little — maybe a drop down or
+something… Right now the tank is all squished… you rushed it."
+He was right on every count: the permanent side rail was the wrong
+shape — it squeezed the tank and crowded the controls. v9–v10 were
+rushed at the end of the delegation window and proved against
+their own intentions again.
+
+v11 is built to his words. Fullscreen is now PRESENT MODE: the
+tank leaves the grid and fills the entire screen — nothing else
+visible. All the chrome moves into a drop-down panel: tap the
+tank and it slides down, tidy and full-width; tap again or leave
+it six seconds and it slides away. Backing out of fullscreen
+restores the ordinary layout whole. In present mode a tank tap
+works the panel instead of dropping food (feeding is the panel's
+Feed button, or Automatic's job). Proof: 35 checks against this
+scope including the present-mode mechanics; the v8 compliance
+proof and the Pass A proof still pass. Acceptance is Ben's TV:
+fullscreen should be only water.
