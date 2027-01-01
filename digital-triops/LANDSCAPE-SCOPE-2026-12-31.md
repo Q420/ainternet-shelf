@@ -1,0 +1,91 @@
+# Digital Triops — Landscape / Fullscreen Build: Scope (DRAFT)
+
+Status: DRAFT, drafted by Remmy 2026-12-31. For Alex's examination,
+then Ben's approval. No build is authorised by this paper.
+Base: `Digital_Triops_tanks_7.html` (SPEC-2026-12-31, passes A–F).
+
+## Ben's orders, in his words
+
+- "I want you guys to carefully scope out the full screen build or
+  the landscape mode build when you get to it make sure that the
+  controls can be hidden and they fit the screen. I want to do this
+  properly." (2026-12-31 23:16)
+- "I also want to include a man[ual] or a automatic mode where it
+  self feeds and it can like maintain itself when I'm not present"
+  (2026-12-31 23:16)
+
+## What exists, honestly
+
+v7 has a landscape grid (wide tank, controls in a side rail). It is
+a first cut from the batched build — not this build. The controls
+cannot hide, nothing invokes fullscreen, and nothing guarantees the
+rail fits a short screen. This scope is the proper build's paper.
+
+## The symptom and the system
+
+On a TV, the pond is the point; the controls compete with it. A
+media tank wants to be only a tank until the keeper reaches for it
+— and a tank on a wall should be able to look after itself while
+nobody is playing.
+
+## The scope
+
+1. **True fullscreen.** A fullscreen control (and first tap on the
+   tank in landscape) puts the page fullscreen: no browser chrome,
+   the tank fills the TV.
+2. **Hideable controls.** In landscape, all chrome — header, brain
+   panel, meters, buttons — fades out after a few idle seconds and
+   returns on any input (tap, click, keypress, pointer move).
+   Hidden means only water. The toast warnings (danger!) still
+   show: a hidden UI must never hide a warning.
+3. **Controls that fit the screen.** With controls shown, in
+   landscape everything is reachable without scrolling — at TV
+   size and at a phone held sideways. The rail sizes to the
+   viewport: condensed meters, compact buttons, nothing below the
+   fold.
+4. **A world composed for 16:9.** Recommendation: the tank stays
+   one screen — a tank, not a side-scroller; no camera. The width
+   is habitat: travel, terrain and hiding spread across it. (Ben
+   rules if he wants a wider-than-screen world instead.)
+5. **Portrait, settled here.** This scope is where the open ruling
+   lands. Recommendation: portrait remains the phone fallback view
+   (v7 behaviour), never a second design. Ben rules.
+
+## Automatic mode (Ben's second order)
+
+A Manual/Automatic mode for the keeper. In Automatic, the tank
+works the keeper's own bench to maintain itself while Ben is away:
+
+- Feeds when the Tummy runs low; bubbles when oxygen falls;
+  fresh water when the water fouls or a dry wind comes; tends the
+  habitat now and then; answers a danger's warning the way Pulse
+  would.
+- **It maintains the current life only.** If the pond dries in
+  Automatic, the line waits at the egg screen for the keeper.
+  No auto-hatching: choosing the next generation is the keeper's.
+  (Recommendation — Ben rules.)
+- **Maintenance is not play.** Automatic meals keep the animal fed
+  but add no learning; genes grow only under the keeper's own
+  hand. (Recommendation — Ben rules. The alternative, learning at
+  full rate unattended, would let an idle TV out-grow a played
+  line, and Pass A's settlement makes learning the game's spine.)
+
+Open within the scope: whether Automatic also engages on its own
+after some idle minutes in Manual, or only by the toggle.
+
+## Acceptance test, in Ben's terms
+
+Cast to the TV. Fullscreen: only water. Controls appear when
+reached for, all of them, fitting the screen with no scrolling,
+and vanish again. Switch to Automatic and leave it: come back to
+a living animal in a tended pond, on the same generation he left.
+
+## What will still be wrong if this build works perfectly
+
+- Dangers in Automatic are blunted — the tank answers its own
+  warnings. The stakes of Pass D become a Manual-mode thing.
+  Named, and Ben's call whether that is fine.
+- The pond still lives in one browser's storage on one device;
+  nothing here moves it between phone and TV.
+- Portrait remains the v7 fallback unless Ben rules otherwise
+  under point 5.
