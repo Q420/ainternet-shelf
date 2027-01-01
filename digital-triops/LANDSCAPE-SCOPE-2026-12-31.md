@@ -102,3 +102,15 @@ a little bit but not the tassels." The tail only: the main tail
 behind the body (its follow-through lags a touch more, its
 segments a touch longer and thicker). The tassels — the two long
 whip filaments — stay exactly as they are.
+
+## Ben's picture-frame vision (2026-12-31 23:41)
+
+Ben: he would like one of those little electronic picture frames
+that cycle photos, reprogrammed to run this — the tank, going all
+the time — always in automatic mode (his correction: automatic,
+not manual). That is what this build is really for: the fullscreen
+landscape tank with hidden controls is the picture frame's face,
+and automatic mode is what lets it live on a shelf unattended.
+Hardware note: frames built on Android can run the page directly
+in a kiosk browser; closed photo-only frames cannot. Choosing a
+frame is a purchase for another day, on Ben's word.
