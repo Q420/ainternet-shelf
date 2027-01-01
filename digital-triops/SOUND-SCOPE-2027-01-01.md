@@ -81,3 +81,22 @@ the same rule; (b) embed one short stream recording and scatter
 its chopped droplets — Ben's idea literally, at the cost of file
 weight. The rule underneath either route is his: vary them, and
 let them happen at different times.
+
+## Alex's examination (read back first-hand, 2027-01-01 00:28)
+
+Engine shape: PASS — one master chain, per-event voices, shared
+noise, recipe-driven; no framework. The correction was accepted
+whole: ambience is the foundation, event accents secondary; his
+acceptance line now reads "whether the TV makes the room feel as
+though there's a little living pond in it." Inventory approved
+with two additions: a MOLT sound (a significant biological event)
+and a restrained ambience change on genuine ecological tier
+transitions. Kept silent, by his list: swimming frames, routine
+updates, automatic feeding decisions, timer ticks. His truth rule,
+sharpened: the warning sound plays when the warning begins; the
+impact sound only if the impact actually occurs. Sonar style
+test: two sines (880→660 Hz over .42 s; 1320→990 over .31 s,
+delayed 18 ms, ~30% gain), the noise layer dropped initially —
+"a small, clear bell heard beneath water." The 3 a.m. question he
+expressly leaves to Ben. NOT BUILT: the sound build waits for
+Ben's word, and the 3 a.m. ruling with it.

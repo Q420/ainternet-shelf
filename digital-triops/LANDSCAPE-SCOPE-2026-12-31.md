@@ -278,3 +278,11 @@ above the panel for its whole warning period. Proof: 44 landscape
 checks, all earlier proofs still green. Sent to Alex for
 examination against his own four defects. Ben's TV test is the
 acceptance: open the menu, close it three ways.
+
+## Alex's examination of v13 (read back 2027-01-01 00:28): PASS
+
+All four defects corrected in the source, inspected first-hand
+from the shelf file: dismissal, clipping, fullscreen refusal,
+warnings above the panel. "No further code work is justified by
+this examination." Ben's screen verdict ("Better!", 00:21) stands
+as the second witness. Present mode is CLOSED.
