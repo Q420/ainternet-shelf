@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Triops</title>
+<meta name="claude:search" content="A virtual pet triops in a glowing 2D aquarium. Tap the water to feed it or blow bubbles, watch it swim, grow and molt. Uncapped evolutions and abilities.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(120% 80% at 50% 0,#1d3330,#070b0a 70%);color:#e6f6ff;font:14px/1.3 ui-rounded,system-ui,sans-serif;display:flex;justify-content:center}
+main{width:min(100%,440px);height:100vh;height:100dvh;min-height:660px;display:flex;flex-direction:column;gap:8px;padding:12px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:22px}
+#stage{color:#7fd9ff;font-size:13px}
+.chip{background:#ffffff12;border:1px solid #ffffff1f;border-radius:99px;padding:6px 12px;font-variant-numeric:tabular-nums}
+#tank{flex:1;min-height:0;position:relative;border-radius:28px;overflow:hidden;border:1px solid #bfe8ff33;box-shadow:0 0 30px #1593ff22,inset 0 0 20px #9fdcff15}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
+#toast{position:absolute;left:50%;top:34px;translate:-50% 0;background:#04111fcc;border:1px solid #6fd4ff55;border-radius:99px;padding:6px 14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s;font-size:12px}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{background:#ffffff0d;border-radius:16px;padding:9px 12px}
+.m div{display:flex;justify-content:space-between;margin-bottom:6px;color:#a9c4d8;font-size:12px}
+.bar{height:8px;border-radius:9px;background:#ffffff17;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;transition:width .35s}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(#1b3b5e,#112640);border:1px solid #6fd4ff33;border-radius:16px;color:inherit;font:600 12px ui-rounded,system-ui,sans-serif;padding:9px 4px;cursor:pointer}
+button:active{transform:scale(.95)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button svg{width:22px;height:22px;fill:none;stroke:#7fe3ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brain ul{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;margin:0;padding:0;font-size:10px;color:#a9c4d8}
+.brain li span{display:flex;justify-content:space-between;gap:2px}
+.brain .bar{height:6px;margin-top:4px}.brain .bar i{background:linear-gradient(90deg,#8b6cff,#ff77d0)}
+#abilities{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;min-height:18px}
+.ab{font-size:10px;padding:2px 7px;border-radius:99px;background:#ffffff12;border:1px solid #7fe3ff44;color:#a8ecff}
+.ab.on{background:#1b5a78aa;border-color:#7fe3ffaa;color:#fff}
+#skip{flex-direction:row;justify-content:center;font-size:12px;padding:5px;background:none;opacity:.75;border:1px solid transparent}
+#eggs{position:absolute;inset:0;background:#030a18e8;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px;text-align:center}
+#eggs[hidden]{display:none}#eggs h2,#eggs p{margin:0}
+#clutch{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#clutch button{flex-direction:row;gap:12px;text-align:left;padding:12px}
+#clutch i{flex:none;width:26px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+#clutch small{display:block;font-weight:400;color:#a9c4d8}
+#lineage{position:absolute;inset:0;background:#030a18f2;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px;text-align:center;z-index:5}
+#lineage[hidden]{display:none}
+#lineage h2{margin:0;font-size:18px}
+#lineage .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:#a9c4d8}
+#lineage .stats b{color:#e6f6ff;font-size:14px}
+#lineage .anc{text-align:left;font-size:11px;max-height:150px;overflow:auto;color:#a9c4d8}
+#lineage .anc div{padding:3px 0;border-bottom:1px solid #ffffff12}
+#muts{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;min-height:16px}
+.mut{font-size:9px;padding:2px 6px;border-radius:99px;background:#2a1a3aaa;border:1px solid #c77dff66;color:#e0b0ff}
+button#lineBtn{background:linear-gradient(#2a1a3a,#1a1028);border-color:#c77dff44}
+#autoBadge{position:absolute;top:10px;right:12px;z-index:4;font-size:10px;letter-spacing:.18em;padding:3px 8px;border-radius:99px;background:#0b2a1acc;border:1px solid #48f0d055;color:#48f0d0}
+#autoBadge[hidden]{display:none}
+@media (orientation:landscape) and (min-width:760px){
+  /* Landscape is the composed mode — the TV becomes the tank (SPEC-2026-12-31).
+     Portrait stays as the phone fallback view, never a second design. */
+  main{width:100%;max-width:none;height:100dvh;min-height:0;overflow:hidden;display:grid;grid-template-columns:1fr 292px;grid-template-rows:auto minmax(0,1fr) auto auto auto auto;column-gap:10px}
+  /* Hideable controls: idle in landscape and the chrome fades to only water.
+     The toast lives inside the tank, so a danger warning is never hidden. */
+  main>header,main>.brain,main>.meters,main>nav,main>#new,main>#skip{transition:opacity .6s ease}
+  body.chrome main>header,body.chrome main>.brain,body.chrome main>.meters,body.chrome main>nav,body.chrome main>#new,body.chrome main>#skip{opacity:0;pointer-events:none}
+}
+@media (orientation:landscape) and (max-height:720px){
+  /* Short landscape screens (a phone sideways): everything still fits, no scrolling.
+     The breakpoint is set from Ben's actual screen, not a guess — at 560px his
+     rail clipped: New egg half-cut, Skip gone entirely (his screenshot, 2026-12-31). */
+  header h1{font-size:15px}
+  header{margin:0}
+  .brain{font-size:11px;padding:8px 10px}
+  .brain ul{gap:5px;font-size:9px}
+  .meters{gap:6px}
+  .meters .m{padding:6px 10px}
+  nav{gap:5px}
+  nav button{padding:5px 2px;font-size:10px;border-radius:12px}
+  nav button svg{width:16px;height:16px}
+  #new,#skip{font-size:10px;padding:3px}
+  header{grid-column:1/3}
+  #tank{grid-column:1;grid-row:2/7}
+  .brain{grid-column:2;grid-row:2}
+  .meters{grid-column:2;grid-row:3;grid-template-columns:1fr}
+  nav{grid-column:2;grid-row:4}
+  #new{grid-column:2;grid-row:5}
+  #skip{grid-column:2;grid-row:6}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Digital Triops</h1><div id="stage"></div></div><div class="chip" id="size"></div></header>
+<div id="tank"><canvas id="c" aria-label="Aquarium. Tap to drop food."></canvas><div id="toast" role="status"></div><div id="autoBadge" hidden>AUTO</div><div id="eggs" hidden><h2>The pond is drying…</h2><p>Pick one egg to carry the line.</p><div id="clutch"></div></div><div id="lineage" hidden><h2>Lineage Codex</h2><div class="stats"><div>Peak Size<br><b id="pkLen">—</b></div><div>Highest Tier<br><b id="pkTier">—</b></div><div>Total Molts<br><b id="totMolts">—</b></div><div>Generations<br><b id="totGen">—</b></div></div><div class="anc" id="ancList"></div><button id="closeLin" style="margin-top:8px;padding:8px">Close</button></div></div>
+<div class="brain m">
+  <div><span>Brain</span><span id="bn"></span></div>
+  <ul id="genes"></ul>
+  <div id="abilities"></div>
+  <div id="muts"></div>
+</div>
+<div class="meters">
+  <div class="m"><div><span>Tummy</span><span id="ft"></span></div><div class="bar"><i id="fb" style="background:linear-gradient(90deg,#ff9d5c,#ffd66b)"></i></div></div>
+  <div class="m"><div><span>Life</span><span id="mt"></span></div><div class="bar"><i id="mb" style="background:linear-gradient(90deg,#2f8cff,#48f0d0)"></i></div></div>
+</div>
+<nav>
+  <button id="food"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="2.5"/><circle cx="16" cy="7" r="1.5"/><circle cx="14" cy="15" r="3"/></svg>Feed</button>
+  <button id="bub"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6"/><circle cx="17" cy="6" r="3"/><path d="M7.5 13a3 3 0 0 1 2-2"/></svg>Bubbles</button>
+  <button id="pulse"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><span id="pl">Pulse</span></button>
+  <button id="hab"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 11c0-3-2.4-4.8-5.6-4.8C6.4 9.4 8.8 11 12 11z"/></svg>Habitat</button>
+  <button id="wat"><svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.2 6 7.3 6 10a6 6 0 1 1-12 0c0-2.7 2.5-5.8 6-10z"/></svg>Water</button>
+  <button id="mode"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span id="md">Manual</span></button>
+  <button id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full</button>
+  <button id="lineBtn"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16V8m4 8V5m4 11V9m4 7V4"/></svg>Lineage</button>
+</nav>
+<button id="new" style="flex-direction:row;justify-content:center;font-size:12px;padding:5px;opacity:.85"><span id="nl">New egg</span> · double-tap</button>
+<button id="skip">⏩ Skip a generation (test button)</button>
+</main>
+<script>
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),KEY='linetank',TAU=Math.PI*2;
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),num=(v,d)=>Number.isFinite(+v)?+v:d;
+let W=0,H=0,bg;
+
+const MUTATIONS=[
+  {id:'Twin-Crown',desc:'+sensory reach',w:.22},
+  {id:'Glass-Keel',desc:'faster charge',w:.20},
+  {id:'Iron-Rim',desc:'bigger molt growth',w:.18},
+  {id:'Drift-Fin',desc:'tighter turns',w:.20},
+  {id:'Echo-Shell',desc:'stronger chrono trails',w:.12},
+  {id:'Deep-Pulse',desc:'cheaper Bio-Pulse',w:.08}
+];
+const fresh=()=>({
+  x:.5,y:.45,z:.5,len:20,gen:1,
+  genes:[.05,.05,.05,.05],learn:0,age:0,
+  eggs:null,focus:null,spot:null,
+  meals:0,pops:0,molts:0,full:50,charge:100,
+  mutations:[],
+  pond:{veg:[.15,.1,.2,.08,.12],grass:0,det:0,gens:1},deathCause:null,mode:'man',events:[],seasons:0,
+  codex:{peakLen:20,peakTier:'Clueless',totalMolts:0,totalGen:1,ancestors:[]}
+});
+
+function sanitize(raw){
+  const b=fresh();
+  if(!raw||typeof raw!=='object')return b;
+  b.x=clamp(num(raw.x,b.x),.05,.95);
+  b.y=clamp(num(raw.y,b.y),.05,.95);
+  b.z=clamp(num(raw.z,b.z),0,1);
+  b.len=Math.max(18,num(raw.len,b.len));
+  b.gen=Math.max(1,Math.floor(num(raw.gen,b.gen)));
+  b.genes=Array.isArray(raw.genes)&&raw.genes.length===4?raw.genes.map(v=>Math.max(0,num(v,.05))):b.genes;
+  b.learn=Math.max(0,num(raw.learn,0));
+  b.age=clamp(num(raw.age,0),0,1);
+  b.meals=Math.max(0,Math.floor(num(raw.meals,0)));
+  b.pops=Math.max(0,Math.floor(num(raw.pops,0)));
+  b.molts=Math.max(0,Math.floor(num(raw.molts,0)));
+  b.full=clamp(num(raw.full,50),0,100);
+  b.charge=clamp(num(raw.charge,100),0,100);
+  if(raw.spot&&Number.isFinite(+raw.spot.x)&&Number.isFinite(+raw.spot.y))
+    b.spot={x:clamp(+raw.spot.x,.05,.95),y:clamp(+raw.spot.y,.05,.95)};
+  if(Array.isArray(raw.eggs)&&raw.eggs.length===3)
+    b.eggs=raw.eggs.map(a=>Array.isArray(a)&&a.length===4?a.map(v=>Math.max(0,num(v,.05))):[0.05,0.05,0.05,0.05]);
+  if(Array.isArray(raw.focus)&&raw.focus.length===3)
+    b.focus=raw.focus.map(v=>clamp(Math.floor(num(v,0)),0,3));
+  if(Array.isArray(raw.mutations))
+    b.mutations=raw.mutations.filter(m=>MUTATIONS.some(x=>x.id===m)).slice(0,3);
+  if(raw.pond&&typeof raw.pond==='object'){
+    const p=raw.pond;
+    if(Array.isArray(p.veg)&&p.veg.length===5)b.pond.veg=p.veg.map(v=>clamp(num(v,.1),0,1));
+    b.pond.grass=clamp(num(p.grass,0),0,1);
+    b.pond.det=clamp(num(p.det,0),0,1);
+    b.pond.gens=Math.max(1,Math.floor(num(p.gens,1)));
+  }
+  b.mode=raw.mode==='auto'?'auto':'man';
+  if(Array.isArray(raw.events))b.events=raw.events.filter(e=>typeof e==='string').slice(0,12);
+  b.seasons=Math.max(0,Math.floor(num(raw.seasons,0)));
+  if(raw.codex&&typeof raw.codex==='object'){
+    b.codex.peakLen=Math.max(b.codex.peakLen,num(raw.codex.peakLen,30));
+    b.codex.peakTier=raw.codex.peakTier||b.codex.peakTier;
+    b.codex.totalMolts=Math.max(0,Math.floor(num(raw.codex.totalMolts,0)));
+    b.codex.totalGen=Math.max(1,Math.floor(num(raw.codex.totalGen,1)));
+    if(Array.isArray(raw.codex.ancestors))
+      b.codex.ancestors=raw.codex.ancestors.slice(0,40).map(a=>({
+        gen:Math.floor(num(a.gen,1)),
+        tier:a.tier||'?',
+        muts:Array.isArray(a.muts)?a.muts.slice(0,2):[],
+        len:Math.round(num(a.len,30)),
+        cause:a.cause||'The pond dried',
+        stage:a.stage||''
+      }));
+  }
+  return b;
+}
+
+let s=fresh();
+try{s=sanitize(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+if(window.claude?.hot?.data)s=sanitize({...s,...window.claude.hot.data});
+window.claude?.hot?.snapshot?.(()=>s);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+setInterval(save,2000);addEventListener('pagehide',save);
+
+const NAMES=['Senses','Agility','Memory','Foresight'];
+const gene=i=>Math.max(0,s.genes[i]+.08*s.learn); // the effective gene: base + what this life has learned (Pass A settlement, SPEC-2026-12-31)
+const brain=a=>a?a.reduce((x,y)=>x+y,0)/4:(gene(0)+gene(1)+gene(2)+gene(3))/4; // no-arg: the living animal, from its effective genes. An explicit array (an egg, a codex record) averages as written — those arrays are true genes.
+
+const TITLES=[
+  [0.12,'Clueless'],[0.24,'Dim'],[0.36,'Curious'],[0.48,'Sharp'],
+  [0.62,'Clever'],[0.78,'GENIUS'],[0.98,'Luminous'],[1.22,'Astral'],
+  [1.50,'Apex'],[1.85,'Abyssal'],[2.25,'Sovereign'],[2.75,'Mythic'],
+  [3.40,'Celestial'],[4.20,'Singularity'],[5.20,'Transcendent']
+];
+const title=b=>{for(const[lim,n]of TITLES)if(b<lim)return n;return 'Eternal'};
+
+const hasDash=()=>gene(1)>=0.45;
+const hasSonar=()=>gene(0)>=0.45;
+const hasChrono=()=>gene(3)>=0.70;
+const hasMagnet=()=>gene(2)>=0.70;
+const hasMut=id=>Array.isArray(s.mutations)&&s.mutations.includes(id);
+const rollMutation=(parentMuts=[])=>{
+  // small chance of inheriting a parent mut, higher chance of new rare mut when learn/brain high
+  const pool=MUTATIONS.slice();
+  const chance=.12+Math.min(.35,s.learn*.08+brain()*.06);
+  if(Math.random()>chance)return parentMuts.slice(0,2);
+  const pick=()=>{
+    const total=pool.reduce((a,m)=>a+m.w,0);let r=Math.random()*total;
+    for(const m of pool){r-=m.w;if(r<=0)return m.id}
+    return pool[0].id;
+  };
+  const m=pick();
+  const next=[...new Set([...parentMuts,m])].slice(0,3);
+  return next;
+};
+
+const skin=q=>{
+  const p=q%1.6;
+  const hue=q<.45?36+q*60:q<.7?63+(q-.45)*548:q<1.3?200+(q-.7)*230:(200+p*210)%360;
+  return{hue,sat:Math.min(96,34+q*52)};
+};
+
+function clutch(){
+  const focus=[0,1,2,3].sort(()=>Math.random()-.5).slice(0,3);
+  const eggs=focus.map(f=>s.genes.map((v,i)=>Math.max(0,gene(i)+.07+rnd(-.02,.04)+(i===f?.08:-.008)))); // eggs inherit the effective genes — this life's learning is already inside gene(i)
+  return{eggs,focus};
+}
+
+function layEggs(){
+  if(s.eggs)return;
+  const c=clutch();
+  s.eggs=c.eggs;s.focus=c.focus;
+  $('eggs').querySelector('h2').textContent='The pond is drying…';
+  food=[];showEggs();save();
+}
+
+function showEggs(){
+  $('eggs').hidden=!s.eggs;
+  if(!s.eggs)return;
+  $('clutch').replaceChildren(...s.eggs.map((g2,n)=>{
+    const d=g2.map((v,i)=>v-gene(i)),f=s.focus?.[n]??d.indexOf(Math.max(...d)),b=document.createElement('button'),h=skin(brain(g2)).hue;
+    const chance=Math.round((.12+Math.min(.35,s.learn*.08+brain()*.06))*100);
+    b.innerHTML=`<i style="background:radial-gradient(circle at 35% 30%,#fff,hsl(${h} 85% 58%) 45%,hsl(${h} 70% 22%));box-shadow:0 0 ${Math.min(32,brain(g2)*24)}px hsl(${h} 90% 60%)"></i><span>${NAMES[f]} egg<small>${title(brain(g2))} · ${NAMES[f]} +${Math.round(d[f]*100)}% · ~${chance}% mut</small></span>`;
+    b.onclick=()=>hatch(g2,s.mutations||[]);return b;
+  }));
+}
+
+function clearTransients(){
+  food=[];bubs=[];shells=[];trail=[];sparks=[];ripples=[];puffs=[];sonarRings=[];echoes=[];detritus=[];
+  o2=100;murk=0;currentPhase=0;lastTier=-1;
+  danger=null;nextDanger=rnd(40,70);nextSeason=rnd(70,120); // neither danger nor season carries across a generation
+}
+
+function updateCodex(prev){
+  if(!prev || !Array.isArray(prev.genes)) return;
+  const t = title(brain(prev.genes));
+  const cx = s.codex;
+  if(prev.len > cx.peakLen) cx.peakLen = Math.round(prev.len);
+  const rank = n => { const i = TITLES.findIndex(([,name]) => name === n); return i < 0 ? 99 : i; };
+  if(rank(t) > rank(cx.peakTier) || cx.peakTier === 'Clueless') cx.peakTier = t;
+  cx.totalMolts += (prev.molts || 0);
+  // Pass F, as the paper requires: EVERY generation, recorded whole —
+  // tier, stage, how it ended, the genes it lived with, the abilities
+  // it carried, and the state of the pond it lived in.
+  cx.ancestors.unshift({
+    gen: prev.gen,
+    tier: t,
+    muts: (prev.mutations || []).slice(0, 2),
+    len: Math.round(prev.len),
+    cause: prev.cause || 'The pond dried',
+    stage: prev.stage || '',
+    genes: (prev.genes || []).map(g2 => Math.round(g2 * 100)),
+    events: (prev.events || []).slice(0, 6),
+    seasons: prev.seasons || 0,
+    abilities: ['Sonar','Dash','Magnet','Chrono'].filter((_, i) => (prev.genes || [])[i] >= [0.45, 0.45, 0.70, 0.70][i]),
+    env: prev.env || null
+  });
+  // every generation, individually — no truncation (the paper's words)
+}
+function hatch(genes, inheritedMuts=[]){
+  const prevGen=s.gen;
+  const prev={
+    gen:s.gen, genes:[0,1,2,3].map(i=>gene(i)), len:s.len, molts:s.molts, // the codex records the genes the ancestor actually lived with
+    mutations:(s.mutations||[]).slice(), learn:s.learn,
+    cause:s.deathCause||'The pond dried', stage:tankTier().name, events:(s.events||[]).slice(), seasons:s.seasons||0,
+    env:{veg:Math.round(s.pond.veg.reduce((a2,v2)=>a2+v2,0)/s.pond.veg.length*100)/100, grass:Math.round(s.pond.grass*100)/100, det:Math.round(s.pond.det*100)/100, gens:s.pond.gens}
+  };
+  const parentMuts = inheritedMuts.length ? inheritedMuts : (s.mutations||[]);
+  const newMuts=rollMutation(parentMuts);
+  const nextGen = prevGen + 1;
+  const keepCodex = s.codex;
+  const keepSpot = s.spot;
+  const keepPond = s.pond;
+  const keepMode = s.mode;
+  s = Object.assign(fresh(), {
+    gen: nextGen,
+    genes: genes.slice(),
+    spot: keepSpot,
+    pond: keepPond,
+    len: Math.min(20 + 6 * Math.min(4, brain(genes)), lenCap(0)), // starts small (Ben's ruling)
+    mutations: newMuts,
+    codex: keepCodex,
+    mode: keepMode, // the keeper's mode is a setting, not part of a life
+    eggs: null,
+    focus: null
+  });
+  // The pond outlives the animal (Pass B): it carries into the next life
+  // a generation older, its weeds grown, its grass spread a little further.
+  s.pond.gens++;
+  s.pond.veg=s.pond.veg.map(v=>Math.min(1,v+rnd(.04,.1)));
+  if(s.pond.grass>0)s.pond.grass=Math.min(1,s.pond.grass+.05);
+  // record the previous generation into the codex
+  updateCodex(prev);
+  s.codex.totalGen = Math.max(s.codex.totalGen, nextGen);
+  clearTransients();
+  body=null; vx=vy=av=0; wander=null; dazed=0; zone=3; dashCD=0; sonarCD=0; echoT=0;
+  showEggs();
+  save();
+  const mutTxt = newMuts.length ? ` · ${newMuts.join(', ')}` : '';
+  say(`Gen ${s.gen} (${title(brain(genes))})${mutTxt} hatches!`);
+}
+
+let av=0,mood='cruise',moodT=3,effort=34,face=0,zone=0,dazed=0,trail=[],
+food=[],bubs=[],shells=[],sparks=[],ripples=[],puffs=[],sonarRings=[],echoes=[],
+t=0,last=performance.now(),nextBub=2,msgT=0,rest=0,head=0,swim=0,wander=null,px,py,roll=0,spin=0,nextSpin=4,pitch=1,vz=0,vx=0,vy=0,body=null,
+dashCD=0,sonarCD=0,echoT=0,
+surf=Array(49).fill(0),sv=Array(49).fill(0),bends=[[0,0],[0,0],[0,0],[0,0],[0,0]];
+const motes=Array.from({length:45},()=>({x:Math.random(),y:Math.random(),r:rnd(.5,1.8),v:rnd(.004,.015)}));
+const say=m=>{$('toast').textContent=m;$('toast').style.opacity=1;msgT=2.5};
+const depth=z=>.55+z*.8;
+const addFood=(x,y)=>{if(food.length<12)food.push({x,y,vx:rnd(-6,6),vy:0,p:rnd(0,6),z:rnd(.15,.9),air:y<0})};
+const addBub=(x,y)=>{if(bubs.length<10)bubs.push({x:x??rnd(.1,.9),y:y??.9,r:rnd(5,11),vx:0,vy:0,p:rnd(0,6),z:rnd(.1,.95)})};
+
+function triggerPulse(){
+  const cost=hasMut('Deep-Pulse')?28:40;
+  if(s.eggs||s.charge<cost||!W)return;
+  s.charge=Math.max(0,s.charge-cost);
+  const bx=s.x*W,by=s.y*H;
+  sonarRings.push({x:s.x,y:s.y,r:10,max:Math.max(W,H)*.65,a:1,hue:skin(brain()).hue});
+  // pull food & launch triops forward
+  for(const f of food){
+    const dx=bx-f.x*W,dy=by-f.y*H,d=Math.hypot(dx,dy)||1;
+    if(d<Math.max(W,H)*.6){f.vx+=dx/d*120;f.vy+=dy/d*120;f.z+=(s.z-f.z)*.35;}
+  }
+  const boost=180+Math.min(350,gene(1)*60);
+  vx+=Math.cos(head)*boost;vy+=Math.sin(head)*boost;
+  dazed=0;
+  // Protect (Pass E): a pulse during a predator's warning drives it off
+  if(typeof danger!=='undefined'&&danger&&danger.phase==='warn'&&danger.kind!=='drywind'){danger=null;say('The pulse scares it off!')}
+  else say('Bio-Pulse!');
+}
+
+const applyHabitat=()=>{ // Pass E: the keeper tends the pond itself
+  if(s.eggs||s.charge<25)return false;
+  s.charge-=25;
+  if(s.pond.grass<1){s.pond.grass=Math.min(1,s.pond.grass+.34);say('You plant eelgrass in the shallows')}
+  else{s.pond.veg=s.pond.veg.map(v=>Math.min(1,v+.08));say('You tend the weeds — the pond grows lusher')}
+  save();return true;
+};
+const applyWater=()=>{ // Pass E: fresh water — oxygen up, murk down, the drying pushed back
+  if(s.eggs||s.charge<20)return false;
+  s.charge-=20;o2=Math.min(100,o2+30);murk=Math.max(0,murk-.3);s.age=Math.max(0,s.age-.03);
+  if(typeof danger!=='undefined'&&danger&&danger.kind==='drywind'){danger=null;say('Fresh water breaks the dry wind')}
+  else say('Fresh water flows in');
+  save();return true;
+};
+$('hab').onclick=applyHabitat;
+$('wat').onclick=applyWater;
+
+$('skip').onclick=()=>{
+  const c = s.eggs ? {eggs: s.eggs} : clutch();
+  if(!c.eggs || !c.eggs.length) return;
+  const pick = c.eggs.slice().sort((a,b)=>brain(b)-brain(a))[0];
+  hatch(pick, s.mutations || []);
+};
+$('food').onclick=()=>{const x=rnd(.2,.8);for(let i=0;i<3;i++)addFood(x+rnd(-.07,.07),rnd(-.06,-.01))};
+$('bub').onclick=()=>{const x=rnd(.2,.8);for(let i=0;i<3;i++)addBub(x+rnd(-.1,.1),rnd(.85,.93))};
+$('pulse').onclick=triggerPulse;
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();triggerPulse()}});
+
+let armed;
+$('new').onclick=()=>{
+  if(!armed){$('nl').textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;$('nl').textContent='New egg'},3000);return}
+  clearTimeout(armed);armed=0;$('nl').textContent='New egg';
+  // preserve codex across full resets so dynasty memory survives
+  const keep = s.codex || {peakLen:30,peakTier:'Clueless',totalMolts:0,totalGen:1,ancestors:[]};
+  s = fresh();
+  s.codex = keep;
+  clearTransients();
+  body=null; vx=vy=av=0; dashCD=0; sonarCD=0; wander=null; dazed=0;
+  showEggs();
+  save();
+  say('A new egg hatches!');
+};
+$('lineBtn').onclick=()=>{
+  const cx=s.codex;
+  $('pkLen').textContent=Math.round(cx.peakLen)+' mm';
+  $('pkTier').textContent=cx.peakTier;
+  $('totMolts').textContent=cx.totalMolts;
+  $('totGen').textContent=cx.totalGen;
+  $('ancList').innerHTML=cx.ancestors.length
+    ?cx.ancestors.map(a=>`<div>Gen ${a.gen} · ${a.tier} · ${a.len}mm${a.stage?' · '+a.stage:''} · ${a.cause||'The pond dried'}${a.abilities&&a.abilities.length?' · '+a.abilities.join(' '):''}${a.events&&a.events.length?' · '+a.events[0]:''}${a.muts.length?' · '+a.muts.join(', '):''}</div>`).join('')
+    :'<div style="opacity:.6">No generations recorded yet.</div>';
+  $('lineage').hidden=false;
+};
+$('closeLin').onclick=()=>$('lineage').hidden=true;
+$('mode').onclick=()=>{s.mode=s.mode==='auto'?'man':'auto';$('md').textContent=s.mode==='auto'?'Auto':'Manual';$('autoBadge').hidden=s.mode!=='auto';say(s.mode==='auto'?'Automatic — the tank tends itself':'Manual — the bench is yours');save()};
+const goFull=()=>{try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else goFull()};
+let idleT=0;
+const wakeChrome=()=>{document.body.classList.remove('chrome');idleT=0};
+addEventListener('pointerdown',wakeChrome);
+addEventListener('keydown',wakeChrome);
+addEventListener('pointermove',()=>{if(document.body.classList.contains('chrome'))wakeChrome();else idleT=0});
+c.onpointerdown=e=>{
+  if(!document.fullscreenElement&&matchMedia('(orientation:landscape) and (min-width:760px)').matches)goFull(); // first landscape tap on the tank goes fullscreen
+  const r=c.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width,.07,.93),y=clamp((e.clientY-r.top)/r.height,.08,.88);
+  addFood(x,y);ripples.push({x,y,a:1});s.spot={x,y};if(brain()>.6)dazed=0;
+};
+
+const seeded=n=>()=>(n=n*16807%2147483647)/2147483647;
+function scenery(){
+  const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;
+  if(!W||!H)return;
+  c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+  bg=document.createElement('canvas');bg.width=W*d;bg.height=H*d;const b=bg.getContext('2d');b.scale(d,d);const r=seeded(91);
+  const w=b.createLinearGradient(0,0,0,H);w.addColorStop(0,'#8fb8a8');w.addColorStop(.18,'#4f8480');w.addColorStop(.6,'#1f4a4c');w.addColorStop(1,'#0e2a2a');b.fillStyle=w;b.fillRect(0,0,W,H);
+  b.filter='blur(7px)';
+  for(let i=0;i<34;i++){const x=r()*W,h=60+r()*H*.45;b.strokeStyle=`hsla(${95+r()*60},35%,${12+r()*16}%,.55)`;b.lineWidth=3+r()*9;b.beginPath();b.moveTo(x,H);b.quadraticCurveTo(x+r()*60-30,H-h*.6,x+r()*80-40,H-h);b.stroke()}
+  for(let i=0;i<22;i++){b.fillStyle=`hsla(${70+r()*80},30%,${18+r()*18}%,.4)`;b.beginPath();b.ellipse(r()*W,H-20-r()*70,10+r()*30,8+r()*22,r()*3,0,TAU);b.fill()}
+  b.filter='none';
+  const sand=b.createLinearGradient(0,H-46,0,H);sand.addColorStop(0,'#8c7a58');sand.addColorStop(1,'#3d3322');b.fillStyle=sand;
+  b.beginPath();b.moveTo(0,H);for(let x=0;x<=W+10;x+=10)b.lineTo(x,H-34-Math.sin(x/53)*7-Math.sin(x/19)*2);b.lineTo(W,H);b.fill();
+  const grains=Math.min(3500,Math.floor(W*10));
+  for(let i=0;i<grains;i++){const x=r()*W,top=H-34-Math.sin(x/53)*7,y=top+r()*(H-top),k=(y-top)/40;b.fillStyle=`hsl(${28+r()*22} ${18+r()*30}% ${22+r()*48-k*14}%)`;b.beginPath();b.arc(x,y,.4+r()*r()*1.7,0,TAU);b.fill()}
+  b.lineCap='round';
+  for(const[wd,col]of[[17,'#241a12'],[12,'#453222'],[5,'#62492f']]){b.strokeStyle=col;b.lineWidth=wd;b.beginPath();b.moveTo(W*.56,H-22-(17-wd)*.3);b.bezierCurveTo(W*.68,H-50,W*.74,H-38,W*.98,H-92);b.stroke();b.lineWidth=wd*.45;b.beginPath();b.moveTo(W*.74,H-49);b.quadraticCurveTo(W*.73,H-78,W*.79,H-96);b.stroke()}
+  b.lineWidth=.7;for(let i=0;i<60;i++){const k=r(),x=W*(.57+k*.4),y=H-24-k*k*68+r()*9-9;b.strokeStyle=r()<.5?'#160f0a88':'#9a7a5066';b.beginPath();b.moveTo(x,y);b.lineTo(x+4+r()*9,y-1-r()*5);b.stroke()}
+  for(let i=0;i<46;i++){const x=r()*W,rx=3+r()*r()*17,ry=rx*(.5+r()*.25),y=H-6-r()*24,h=20+r()*30,sat=6+r()*22,l=24+r()*30;
+    b.fillStyle='#0005';b.beginPath();b.ellipse(x+2,y+ry*.6,rx*1.1,ry*.6,0,0,TAU);b.fill();
+    const p=b.createRadialGradient(x-rx*.4,y-ry*.6,1,x,y,rx*1.15);p.addColorStop(0,`hsl(${h} ${sat}% ${l+24}%)`);p.addColorStop(.55,`hsl(${h} ${sat}% ${l}%)`);p.addColorStop(1,`hsl(${h} ${sat}% ${l*.35}%)`);
+    b.fillStyle=p;b.beginPath();b.ellipse(x,y,rx,ry,r()*.5-.25,0,TAU);b.fill();
+    for(let j=0;j<rx*3;j++){b.fillStyle=r()<.5?'#0004':'#fff3';b.fillRect(x+(r()-.5)*rx*1.4,y+(r()-.5)*ry*1.3,1,1)}}
+}
+let rTimer;
+new ResizeObserver(()=>{clearTimeout(rTimer);rTimer=setTimeout(scenery,90)}).observe($('tank'));
+scenery();
+
+function weed(x,h,hue,n,wd,bend){
+  const pts=[];for(let i=0;i<=16;i++){const k=i/16;pts.push([x+Math.sin(k*3+t*.8+n)*7*k+bend*k*k,H-18-k*h])}
+  g.strokeStyle=`hsl(${hue} 34% 22%)`;g.lineWidth=wd*.45;g.beginPath();pts.forEach(p=>g.lineTo(p[0],p[1]));g.stroke();
+  for(let i=1;i<=16;i++){const k=i/16,[bx,by]=pts[i];for(const d of[-1,1]){
+    const L=wd*3*(1-k*.55)*(.8+((i*7+n*3+d)%5)/10),a=(d>0?0:Math.PI)-d*(.55+k*.5)+Math.sin(t*1.3+i*.7+n+d)*.1,ex=bx+Math.cos(a)*L,ey=by+Math.sin(a)*L,nx=-Math.sin(a)*L*.17,ny=Math.cos(a)*L*.17;
+    const f=g.createLinearGradient(bx,by,ex,ey);f.addColorStop(0,`hsl(${hue} 40% ${16+k*14}%)`);f.addColorStop(1,`hsla(${hue-14} 52% ${30+k*24}% / .85)`);g.fillStyle=f;
+    g.beginPath();g.moveTo(bx,by);g.quadraticCurveTo((bx+ex)/2+nx,(by+ey)/2+ny,ex,ey);g.quadraticCurveTo((bx+ex)/2-nx,(by+ey)/2-ny,bx,by);g.fill();
+    g.strokeStyle='#e4ffc033';g.lineWidth=.6;g.beginPath();g.moveTo(bx,by);g.lineTo(ex,ey);g.stroke()}}
+}
+// Alex's eelgrass — written for Ben's style test (passed 2026-12-31) in the
+// game's own drawing language, from the weed() template above.
+function eelgrass(x, baseY, height, hue, phase) {
+  g.save();
+  g.lineCap = 'round';
+  const sway = Math.sin(t * 1.1 + phase) * 5;
+  const blades = 7;
+  g.fillStyle = `hsla(${hue}, 30%, 12%, .45)`;
+  g.beginPath();
+  g.ellipse(x, baseY, height * .22, 3, 0, 0, TAU);
+  g.fill();
+  for (let i = 0; i < blades; i++) {
+    const spread = (i / (blades - 1) - .5) * 1.65;
+    const lean = spread * height * .48;
+    const h = height * (.55 + .4 * Math.sin(i * 2.1 + phase));
+    const tipX = x + lean + sway * (h / height);
+    const tipY = baseY - h;
+    const cx = x + lean * .25 + sway * .35;
+    const cy = baseY - h * .55;
+    const width = 3.5 + (1 - Math.abs(spread)) * 2.5;
+    const grad = g.createLinearGradient(x, baseY, tipX, tipY);
+    grad.addColorStop(0, `hsl(${hue} 38% 17%)`);
+    grad.addColorStop(.55, `hsl(${hue} 42% 29%)`);
+    grad.addColorStop(1, `hsl(${hue - 10} 48% 48%)`);
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(x, baseY);
+    g.quadraticCurveTo(cx - width, cy, tipX, tipY);
+    g.quadraticCurveTo(cx + width * .65, cy + h * .18, x + 1, baseY);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = '#e4ffc033';
+    g.lineWidth = .7;
+    g.beginPath();
+    g.moveTo(x, baseY - 2);
+    g.quadraticCurveTo(cx, cy, tipX, tipY + 3);
+    g.stroke();
+  }
+  g.restore();
+}
+function follow(pts,x,y,dir,seg,max){
+  pts[0]={x,y};let prev=dir;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],p=pts[i];let q=Math.atan2(p.y-a.y,p.x-a.x);
+    q=prev+clamp(Math.atan2(Math.sin(q-prev),Math.cos(q-prev)),-max,max);
+    pts[i]={x:a.x+Math.cos(q)*seg,y:a.y+Math.sin(q)*seg};prev=q}
+}
+function rig(x,y,ang,len){
+  const reach=5*len/55*(.7+Math.min(1.6,brain()*.75));
+  const u=len/55,back=ang+Math.PI,line=(n,x,y,d,seg)=>Array.from({length:n},(_,i)=>({x:x+Math.cos(d)*i*seg,y:y+Math.sin(d)*i*seg}));
+  if(!body)body={tail:line(12,x,y,back,3.15*u),whips:[-1,1].map(k=>line(9,x,y,back+k*.2,reach))}; // tail a tiny bit longer (Ben's rider); the tassels (whips) untouched
+  follow(body.tail,x-Math.cos(ang)*3*u,y-Math.sin(ang)*3*u,back,3.15*u,.085); // a bit more drag in the tail's follow-through
+  const end=body.tail[11],prior=body.tail[10],d=Math.atan2(end.y-prior.y,end.x-prior.x);
+  body.whips.forEach((w,i)=>{const k=i?1:-1;follow(w,end.x,end.y,d+k*(.32+Math.sin(t*2.2+i)*.08),reach,.09)});
+}
+
+const SHELL='M27 0C27-12 17-21 3-21.5C-10-22-20-17-23-10C-18-11-13-9-11-5Q-9-2-9 0Q-9 2-11 5C-13 9-18 11-23 10C-20 17-10 22 3 21.5C17 21 27 12 27 0Z';
+const hides={};
+function hide(q){
+  const key=Math.round((q%3.2)*20);if(hides[key])return hides[key];
+  const{hue,sat}=skin(key/20),cv=document.createElement('canvas');cv.width=520;cv.height=460;const b=cv.getContext('2d');b.scale(10,10);b.translate(24,23);
+  const P=new Path2D(SHELL),r=seeded(1234+key*13),col=(l,a=1,h=0)=>`hsla(${(hue+h)%360},${sat}%,${l}%,${a})`;b.clip(P);
+  const f=b.createRadialGradient(5,0,2,2,0,27);f.addColorStop(0,col(48,.97));f.addColorStop(.55,col(34,.95));f.addColorStop(.85,col(27,.82,8));f.addColorStop(1,col(52,.5,8));b.fillStyle=f;b.fill(P);
+  if(key>13){const n=b.createRadialGradient(4,0,0,4,0,21);n.addColorStop(0,col(72,.75,-25));n.addColorStop(1,col(60,0,40));b.fillStyle=n;b.fill(P)}
+  b.filter='blur(5px)';for(let i=0;i<90;i++){b.fillStyle=r()<.55?col(14,.34,-8):col(66,.2,10);b.beginPath();b.ellipse(r()*50-23,r()*44-22,.5+r()*3,.4+r()*2,r()*3,0,TAU);b.fill()}b.filter='none';
+  for(let i=0;i<1500;i++){const v=r();b.fillStyle=v<.6?col(10,.3):col(82,.22);b.beginPath();b.arc(r()*52-24,r()*46-23,.05+r()*r()*.34,0,TAU);b.fill()}
+  b.filter='blur(6px)';b.strokeStyle=col(12,.55,-20);b.lineWidth=3;b.beginPath();b.moveTo(13,0);b.quadraticCurveTo(2,1.4,-11,0);b.stroke();b.filter='none';
+  b.lineWidth=.16;for(let i=0;i<9;i++){const R=7+i*2.4;b.strokeStyle=i%2?col(78,.24):col(10,.28);b.beginPath();b.ellipse(12,0,R*1.3,R,0,1.75,4.53);b.stroke()}
+  for(const k of[-1,1])for(let i=0;i<11;i++){let x=9-r()*3,y=k*3;b.strokeStyle=col(70,.2,12);b.lineWidth=.22;b.beginPath();b.moveTo(x,y);for(let j=0;j<6;j++){x-=r()*4-.7;y+=k*(1+r()*2.6);b.lineTo(x,y)}b.stroke()}
+  b.lineCap='round';for(const[w,c2]of[[1.3,col(12,.5)],[.45,col(74,.6)]]){b.strokeStyle=c2;b.lineWidth=w;b.beginPath();b.moveTo(10,-14);b.quadraticCurveTo(5,-6,7,0);b.quadraticCurveTo(5,6,10,14);b.moveTo(7,0);b.lineTo(-10,0);b.stroke()}
+  const e=b.createRadialGradient(2,0,10,2,0,27);e.addColorStop(.6,'#0000');e.addColorStop(1,'#0008');b.fillStyle=e;b.fill(P);
+  return hides[key]=cv;
+}
+
+function triops(o,alpha,ph,ghost){
+  const{x,y,len,ang,tail,whips,roll=0,pitch=1}=o,u=len/55,c3=Math.cos(roll),belly=c3<0,ac=Math.abs(c3),flat=Math.max(.34,ac),under=clamp(.5-c3*1.6,0,1),lean=Math.sin(roll),side=lean<0?-1:1,q0=o.b??.05;
+  const{hue,sat}=skin(q0),col=(l,a=1,h=0)=>`hsla(${(hue+h)%360},${sat}%,${l}%,${a})`,glow=Math.min(2.6,Math.max(0,q0-.55)*2.2);
+  g.save();g.globalAlpha=alpha*(ghost?1.6:1);g.lineCap=g.lineJoin='round';
+  const wob=(p,i)=>{const q=p[i-1]||p[i],a=Math.atan2(p[i].y-q.y,p[i].x-q.x),m=Math.sin(ph-i*.5)*i*.16*u;return{x:p[i].x-Math.sin(a)*m,y:p[i].y+Math.cos(a)*m,a}};
+  if(glow&&!ghost){const R=len*(.85+Math.sin(t*3)*.06+Math.min(.4,q0*.08)),hx=x,hy=y,h2=g.createRadialGradient(hx,hy,0,hx,hy,R);h2.addColorStop(0,col(70,.45*Math.min(1,glow),25));h2.addColorStop(.5,col(60,.2*Math.min(1,glow),50));h2.addColorStop(1,col(60,0,50));g.save();g.globalCompositeOperation='lighter';g.fillStyle=h2;g.beginPath();g.arc(hx,hy,R,0,TAU);g.fill();g.restore()}
+  for(const w of whips)for(let i=1;i<w.length;i++){const a=wob(w,i-1||1),b=wob(w,i),k=1-i/w.length;
+    g.strokeStyle=col(30+Math.min(40,glow*22),.95,6);g.lineWidth=u*(.4+2.1*k);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+    g.strokeStyle=col(70,.6);g.lineWidth=u*.45*k+.2;g.stroke();
+    g.lineWidth=u*.25;g.beginPath();g.moveTo(b.x,b.y);g.lineTo(b.x-Math.sin(b.a-.9)*u*2.2,b.y+Math.cos(b.a-.9)*u*2.2);g.moveTo(b.x,b.y);g.lineTo(b.x+Math.sin(b.a+.9)*u*2.2,b.y-Math.cos(b.a+.9)*u*2.2);g.stroke()}
+  for(let i=tail.length-1;i>0;i--){const p=wob(tail,i),q=(2.75+(11-i)*.85)*u*Math.max(.55,flat); // and a bit fatter
+    g.save();g.translate(p.x,p.y);g.rotate(p.a);
+    const f=g.createLinearGradient(0,-q,0,q);f.addColorStop(0,col(14));f.addColorStop(.36,col(48));f.addColorStop(.5,col(60));f.addColorStop(.7,col(36));f.addColorStop(1,col(12));
+    g.fillStyle=f;g.beginPath();g.ellipse(0,0,2.5*u,q,0,0,TAU);g.fill();
+    g.strokeStyle=col(10,.65);g.lineWidth=.45*u;g.beginPath();g.ellipse(.5*u,0,2.1*u,q*.96,0,-1.45,1.45);g.stroke();
+    g.strokeStyle=col(62,.85);g.lineWidth=.35*u;g.beginPath();for(const k of[-1,-.6,.6,1]){const sx=Math.sqrt(1-k*k*.8)*2*u;g.moveTo(sx,k*q*.92);g.lineTo(sx+2.3*u,k*(q+1.3*u))}g.stroke();
+    g.restore()}
+  g.translate(x,y);g.rotate(ang);g.scale(u*pitch,u);
+  g.save();g.scale(1,.5+.5*ac);
+  for(const k of[-1,1])for(let i=10;i>=0;i--){const lx=12-i*2.9,m=Math.sin(ph*1.9-i*.7),L=15-Math.abs(i-3)*.9+under,ex=lx-7+m*3.4,ey=k*(10+L);
+    g.fillStyle=`hsla(${q0<.55?12:(hue+40)%360},62%,58%,${.36+.24*under})`;g.strokeStyle=col(72,.7);g.lineWidth=.45;
+    g.beginPath();g.moveTo(lx,k*7);g.quadraticCurveTo(lx+1,k*(10+L*.7),ex,ey);g.quadraticCurveTo(lx-6+m,k*(10+L*.45),lx-3,k*7);g.fill();g.stroke();
+    g.strokeStyle=col(80,.45);g.lineWidth=.22;g.beginPath();for(let h=0;h<4;h++){const v=h/4,hx=ex-v*2.4,hy=ey-k*v*4;g.moveTo(hx,hy);g.lineTo(hx-2.4-m,hy+k*1.6)}g.stroke()}
+  g.strokeStyle=col(52,.9,5);for(const k of[-1,1]){g.lineWidth=.8;g.beginPath();g.moveTo(17,k*11);g.quadraticCurveTo(31,k*20,22+Math.sin(ph*.5+k)*4,k*32);g.moveTo(23,k*7);g.quadraticCurveTo(31,k*9,34+Math.sin(ph*.7+k)*2,k*16);g.stroke();g.lineWidth=.4;g.beginPath();g.moveTo(25,k*15);g.quadraticCurveTo(34,k*19,35,k*25);g.stroke()}
+  g.restore();
+  const half=[[27,0],[26,7],[22,13],[12,19],[3,21.5],[-10,20],[-18,16],[-23,10],[-24.5,4]],body3=new Path2D();
+  half.forEach(([hx,w])=>body3.lineTo(hx,side*Math.hypot(w*c3,w*.5*lean)));
+  [...half].reverse().forEach(([hx,w])=>body3.lineTo(hx,-side*w*ac));body3.closePath();
+  if(!ghost){g.shadowColor=glow?col(62,1,q0>.84?55:0):'#0008';g.shadowBlur=glow?Math.min(40,glow*20)+Math.sin(t*3)*4:8;g.shadowOffsetY=glow?0:5}
+  const flank=g.createLinearGradient(0,-side*21*ac,0,side*Math.hypot(21*c3,11*lean)+.1);flank.addColorStop(0,col(20));flank.addColorStop(.6,col(38));flank.addColorStop(1,col(17));
+  g.fillStyle=flank;g.fill(body3);g.shadowBlur=g.shadowOffsetY=0;
+  g.strokeStyle=col(62,.5);g.lineWidth=.6;g.stroke(body3);
+  const prof=clamp((Math.abs(lean)-.8)*5,0,1);
+  if(prof&&!ghost){g.save();g.globalAlpha=alpha*prof;g.fillStyle='#0d0a06';g.beginPath();g.ellipse(17,side*5.5,3.2,2,0,0,TAU);g.fill();g.fillStyle='#fff9';g.beginPath();g.arc(18,side*5,.6,0,TAU);g.fill();g.restore()}
+  if(!belly)g.translate(0,side*Math.abs(lean)*5);
+  g.scale(1,Math.max(.001,ac));
+  const shell=new Path2D(SHELL);
+  if(belly){g.fillStyle=col(30);g.fill(shell);g.save();g.clip(shell);
+    for(let i=0;i<10;i++){const bx=12-i*2.6,w=14-Math.abs(i-3),m=Math.sin(ph*1.9-i*.7)*2.6;for(const k of[-1,1]){g.fillStyle=`hsla(${q0<.55?10:(hue+40)%360},55%,${48+i%2*9}%,.85)`;g.strokeStyle=col(14,.8);g.lineWidth=.4;g.beginPath();g.moveTo(bx,k*2);g.quadraticCurveTo(bx+2,k*w*.7,bx-3+m,k*w);g.quadraticCurveTo(bx-4,k*w*.4,bx-2,k*2);g.fill();g.stroke()}}
+    g.strokeStyle=col(62);g.lineWidth=1.6;g.beginPath();g.moveTo(16,0);g.lineTo(-10,0);g.stroke();g.fillStyle=col(22);g.beginPath();g.ellipse(16,0,3.5,5,0,0,TAU);g.fill();g.restore()}
+  else{g.drawImage(hide(q0),-24,-23,52,46);
+    g.save();g.clip(shell);
+    const lx=8*Math.sin(-ang-.35+Math.PI/2)*.2+10*Math.cos(-Math.PI/2-.35-ang),ly=11*Math.sin(-Math.PI/2-.35-ang)+lean*6;
+    const sp=g.createRadialGradient(lx,ly,0,lx,ly,13);sp.addColorStop(0,'#fffc');sp.addColorStop(.18,'#fff6');sp.addColorStop(1,'#fff0');g.globalCompositeOperation='screen';g.fillStyle=sp;g.fillRect(-26,-25,56,50);
+    if(q0>.3){g.strokeStyle=col(66,Math.min(.85,q0*.9),q0>.7?95:25);g.lineWidth=.55;if(q0>.7){g.shadowColor=col(70,1,95);g.shadowBlur=9}
+      for(let i=0;i<3+(q0>.6?3:0)+(q0>1.2?2:0);i++){const bx=6-i*4.2;g.beginPath();for(const k of[-1,1]){g.moveTo(bx-7,k*18);g.bezierCurveTo(bx-1,k*15,bx+3,k*8,bx,k*2)}g.stroke()}}
+    g.restore()}
+  g.strokeStyle=col(70,.55);g.lineWidth=.6;g.stroke(shell);
+  const spike=1.2+Math.min(10,Math.max(0,q0-.65)*14);g.fillStyle=col(48+Math.min(28,glow*10),.95,q0>.7?60:0);
+  for(const k of[-1,1])for(let i=0;i<9;i++){const v=i/8,ax=-22+v*19,ay=k*(10.4+Math.sin(v*1.45)*10.8);g.beginPath();g.moveTo(ax+1,ay);g.lineTo(ax-spike,ay+k*spike*.5);g.lineTo(ax-.6,ay-k*.6);g.fill()}
+  if(!belly){
+    for(const k of[-1,1]){g.save();g.translate(17,k*4.3);g.rotate(k*.55);
+      g.fillStyle=col(58,.9);g.beginPath();g.ellipse(0,0,4.5,3.1,0,0,TAU);g.fill();
+      const e=g.createRadialGradient(.8,-.6,.3,0,0,3.6);e.addColorStop(0,'#47402f');e.addColorStop(.5,'#110e09');e.addColorStop(1,'#000');g.fillStyle=e;g.beginPath();g.ellipse(.3,0,3.4,2.2,0,0,TAU);g.fill();
+      g.fillStyle='#ffffffb0';g.beginPath();g.ellipse(1.5,-.8,.75,.45,-.4,0,TAU);g.fill();g.restore()}
+    if(q0>.84&&!ghost){g.shadowColor='#ffc23a';g.shadowBlur=14}
+    g.fillStyle=q0>.84?'#ffd66a':'#171208';g.beginPath();g.ellipse(12,0,1.5,1.1,0,0,TAU);g.fill();g.shadowBlur=0;g.strokeStyle=col(70,.6);g.lineWidth=.4;g.stroke()}
+  g.restore();
+}
+
+const molt=()=>s.meals%6;
+const stage=()=>s.len<28?'Hatchling':s.len<45?'Juvenile':s.len<70?'Adult':s.len<110?'Ancient one':s.len<160?'Leviathan':'Primeval';
+const stageIdx=()=>s.len<28?0:s.len<45?1:s.len<70?2:s.len<110?3:s.len<160?4:5;
+// Progressive tanks: each stage unlocks new hazards & features
+const TANK_TIERS=[
+  {name:'Nursery Pool', o2drain:.15, current:0, detritus:false, murk:0, features:[]},
+  {name:'Shallow Basin', o2drain:.25, current:.15, detritus:true, murk:.1, features:['drift']},
+  {name:'Open Pond', o2drain:.35, current:.35, detritus:true, murk:.2, features:['drift','eddy']},
+  {name:'Deep Reach', o2drain:.45, current:.5, detritus:true, murk:.3, features:['drift','eddy','thermocline']},
+  {name:'Abyssal Tank', o2drain:.55, current:.7, detritus:true, murk:.4, features:['drift','eddy','thermocline','pressure']},
+  {name:'Primordial Sea', o2drain:.65, current:.9, detritus:true, murk:.5, features:['drift','eddy','thermocline','pressure','rift']}
+];
+const tankTier=()=>TANK_TIERS[stageIdx()];
+const ecology=si=>({ // Pass C: what each stage adds to the one continuous tank — the stages are the animal's milestones, not new worlds
+  grass:si>=1,                 // eelgrass arrives with the Juvenile stage
+  tufts:si>=2,                 // low grass tufts spread through the Open Pond years
+  grassHue:si>=4?98:112,       // deeper, bluer grass in the abyssal stages
+  glowMotes:si>=3,             // pressure motes brighten in the deep water
+  rift:si>=5                   // the Primordial Sea opens a rift glow below
+});
+
+// --- Pass D: dangers, each keyed to the ability that answers it ---
+// Every danger warns first and leaves a real chance to respond (Ben's ruling).
+let danger=null,nextDanger=45,nextSeason=rnd(70,120),seasonDue=false,autoT=0; // predators and seasons keep separate clocks (Ben's ruling)
+const warnTime=kind=>kind==='shadow'?2.2+(hasSonar()?gene(0)*2.2:0):kind==='strike'?1.6+(hasDash()?gene(1)*1.4:0):0; // the paper's map: Sonar buys warning from the shadow; Dash buys warning from the strike
+const shadowHit=(moved,peak)=>moved>=25&&peak<280; // the shadow hunts movement: frozen still, or bolted clear, is safe
+const strikeHit=dist=>dist<46-(hasDash()?gene(1)*16:0); // the beak takes what is still where it aimed — a dash-gifted animal escapes from closer in
+const dryAgeMul=()=>danger&&danger.kind==='drywind'&&danger.phase==='on'?(hasChrono()?1.6:3):1; // Chrono blunts the season once it is actually blowing; the advance warning costs nothing
+const lenCap=age=>Math.round(26+149*Math.pow(clamp(age,0,1),2.2)); // Ben's ruling: it grows as big as it ever did — just slower; full size only near the end of life
+function startDanger(){
+  const si=stageIdx(),kinds=[];
+  if(si>=2)kinds.push('shadow');   // Adult and beyond
+  if(si>=3)kinds.push('strike');   // Ancient one and beyond
+  if(!kinds.length)return;
+  const kind=kinds[Math.floor(Math.random()*kinds.length)];
+  danger={kind,phase:'warn',t:warnTime(kind),moved:0,peak:0,x:s.x,y:s.y,sx:null};
+  if(kind==='strike'&&hasDash()){ // the paper's Dash: an evasive burst the moment the ripple forms
+    vx+=(s.x>=danger.x?1:-1)*(170+gene(1)*130); vy-=50;
+    say('Ripples above — Dash! It bolts sideways!');
+  }
+  else say(kind==='shadow'?'A shadow hunts over the water — Pulse scares it off!':'Ripples above — something is aiming. Move!');
+}
+function startSeason(){ // the dry wind, on the seasons' own clock: a warning first, the bite after
+  if(stageIdx()<1||danger)return;
+  danger={kind:'drywind',phase:'warn',t:4};
+  say('The air turns dry — a dry wind is coming…');
+}
+function die(cause){
+  if(s.eggs)return;
+  s.deathCause=cause;
+  layEggs();
+  $('eggs').querySelector('h2').textContent='Taken before the drying…';
+  say(cause);
+}
+let o2=100, murk=0, currentPhase=0, detritus=[], lastTier=-1;
+// The tank itself NEVER grows (Ben's correction, 2026-12-31; Alex's examination of v7).
+// The frame is fixed from the first stage to the last — what evolves is the world inside it.
+const worldScale=()=>1;
+const tankInset=()=>16;
+const col=x=>clamp(Math.round(x*48),0,48);
+const splash=(x,f)=>{const i=col(x);sv[i]+=f;if(i>0)sv[i-1]+=f/2;if(i<48)sv[i+1]+=f/2};
+
+function update(dt){
+  t+=dt;rest-=dt;dashCD-=dt;sonarCD-=dt;echoT-=dt;
+  if((msgT-=dt)<0)$('toast').style.opacity=0;
+  s.full=Math.max(0,s.full-dt*.6);
+  const chargeRate=4.5+(hasMut('Glass-Keel')?3.2:0);
+  s.charge=Math.min(100,s.charge+dt*chargeRate);
+  if((nextBub-=dt)<0){addBub();nextBub=rnd(3,7)}
+  for(let i=0;i<49;i++){const pull=(surf[Math.max(0,i-1)]+surf[Math.min(48,i+1)])/2-surf[i];sv[i]+=(pull*500-surf[i]*18-sv[i]*2.2)*dt}
+  for(let i=0;i<49;i++)surf[i]+=sv[i]*dt;
+
+  // --- Progressive tank systems ---
+  const tier=tankTier(), si=stageIdx();
+  if(si!==lastTier){
+    lastTier=si;
+    say(`${tier.name} — the pond deepens around it`);
+    if(s.events&&(si===3||si===5))s.events.push('Reached the '+tier.name);
+  }
+  // Oxygen & murk
+  const overfeed=Math.max(0,food.filter(f=>!f.air).length-4)*.8;
+  o2=clamp(o2-dt*(tier.o2drain+overfeed*.4)+(bubs.length*1.8),8,100);
+  murk=clamp(murk+dt*(overfeed*.15+tier.murk*.05)-(bubs.length*.12),0,1);
+  // The pond itself grows, slowly, while a life is lived in it (Pass B)
+  s.pond.veg=s.pond.veg.map(v=>Math.min(1,v+dt*.0006));
+  if(s.pond.grass>0)s.pond.grass=Math.min(1,s.pond.grass+dt*.001);
+  if(si>=1&&s.pond.grass<1)s.pond.grass=Math.min(1,s.pond.grass+dt*.004*(.5+s.pond.det)); // eelgrass colonises on its own once the stage allows it — settled detritus feeds it
+  const vegFloor=Math.min(.45,s.pond.gens*.02);
+  if(vegFloor>0)s.pond.veg=s.pond.veg.map(v=>Math.max(v,vegFloor)); // a pond many generations old starts each new life richer
+  s.pond.det=clamp(s.pond.det+(clamp(detritus.length/12,0,1)-s.pond.det)*dt*.1,0,1);
+  // Bubbles scrub water
+  if(bubs.length>2){o2=Math.min(100,o2+dt*2.5);murk=Math.max(0,murk-dt*.08)}
+  // Currents / eddies (stronger in later tanks, resisted by Agility & Foresight)
+  currentPhase+=dt*(.4+tier.current*.6);
+  const currentStr=tier.current*(.6+.4*Math.sin(currentPhase));
+  const resist=clamp(gene(1)*.55+gene(3)*.35,0,1); // Agility + Foresight
+  // Detritus from uneaten food
+  if(tier.detritus){
+    for(const f of food){
+      if(!f.air && f.y*H>H-40 && !f.det){
+        f.age=(f.age||0)+dt;
+        if(f.age>9){f.det=1;detritus.push({x:f.x,y:f.y,a:1,r:rnd(2,5)});f.dead=1}
+      }
+    }
+    food=food.filter(f=>!f.dead);
+    detritus.forEach(d=>d.a-=dt*.08);
+    detritus=detritus.filter(d=>d.a>0);
+    // Snail slowly cleans detritus when near bottom
+    if(detritus.length&&Math.random()<dt*.4){
+      const d=detritus[Math.floor(Math.random()*detritus.length)];
+      if(d){d.a-=.25;if(d.a<=0)say('Snail cleaned a bit')}
+    }
+  }
+
+  px=s.x*W;py=s.y*H;
+  let sc=depth(s.z);
+  const spd=Math.hypot(vx,vy);
+  const wake=(o,k)=>{const dx=o.x*W-px,dy=o.y*H-py,d=Math.hypot(dx,dy)||1,R=s.len*sc*.8+14;if(d<R){const p=(1-d/R)*spd*k*dt;o.vx+=dx/d*p+vx*p/90;o.vy+=dy/d*p+vy*p/90}};
+  for(const b of bubs){
+    const top=-(28+b.r*5);b.vy+=(top-b.vy)*1.6*dt;b.vx+=(Math.sin(t*5+b.p)*14-b.vx)*2*dt;wake(b,4);
+    b.x=clamp(b.x+b.vx*dt/W,.03,.97);b.y+=b.vy*dt/H;
+    if(b.y*H<16+b.r){b.dead=1;splash(b.x,-b.r*7);sparks.push({x:b.x,y:b.y,r:b.r,a:.7})}
+  }
+  for(let i=0;i<bubs.length;i++)for(let j=i+1;j<bubs.length;j++){const a=bubs[i],b=bubs[j];
+    if(!a.dead&&!b.dead&&Math.hypot((a.x-b.x)*W,(a.y-b.y)*H)<(a.r+b.r)*.6){a.r=Math.min(14,Math.hypot(a.r,b.r));b.dead=1}}
+  bubs=bubs.filter(b=>!b.dead);
+  for(const f of food){
+    if(f.air){f.vy+=600*dt;f.y+=f.vy*dt/H;if(f.y*H>=15){f.air=false;splash(f.x,f.vy*.5);f.vy*=.3}continue}
+    const floor=H-24-(f.p%1)*8;
+    if(f.y*H<floor){f.vy+=(22-f.vy)*2.5*dt;f.vx+=(Math.sin(t*2.4+f.p)*9-f.vx)*1.5*dt;f.p+=dt*.4}else{f.vy=Math.min(0,f.vy);f.vx*=Math.exp(-5*dt)}
+    // Bio-Magnet ability gently attracts food when near triops
+    if(hasMagnet()){
+      const dx=px-f.x*W,dy=py-f.y*H,d=Math.hypot(dx,dy)||1,range=90+gene(2)*28;
+      if(d<range){const pull=Math.min(140,26+gene(2)*18)*dt;f.vx+=dx/d*pull;f.vy+=dy/d*pull;f.z+=(s.z-f.z)*dt*1.2}
+    }
+    if(danger&&danger.kind==='drywind'&&danger.phase==='on'&&!f.air&&f.y*H>=floor-2){ // scarcity: sunken food dries out in the wind
+      const gathered=hasMagnet()&&Math.hypot(px-f.x*W,py-f.y*H)<(90+gene(2)*28)*1.4;
+      if(!gathered){f.dry=(f.dry||0)+dt;if(f.dry>6)f.dead=true}
+    }
+    wake(f,2);
+    f.x=clamp(f.x+f.vx*dt/W,.04,.96);f.y=clamp(f.y+f.vy*dt/H,.04,floor/H);
+  }
+  if(food.some(f=>f.dead))food=food.filter(f=>!f.dead);
+  motes.forEach(m=>{if((m.y-=m.v*dt)<0)m.y=1;const d=Math.hypot(m.x*W-px,m.y*H-py);if(d<60){m.x+=vx*(1-d/60)*dt*.6/W;m.y+=vy*(1-d/60)*dt*.6/H}});
+  trail.forEach(o=>o.a-=dt*1.2);trail=trail.filter(o=>o.a>0);
+  echoes.forEach(o=>o.a-=dt*2.4);echoes=echoes.filter(o=>o.a>0);
+  sonarRings.forEach(r=>{r.r+=260*dt;r.a=1-r.r/r.max});sonarRings=sonarRings.filter(r=>r.a>0);
+  for(const a of[shells,sparks,ripples,puffs])for(const o of a)o.a-=dt*(a===shells?.12:a===puffs?.8:1.8);
+  shells=shells.filter(o=>o.a>0);sparks=sparks.filter(o=>o.a>0);ripples=ripples.filter(o=>o.a>0);puffs=puffs.filter(o=>o.a>0);
+  if(s.eggs)return;
+  s.age+=dt/600*dryAgeMul();if(s.age>=1){s.age=1;layEggs();return}
+
+  // --- Pass D: dangers tick on their own clock ---
+  // the season clock runs on its own time — even while a predator is active (Alex's catch)
+  nextSeason-=dt;if(nextSeason<=0){seasonDue=true;nextSeason=rnd(90,150)}
+  if(!danger){nextDanger-=dt;if(nextDanger<=0){startDanger();nextDanger=rnd(45,80)}
+    if(seasonDue){seasonDue=false;startSeason()}}
+  else if(danger.kind==='drywind'){
+    danger.t-=dt;
+    if(danger.phase==='warn')msgT=Math.max(msgT,.6); // a warning stays visible for its whole warning
+    if(danger.t<=0){
+      if(danger.phase==='warn'){danger={kind:'drywind',phase:'on',t:20};say('The dry wind is here — the water falls faster…')}
+      else{danger=null;s.seasons=(s.seasons||0)+1;if(s.events)s.events.push('Weathered the dry wind')}
+    }
+  }
+  else if(danger.phase==='warn'){
+    danger.t-=dt;
+    msgT=Math.max(msgT,.6); // warnings outlive the toast's ordinary lifetime
+    const spdNow=Math.hypot(vx,vy);
+    danger.moved+=spdNow*dt;danger.peak=Math.max(danger.peak,spdNow);
+    if(danger.kind==='shadow'){ // the shadow hunts movement: it closes on a swimmer, and loses a still one
+      if(danger.sx==null)danger.sx=clamp(s.x*W+(Math.random()<.5?-220:220),40,Math.max(41,W-40));
+      const track=clamp(spdNow*1.15,30,150), dxs=s.x*W-danger.sx; // it closes on a swimmer, drifts past a still one, and cannot run down a bolt
+      danger.sx+=clamp(dxs,-track*dt,track*dt);
+    }
+    if(danger.t<=0){
+      if(danger.kind==='shadow'){
+        // the catch is real now: the shadow must be over the animal AND the animal catchable
+        if(shadowHit(danger.moved,danger.peak)&&danger.sx!=null&&Math.abs(danger.sx-s.x*W)<70){die('The shadow took it');return}
+        say('The shadow passes on — it never locked onto you');
+        if(s.events)s.events.push('Outran the shadow');
+      }else{
+        if(strikeHit(Math.hypot(s.x*W-danger.x*W,s.y*H-danger.y*H))){die('Taken from above');return}
+        say('The beak stabs empty water!');
+        if(s.events)s.events.push('Dodged the strike');
+      }
+      danger=null;
+    }
+  }
+
+  // --- Automatic mode: the tank tends itself while the keeper is away ---
+  if(s.mode==='auto'&&!s.eggs){
+    autoT-=dt;
+    if(autoT<=0){autoT=1.2;
+      if(danger&&danger.phase==='warn'&&danger.kind!=='drywind'){if(s.charge>=(hasMut('Deep-Pulse')?28:40))triggerPulse()}
+      else if(danger&&danger.kind==='drywind'){if(s.charge>=20)applyWater()}
+      else if(s.full<35){const fx=rnd(.2,.8);for(let i=0;i<3;i++)addFood(fx+rnd(-.07,.07),rnd(-.06,-.01))}
+      else if(o2<45){addBub();addBub()}
+      else if(murk>.55){if(s.charge>=20)applyWater()}
+      else if((s.pond.grass<1||s.pond.veg.some(v=>v<.5))&&s.charge>=25)applyHabitat();
+    }
+  }
+
+  const IQ=brain(),sense=gene(0),agile=gene(1),memory=gene(2),sight=gene(3);
+  if((zone-=dt)<0){zone=rnd(3,6);if(Math.random()>IQ*1.4){dazed=rnd(.8,2.4)*Math.max(0,1-IQ);if(dazed>.9)say('…huh?')}}
+  dazed-=dt;
+
+  // Sonar Pulse passive ability
+  if(hasSonar()&&food.some(o=>!o.air)&&sonarCD<=0){
+    sonarCD=Math.max(2.5,6.5-sense*.8);
+    sonarRings.push({x:s.x,y:s.y,r:8,max:110+sense*60,a:.75,hue:skin(IQ).hue});
+  }
+
+  const dist=o=>Math.hypot(o.x*W-px,o.y*H-py);
+  const reachBonus=hasMut('Twin-Crown')?1.35:1;
+  // murk is applied later once calculated; use raw sense here and re-scale in the same frame after o2/murk update
+  const reachR=(45+Math.pow(sense,1.8)*Math.hypot(W,H))*reachBonus*(1-murk*.5);
+  const cost=o=>{const a=Math.atan2(o.y*H-py,o.x*W-px)-head;return dist(o)+(IQ>.6?Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))*50:0)};
+  const near=a=>a.reduce((m,o)=>dazed<=0&&dist(o)<reachR&&(!m||cost(o)<cost(m))?o:m,null);
+  const f=near(food.filter(o=>!o.air)),b=f?null:near(bubs),goal=f||b;
+  // Behavioral archetypes: high Memory camps, high Agility rockets
+  const campBias=clamp(memory-agile*.6,0,1);
+  const rocketBias=clamp(agile-memory*.5,0,1);
+  if(!goal&&(!wander||dist(wander)<30||(wander.until-=dt)<0)){
+    const miss=Math.max(0,(1-IQ)*.22);
+    wander={x:rnd(.15-miss,.85+miss),y:rnd(.2,.82+miss),z:rnd(0,1),until:rnd(3,7)};
+    if(s.spot&&Math.random()<Math.min(.95,memory+.25*campBias))
+      wander={x:clamp(s.spot.x+rnd(-.08-campBias*.06,.08+campBias*.06),.1,.9),
+              y:clamp(s.spot.y+rnd(-.08,.08),.15,.85),z:.5,until:3+campBias*4}
+  }
+  if((moodT-=dt)<0){
+    let k=Math.random();
+    // bias mood selection
+    if(rocketBias>.4)k*=.7; // more dart/forage
+    if(campBias>.4)k=Math.min(1,k+.25); // more cruise/glide
+    mood=k<.45?'cruise':k<.65?'glide':k<.78?'dart':'forage';
+    moodT=mood==='dart'?rnd(.35,.8-rocketBias*.2):mood==='forage'?rnd(3.5,6.5):rnd(2,5+campBias*2);
+  }
+  const rooting=!goal&&mood==='forage';
+  let to=goal||wander;
+  if(rooting){if(!wander.root||Math.abs(wander.x*W-px)<30)wander={x:s.x<.5?rnd(.6,.85):rnd(.15,.4),y:.95,z:rnd(.3,.9),until:8,root:true};to=wander}
+  if(goal){const lead=sight*Math.min(1.6,dist(goal)/90);to={x:clamp(goal.x+(goal.vx||0)*lead/W,.05,.95),y:clamp(goal.y+(goal.vy||0)*lead/H,.07,.9),z:goal.z}}
+
+  // Ambient current pushes low-Agility individuals and food
+  if(currentStr>0.05){
+    const push=(1-resist)*currentStr*55*dt;
+    const dir=Math.sin(currentPhase*1.3+s.y*4);
+    vx+=dir*push; vy+=Math.cos(currentPhase*.7)*push*.35;
+    for(const f of food){if(!f.air){f.vx+=dir*push*.6;f.vy+=Math.cos(currentPhase*.7)*push*.2}}
+  }
+  // Low O₂ stress: slows the Triops and can daze it
+  if(o2<35){
+    const stress=(35-o2)/35;
+    effort*=(1-stress*.4);
+    if(Math.random()<dt*stress*1.2){dazed=Math.max(dazed,rnd(.4,1.4));if(stress>.6)say('Gasping…')}
+  }
+  // Murk reduces effective Senses
+  const senseEff=sense*(1-murk*.55);
+
+  // Dash Strike passive ability (uncapped agility speed!)
+  if(hasDash()&&goal&&dist(goal)>75&&dashCD<=0){
+    dashCD=Math.max(1.2,4.2-agile*.6);
+    const dx=to.x*W-px,dy=to.y*H-py,d=Math.hypot(dx,dy)||1;
+    const burst=140+agile*55;
+    vx+=dx/d*burst;vy+=dy/d*burst;
+    ripples.push({x:s.x,y:s.y,a:.8});
+    say('Dash!');
+  }
+
+  const noise=k=>Math.sin(t*.7+k)*.6+Math.sin(t*1.63+k*2.1)*.4;
+  const closeness=goal?clamp(dist(goal)/110,0,1):1;
+  const want=Math.atan2(to.y*H-py,to.x*W-px)+noise(1)*(goal?.35+Math.max(0,(1-IQ)*.8):rooting?.45:.95)*closeness,diff=Math.atan2(Math.sin(want-head),Math.cos(want-head));
+  const turnMul=hasMut('Drift-Fin')?1.45:1;
+  const maxTurn=(1.4+agile*3.8)*turnMul*(mood==='glide'&&!goal?.4:1);
+  av+=(clamp(diff*(goal?4.5:2.2),-maxTurn,maxTurn)-av)*Math.min(1,(goal?9:3.5)*dt);head+=av*dt;
+  const dz=(to.z??.5)-s.z,wz=clamp(dz*2,-1,1)*(goal?.35+agile*.55:.28);vz+=(wz-vz)*Math.min(1,3*dt);s.z=clamp(s.z+vz*dt,0,1);sc=depth(s.z);
+  pitch+=(1-Math.min(.32,Math.abs(vz)*.55)-pitch)*Math.min(1,5*dt);
+  if((nextSpin-=dt)<0&&!goal&&!rooting){spin=TAU;nextSpin=rnd(11,22)}
+  if(spin){const step=Math.min(spin,(.5+3.2*Math.sin(Math.PI*(1-spin/TAU)))*dt);spin-=step;roll+=step}
+  else{const gap=clamp(av*.45,-1,1)+noise(4)*.18-roll;roll+=Math.atan2(Math.sin(gap),Math.cos(gap))*Math.min(1,2.5*dt)}
+
+  const pace=f?105:b?75:mood==='dart'?95:mood==='glide'?12:rooting?24:38;
+  const speed=rest>0?6:pace*(.55+agile*.85)*clamp(1.2-Math.abs(diff)/2,.25,1)*(1+noise(7)*.22);
+  effort+=(speed-effort)*Math.min(1,(speed>effort?5:1.3)*dt);
+  const c1=Math.cos(head),s1=Math.sin(head);let fw=vx*c1+vy*s1,side=vy*c1-vx*s1;
+  fw+=(effort*(1+.07*Math.sin(swim*1.8))-fw)*2.4*dt;side*=Math.exp(-4*dt);
+  vx=fw*c1-side*s1;vy=fw*s1+side*c1;
+  swim+=dt*(mood==='glide'&&!goal?3:5+Math.min(40,effort/8));
+  face=head+Math.sin(swim*.9)*.045+(rooting&&py>H-90?Math.sin(t*9)*.16:0);
+  // Bounds track the expanding tank inset so the Triops stays inside the glass
+  const inset=tankInset();
+  let x=px+vx*dt,y=py+vy*dt;
+  const L=Math.min(140,s.len)*sc;
+  const m=L*.28+6;
+  const left=inset+m, right=W-inset-m;
+  const topBound=inset+m+4;
+  const low=H-inset-m-L*.18;
+  if(x<left||x>right){x=clamp(x,left,right);if(IQ<.3&&Math.abs(vx)>12){say('Bonk!');ripples.push({x:x/W,y:y/H,a:1});wander=null;head=Math.PI-head}vx*=-.4}
+  if(y<topBound||y>low){y=clamp(y,topBound,low);vy*=-.4}
+  s.x=x/W;s.y=y/H;rig(x,y,face,L);
+
+  if(hasChrono()&&spd>65&&echoT<=0){
+    echoT=hasMut('Echo-Shell')?.055:.09;
+    const a0=hasMut('Echo-Shell')?.62:.45;
+    echoes.push({x,y,b:IQ,len:L,ang:face,roll,pitch,tail:body.tail.map(p=>({...p})),whips:body.whips.map(w=>w.map(p=>({...p}))),a:a0});
+  }
+  if(y>low-22&&(spd>30&&Math.random()<dt*14||rooting&&Math.random()<dt*9))puffs.push({x:(x+rnd(-14,14))/W,y:(H-24)/H,r:rnd(3,7),a:1});
+  if(IQ>.55&&spd>25&&Math.random()<dt*30*Math.min(2,IQ))trail.push({x:(x-c1*L*.5)/W,y:(y-s1*L*.5)/H,a:1});
+  bends.forEach((q,n)=>{const wx=[.09,.17,.86,.93,.4][n]*W,h=[.38,.2,.3,.46,.11][n]*H,d=x-wx;
+    const push=Math.abs(d)<55&&y>H-h-30?-Math.sign(d)*(1-Math.abs(d)/55)*40:0;q[1]+=((push-q[0])*30-q[1]*4)*dt;q[0]+=q[1]*dt});
+  const mx=x+c1*L*.4*pitch,my=y+s1*L*.4*pitch,hit=o=>o&&Math.hypot(o.x*W-mx,o.y*H-my)<L*.3+12&&Math.abs(o.z-s.z)<.22;
+  if(hit(f)){
+    food.splice(food.indexOf(f),1);s.meals++;if(s.mode!=='auto'){s.learn+=.06;s.age=Math.min(1,s.age+.025)} // automatic meals maintain: no learning, no ageing (Ben's rulings)s.spot={x:f.x,y:f.y};s.full=Math.min(100,s.full+18);s.charge=Math.min(100,s.charge+18);rest=.25;s.len+=1.5;say('Nom!');
+    if(!molt()){
+      shells.push({x,y,b:IQ,len:L,ang:head,roll,pitch,tail:body.tail,whips:body.whips,a:1});
+      s.molts++;
+      const moltBonus=hasMut('Iron-Rim')?7:4;
+      s.len+=moltBonus;
+      say(hasMut('Iron-Rim')?'Iron-Rim molt! Grew bigger':'Molted! Grew bigger');
+      rest=1.1;
+    }
+    s.len=Math.min(s.len,lenCap(s.age)); // growth is capped by age: no early giants
+    save();
+  }else if(hit(b)){
+    bubs.splice(bubs.indexOf(b),1);s.pops++;if(s.mode!=='auto')s.learn+=.035;s.charge=Math.min(100,s.charge+10);sparks.push({x:b.x,y:b.y,r:b.r,a:1});say('Pop!');
+  }
+}
+
+function draw(){
+  const ws=worldScale();
+  const inset=tankInset();
+  const tw=W-inset*2, th=H-inset*2;   // the one fixed tank rectangle
+
+  // Outer cabinet / void
+  g.fillStyle='#060c0e';
+  g.fillRect(0,0,W,H);
+  // Subtle wood/metal outer frame
+  g.strokeStyle='#1a2a2e';
+  g.lineWidth=inset>12?inset*0.6:4;
+  g.strokeRect(inset*0.35,inset*0.35,W-inset*0.7,H-inset*0.7);
+
+  // Clip all water content to the growing tank rectangle
+  g.save();
+  g.beginPath();
+  if(g.roundRect) g.roundRect(inset,inset,tw,th,16);
+  else g.rect(inset,inset,tw,th);
+  g.clip();
+
+  // Full-world content (clip reveals more of it as the tank expands)
+  g.drawImage(bg,0,0,W,H);
+  g.save();g.globalCompositeOperation='lighter';
+  for(let i=0;i<4;i++){const x=W*(.1+i*.27)+Math.sin(t*.35+i*2)*30,l=g.createLinearGradient(0,0,0,H*.8);l.addColorStop(0,'#e8ffd02c');l.addColorStop(1,'#e8ffd000');g.fillStyle=l;g.beginPath();g.moveTo(x,0);g.lineTo(x+34,0);g.lineTo(x+110,H*.8);g.lineTo(x+30,H*.8);g.fill()}
+  g.strokeStyle='#eaffd026';g.lineWidth=2;
+  for(let i=0;i<14;i++){const x=(i/14)*W+Math.sin(t*.9+i*3)*16,y=H-14-(i%3)*7;g.beginPath();g.ellipse(x,y,14+Math.sin(t*1.7+i)*6,4+Math.cos(t*1.3+i)*2,Math.sin(t*.5+i)*.4,0,TAU);g.stroke()}
+  g.restore();
+  g.fillStyle='#d8e4b055';motes.forEach(m=>{g.beginPath();g.arc(m.x*W,m.y*H,m.r,0,TAU);g.fill()});
+  if(ecology(stageIdx()).glowMotes){g.fillStyle='#cfeeff88';motes.forEach(m=>{g.beginPath();g.arc(m.x*W,m.y*H,m.r*.55,0,TAU);g.fill()})}
+  // Detritus particles
+  detritus.forEach(d=>{
+    g.globalAlpha=d.a*.55;
+    g.fillStyle='#5a4a32';
+    g.beginPath();g.arc(d.x*W,d.y*H+(1-d.a)*6,d.r,0,TAU);g.fill();
+  });
+  g.globalAlpha=1;
+  // Subtle current stream lines in higher tiers
+  if(tankTier().current>.2){
+    g.save();g.globalAlpha=.12+tankTier().current*.1;
+    g.strokeStyle='#a8e0ff';g.lineWidth=1.2;
+    for(let i=0;i<5;i++){
+      const yy=H*(.2+i*.15), phase=currentPhase*1.5+i*1.7;
+      g.beginPath();
+      for(let x=0;x<W;x+=12)g.lineTo(x,yy+Math.sin(x*.02+phase)*8*tankTier().current);
+      g.stroke();
+    }
+    g.restore();
+  }
+  g.lineCap='round';
+  const plants=[[.09,.38,112,7],[.17,.2,92,6],[.86,.3,128,7],[.93,.46,105,6],[.4,.11,84,5]];
+  const plant=n=>{const[x,h,hue,wd]=plants[n];weed(x*W,h*H*(0.35+0.85*s.pond.veg[n]),hue,n*1.7,wd,bends[n][0])}; // the weeds stand as tall as the pond has grown them (Pass B/C)
+  snail(W*(.5+Math.sin(t*.03)*.2),H-27,Math.cos(t*.03)<0?-1:1);
+  shells.forEach(h=>triops(h,h.a*.22,0,true));
+  echoes.forEach(e=>triops(e,e.a*.35,swim,true));
+  sonarRings.forEach(r=>{g.save();g.globalAlpha=r.a*.7;g.strokeStyle=`hsl(${r.hue} 90% 72%)`;g.lineWidth=2.5;g.beginPath();g.arc(r.x*W,r.y*H,r.r,0,TAU);g.stroke();g.restore()});
+  food.forEach(f=>{const x=f.x*W,y=f.y*H,k=depth(f.z);g.save();g.translate(x,y);g.rotate(f.p);g.scale(k,k);g.globalAlpha=.55+f.z*.45;
+    const p=g.createRadialGradient(-1.5,-1.5,.3,0,0,5);p.addColorStop(0,'#e3a35c');p.addColorStop(.6,'#8d4f23');p.addColorStop(1,'#46260f');g.fillStyle=p;
+    g.beginPath();g.moveTo(-4.5,-1);g.quadraticCurveTo(-2,-4,1.5,-3);g.quadraticCurveTo(5.5,-1.5,4,1.5);g.quadraticCurveTo(1,4.5,-2.5,3);g.closePath();g.fill();g.restore()});
+  trail.forEach(p=>{const h=skin(brain()).hue;g.fillStyle=`hsla(${(h+(brain()>.84?p.a*90:0))%360},95%,70%,${p.a*.6})`;g.beginPath();g.arc(p.x*W,p.y*H,p.a*2.4,0,TAU);g.fill()});
+  const hero=()=>{if(!body)return;
+    const sc=depth(s.z);
+    // Soft-cap drawn size so the growing tank stays visible around a large Triops
+    const drawLen=Math.min(140,s.len)*sc / Math.pow(ws,0.35);
+    const L=drawLen;
+    const k=clamp(1-(H-24-s.y*H)/160,0,1),sh=g.createRadialGradient(0,0,1,0,0,L*.6);sh.addColorStop(0,'#000a');sh.addColorStop(1,'#0000');
+    g.save();g.translate(s.x*W,H-28+s.z*16);g.scale(1,.22);g.globalAlpha=k;g.fillStyle=sh;g.beginPath();g.arc(0,0,L*.6,0,TAU);g.fill();g.restore();
+    triops({x:s.x*W,y:s.y*H,len:L,ang:face,roll,pitch,b:brain(),tail:body.tail,whips:body.whips},.6+.4*Math.min(1,s.z*1.6),swim)};
+  plant(1);plant(4);if(s.z<.45)hero();
+  plant(0);plant(2);plant(3);if(s.z>=.45)hero();
+  const eco=ecology(stageIdx());
+  if(eco.grass&&s.pond.grass>0){ // eelgrass colonises the shallows as the pond matures (Pass C)
+    const gh=H*.34*s.pond.grass;
+    eelgrass(W*.24,H-18,gh,eco.grassHue,1.2);
+    eelgrass(W*.62,H-18,gh*.8,eco.grassHue+6,.4);
+    if(s.pond.grass>.5)eelgrass(W*.8,H-18,gh*.65,eco.grassHue-6,2.3);
+  }
+  if(eco.tufts){eelgrass(W*.45,H-18,H*.10,eco.grassHue+14,2.9);eelgrass(W*.9,H-18,H*.13,eco.grassHue+10,.9)}
+  if(eco.rift){const rg=g.createRadialGradient(W*.5,H-4,2,W*.5,H-4,W*.3);rg.addColorStop(0,'rgba(120,240,255,.20)');rg.addColorStop(1,'rgba(120,240,255,0)');g.fillStyle=rg;g.fillRect(W*.2,H-64,W*.6,64)}
+  puffs.forEach(p=>{g.fillStyle=`rgba(160,138,100,${p.a*.32})`;g.beginPath();g.arc(p.x*W,p.y*H-(1-p.a)*14,p.r+(1-p.a)*9,0,TAU);g.fill()});
+  bubs.forEach(b=>{const x=b.x*W,y=b.y*H,sq=1+Math.sin(t*9+b.p)*.07,r=b.r*depth(b.z),f=g.createRadialGradient(x,y,r*.3,x,y,r);f.addColorStop(0,'#fff0');f.addColorStop(.6,'#cfeee011');f.addColorStop(1,'#eafff677');g.fillStyle=f;g.strokeStyle='#c4efffcc';g.lineWidth=1.2;g.beginPath();g.ellipse(x,y,r*sq,r/sq,0,0,TAU);g.fill();g.stroke();
+    g.strokeStyle='#ffffffaa';g.beginPath();g.arc(x,y,r*.72,.3,1.5);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x-r*.35,y-r*.35,r*.18,0,TAU);g.fill()});
+  g.strokeStyle='#d8f6ff';g.lineWidth=2;
+  sparks.forEach(p=>{g.globalAlpha=p.a;for(let i=0;i<7;i++){const a=i*TAU/7,d=p.r+(1-p.a)*18;g.beginPath();g.moveTo(p.x*W+Math.cos(a)*d,p.y*H+Math.sin(a)*d);g.lineTo(p.x*W+Math.cos(a)*(d+4),p.y*H+Math.sin(a)*(d+4));g.stroke()}});
+  ripples.forEach(p=>{g.globalAlpha=p.a*.7;g.beginPath();g.arc(p.x*W,p.y*H,6+(1-p.a)*26,0,TAU);g.stroke()});
+  g.globalAlpha=1;
+  g.beginPath();g.moveTo(0,0);for(let i=0;i<49;i++)g.lineTo(i*W/48,14+surf[i]+Math.sin(i/4+t*1.8)*2);g.lineTo(W,0);g.fillStyle='#e8fff02e';g.fill();g.strokeStyle='#c9f3ffaa';g.lineWidth=2;g.stroke();
+  // Pass D: danger, made visible — the shadow, the aiming ripples, the dry wind's glare
+  if(danger&&danger.kind==='shadow'){
+    const k=clamp(1-danger.t/Math.max(.01,warnTime('shadow')),0,1);
+    g.save();g.globalAlpha=.30+.30*k;g.fillStyle='#04140c';g.beginPath();g.ellipse(danger.sx!=null?danger.sx:W*(0.2+0.6*k),H*.16,W*.34,H*.10,0,0,TAU);g.fill();g.restore();
+  }
+  if(danger&&danger.kind==='strike'){
+    const k=clamp(1-danger.t/Math.max(.01,warnTime('strike')),0,1);
+    g.save();g.strokeStyle='#eafff6';g.lineWidth=1.4;
+    for(let i=0;i<3;i++){g.globalAlpha=.45-i*.12;g.beginPath();g.ellipse(danger.x*W,16,10+k*46+i*10,3+k*5,0,0,TAU);g.stroke()}
+    g.restore();
+  }
+  if(danger&&danger.kind==='drywind'){g.save();g.globalAlpha=.10;g.fillStyle='#ffd66b';g.fillRect(0,0,W,26);g.restore()}
+  // settled detritus (Pass B): the pond's own sediment, deeper the longer the pond has lived
+  const sedN=Math.floor(s.pond.det*46);
+  if(sedN>0){g.save();g.fillStyle='#2c2416';for(let i2=0;i2<sedN;i2++){g.globalAlpha=.22+((i2*13)%10)/24;g.fillRect(inset+4+((i2*67)%Math.max(1,tw-8)),H-inset-3-((i2*31)%7),2.4,1.6)}g.restore()}
+  // Murk / low-O₂ visual fog
+  if(murk>.05||o2<50){
+    const fog=Math.max(murk*.55,(50-o2)/50*.4);
+    g.fillStyle=`rgba(20,40,45,${fog*.55})`;
+    g.fillRect(0,0,W,H);
+    if(o2<30){
+      g.fillStyle=`rgba(80,30,20,${(30-o2)/30*.25})`;
+      g.fillRect(0,0,W,H);
+    }
+  }
+  const v=g.createRadialGradient(W/2,H*.45,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'#0000');v.addColorStop(1,'#0107');g.fillStyle=v;g.fillRect(0,0,W,H);
+  const gl=g.createLinearGradient(0,0,W,H*.5);gl.addColorStop(0,'#ffffff14');gl.addColorStop(.3,'#ffffff00');g.fillStyle=gl;g.fillRect(0,0,W,H);
+  g.strokeStyle='#ffffff30';g.lineWidth=5;g.beginPath();g.moveTo(13,H*.12);g.lineTo(13,H*.42);g.lineTo(13,H*.45);g.lineTo(13,H*.49);g.stroke();
+  g.restore(); // end tank clip
+
+  // Glass rim of the expanding tank (drawn in screen space)
+  g.save();
+  g.strokeStyle=`rgba(180,230,255,${0.35+ws*0.2})`;
+  g.lineWidth=2.5+ws*0.8;
+  g.beginPath();
+  g.roundRect(inset,inset,tw,th,18);
+  g.stroke();
+  // Outer glow / bevel
+  g.strokeStyle=`rgba(60,140,200,${0.15+ws*0.1})`;
+  g.lineWidth=6+ws*2;
+  g.beginPath();
+  g.roundRect(inset-2,inset-2,tw+4,th+4,20);
+  g.stroke();
+  // Highlight edge
+  g.strokeStyle='rgba(255,255,255,0.12)';
+  g.lineWidth=1.5;
+  g.beginPath();
+  g.roundRect(inset+3,inset+3,tw-6,th-6,15);
+  g.stroke();
+  g.restore();
+
+  // HUD outside the glass
+  const tier=tankTier();
+  g.font='11px ui-rounded,system-ui,sans-serif';
+  g.fillStyle='rgba(180,230,255,.9)';
+  g.textAlign='left';
+  g.fillText(tier.name, inset+10, H-inset-8);
+  g.fillStyle='rgba(140,200,230,.65)';
+  g.textAlign='right';
+  const o2col=o2>60?'#7dffb0':o2>35?'#ffd66b':'#ff7a6b';
+  g.fillStyle=o2col;
+  g.fillText(`O₂ ${Math.round(o2)}%`, W-inset-10, H-inset-8);
+  if(murk>.2){g.fillStyle='rgba(180,160,120,.7)';g.fillText('Murky', W-inset-10, H-inset-22)}
+  g.textAlign='left';
+}
+
+function snail(x,y,d){
+  g.save();g.translate(x,y);g.scale(d,1);
+  g.fillStyle='#7d7a62';g.beginPath();g.ellipse(3,6,13,3.5,0,0,TAU);g.fill();
+  g.strokeStyle='#7d7a62';g.lineWidth=1.5;g.beginPath();g.moveTo(12,4);g.lineTo(16,-3+Math.sin(t)*1);g.moveTo(10,4);g.lineTo(11,-3);g.stroke();
+  const sg=g.createRadialGradient(-5,-4,1,-2,0,9);sg.addColorStop(0,'#c8a272');sg.addColorStop(.55,'#77512f');sg.addColorStop(1,'#2e1d10');g.fillStyle=sg;g.beginPath();g.arc(-2,0,8,0,TAU);g.fill();
+  g.strokeStyle='#2b1a0e99';g.lineWidth=1;g.beginPath();for(let a=0;a<12;a+=.3){const r=7-a*.55;g.lineTo(-2+Math.cos(a)*r,Math.sin(a)*r)}g.stroke();
+  g.restore();
+}
+
+const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(W&&H){update(dt);draw()}
+  set('stage',`Gen ${s.gen} · ${stage()}`);set('size',Math.round(s.len)+' mm');
+  // also surface tank name in the toast occasionally is already handled on tier change
+  set('ft',s.full<25?'Hungry!':s.full<70?'Peckish':'Full');set('mt',s.age>.99?'Eggs!':Math.round(s.age*100)+'%');
+  $('fb').style.width=s.full+'%';$('mb').style.width=s.age*100+'%';
+  set('bn',`${title(brain())} · ${Math.round(brain()*100)}%`);
+  NAMES.forEach((n,i)=>{
+    const v=gene(i),pct=Math.round(v*100),tier=Math.floor(v);
+    set('gv'+i,tier>0?`T${tier+1}`:`${pct}%`);
+    $('g'+i).style.width=((v%1)*100||100)+'%';
+  });
+  if(matchMedia('(orientation:landscape) and (min-width:760px)').matches){idleT+=dt;if(idleT>4)document.body.classList.add('chrome')}
+  else document.body.classList.remove('chrome');
+  const mdNow=s.mode==='auto'?'Auto':'Manual';
+  if($('md').textContent!==mdNow)$('md').textContent=mdNow;
+  $('autoBadge').hidden=s.mode!=='auto';
+  const pCost=hasMut('Deep-Pulse')?28:40;
+  $('pulse').disabled=!!s.eggs||s.charge<pCost;
+  set('pl',danger&&danger.phase==='warn'?'Protect!':s.charge>=pCost?'Pulse':'Charge '+Math.round(s.charge)+'%'); // the warning label is decided here, last — nothing overwrites it
+  const ab=[
+    ['Sonar',hasSonar()],['Dash',hasDash()],['Magnet',hasMagnet()],['Chrono',hasChrono()]
+  ].map(([l,on])=>`<span class="ab${on?' on':''}">${l}</span>`).join('');
+  if($('abilities').innerHTML!==ab)$('abilities').innerHTML=ab;
+  const mutHtml=(s.mutations||[]).map(m=>`<span class="mut" title="${MUTATIONS.find(x=>x.id===m)?.desc||''}">${m}</span>`).join('');
+  if($('muts').innerHTML!==mutHtml)$('muts').innerHTML=mutHtml;
+  requestAnimationFrame(loop);
+}
+
+$('genes').innerHTML=NAMES.map((n,i)=>`<li><span>${n}<b id="gv${i}"></b></span><div class="bar"><i id="g${i}"></i></div></li>`).join('');
+showEggs();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

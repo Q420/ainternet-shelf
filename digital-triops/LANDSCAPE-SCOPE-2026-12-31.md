@@ -169,3 +169,22 @@ Proof: 26 checks against this scope and the rider, all passed;
 the v8 compliance proof (21) and the Pass A proof also pass on
 v9. Ben's phone/TV proof is the acceptance step: cast it, let
 the controls vanish, switch to Auto, and leave it living.
+
+## v10 — the fit, corrected at Ben's screenshot (2026-12-31 23:50)
+
+Ben opened v9 on his phone and sent the screenshot back: "Lol you
+didn't use my suggestions." Two misses, both visible in his shot:
+the rail overflowed his screen (New egg half-cut, Skip gone), and
+a stale "Tank ×1.00" label still sat in the tank's corner — the
+tank does not scale any more, so the label was a leftover. The
+compact breakpoint had been set at 560px; his landscape viewport
+is taller than that and clipped anyway. The proof had checked
+that fit CSS exists, not that it fits his screen — the same
+self-referential gap Alex flagged in the v7 proof.
+
+v10: the label is removed; the compact breakpoint is 720px, set
+from his actual screen; and the landscape grid is locked to the
+viewport with the tank row flexing, so the tank absorbs any
+squeeze and the controls cannot clip. The tail rider was in v9
+as built — on a 20 mm hatchling it is simply too small to see;
+it will show as the animal grows.
