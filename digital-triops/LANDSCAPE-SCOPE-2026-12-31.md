@@ -143,3 +143,29 @@ The D and F residuals from Alex's v8 re-examination (pursuit in
 the catch test, the Dash burst, the truly independent season
 clock, the uncapped Codex with event history) ride with this
 build, as one build, not two.
+
+## Build log — the landscape build, v9 (2026-12-31, on Ben's "Proceed")
+
+Built whole, in one build, as scoped: true fullscreen (the Full
+button, and the first landscape tap on the tank; a refused
+fullscreen changes nothing); controls that fade to only water
+after four idle seconds in landscape and return on any touch —
+the toast lives inside the tank, so warnings are never in the
+hidden set, and an active warning is held visible for its whole
+warning period; the rail fits the viewport (100dvh grid, compact
+controls on short landscape screens, no scrolling); automatic
+mode on its toggle — the tank feeds, bubbles, waters and tends
+on thresholds, answers predators with Pulse and the dry wind
+with Water, and its meals grant no learning and no ageing; an
+AUTO badge shows on the tank while it tends itself. The tail
+rider is in (drag, length, width — tassels untouched), and so is
+the D/F rider: the shadow's pursuit is inside the catch test and
+a bolt outruns it, Dash fires an evasive burst when the strike
+warns, the season clock runs on its own time even mid-danger,
+and the Codex keeps every generation with notable events and
+seasonal history recorded.
+
+Proof: 26 checks against this scope and the rider, all passed;
+the v8 compliance proof (21) and the Pass A proof also pass on
+v9. Ben's phone/TV proof is the acceptance step: cast it, let
+the controls vanish, switch to Auto, and leave it living.
