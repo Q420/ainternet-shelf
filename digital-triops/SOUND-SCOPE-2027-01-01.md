@@ -67,3 +67,17 @@ never abrasive. Where the paper above leads with warnings
 acceptance that counts is that the pond SOUNDS ALIVE on the TV.
 The 3 a.m. question now asks about the ambience bed, and it is
 still Ben's alone to rule.
+
+## Ben's droplet idea (2027-01-01 00:10 MST, recorded as an idea for examination)
+
+Ben, in his own words: a recording of a stream — "you can chop up
+the water droplets and make them vary and happen at different
+times." Droplets as individual events, scattered at varied times
+with varied character, so the ear never catches a loop. Two routes
+inside a single file, both for Alex's examination, neither chosen:
+(a) synthesize each droplet (a droplet is a tiny falling pitch
+blip — among the easiest sounds to fake well) and scatter them by
+the same rule; (b) embed one short stream recording and scatter
+its chopped droplets — Ben's idea literally, at the cost of file
+weight. The rule underneath either route is his: vary them, and
+let them happen at different times.
