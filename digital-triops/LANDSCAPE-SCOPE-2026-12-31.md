@@ -93,3 +93,12 @@ a living animal in a tended pond, on the same generation he left.
   nothing here moves it between phone and TV.
 - Portrait remains the v7 fallback unless Ben rules otherwise
   under point 5.
+
+## Rider for the next build — the tail (Ben, 2026-12-31 23:38)
+
+Ben, playing v8 ("Much better"): in the next build, the tail gets
+a bit more drag, a tiny bit longer, and fatter — "just scale it up
+a little bit but not the tassels." The tail only: the main tail
+behind the body (its follow-through lags a touch more, its
+segments a touch longer and thicker). The tassels — the two long
+whip filaments — stay exactly as they are.
