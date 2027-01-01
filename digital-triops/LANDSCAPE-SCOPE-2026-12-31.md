@@ -211,3 +211,24 @@ Feed button, or Automatic's job). Proof: 35 checks against this
 scope including the present-mode mechanics; the v8 compliance
 proof and the Pass A proof still pass. Acceptance is Ben's TV:
 fullscreen should be only water.
+
+## Present mode as built (v11, 2026-12-31 23:55) + the open problem
+
+As built: fullscreen engages PRESENT MODE — the tank leaves the
+grid and fills the entire screen, nothing else visible. All chrome
+moves into a drop-down panel; a tank tap slides it down, a second
+tap or 6 idle seconds slide it away; exiting fullscreen restores
+the ordinary layout whole. In present mode a tap works the panel
+instead of dropping food. Ben's verdict on his phone: "Better."
+
+OPEN PROBLEM — panel dismissal (Ben, 23:55): "There's no way to
+get out of the pop up once you press the screen." True as built:
+the panel can grow to fill the whole screen, taps on the panel
+itself do nothing, and every tap resets the 6-second auto-dismiss,
+so trying to close it keeps it open. On short screens the panel
+can also clip its lowest controls. NO FIX CHOSEN. Candidates,
+undecided: a dedicated close control on the panel; tapping the
+panel's empty areas dismisses; capping the panel's height so the
+tank always shows beneath it; a swipe-up dismiss. This goes to
+Alex for examination with the present-mode design whole, against
+his earlier landscape clarifications.
