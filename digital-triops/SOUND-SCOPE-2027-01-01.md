@@ -162,3 +162,14 @@ are out. The synthesized noise layers are retired; every accent
 stays tonal and its own. Proof pass-s runs the engine: 28 checks,
 including the bed holding one steady level through danger and
 eggs alike — his ruling, encoded. Judged, as ever, by his ear.
+
+## v20 (2027-01-01 01:17): Ben's molt/hatch sound
+
+Ben sent a second recording — jolup123 (Freesound 668791), a
+2.9-second MP3 — with his voice note: "Molt/hatch sound." It is
+embedded whole and now plays, as-is, at both events, replacing
+the synthesized hatch tones and molt pips. The pattern is his
+and it is noted: he is casting the pond's sounds from real
+recordings, one event at a time; each file he sends takes its
+event's place the same way. (Licence for 668791 is not stated in
+the file's metadata; the bed recording's CC0 is.)
