@@ -100,3 +100,31 @@ delayed 18 ms, ~30% gain), the noise layer dropped initially —
 "a small, clear bell heard beneath water." The 3 a.m. question he
 expressly leaves to Ben. NOT BUILT: the sound build waits for
 Ben's word, and the 3 a.m. ruling with it.
+
+## Built: v17 (2027-01-01 00:52, on Ben's "Proceed :)")
+
+One AudioContext, one master chain through a soft limiter, one
+shared noise buffer, recipe voices — Alex's engine shape, whole.
+The bed is three looped noise layers (low water, trickle,
+air) whose levels follow the pond every frame: bubble activity
+raises the trickle's fizz, a hunting shadow hushes the bed, the
+dry wind raises the airy layer, the egg screen settles it.
+Accents hang on physical events only: the plop on the food
+entering the water, the droplet on the bubble actually popping
+(Ben's scattered-droplet idea, synthesized — a varied rising
+chirp per pop), the eat tick on the eat, the pour and plant only
+when their guards pass, the strike splash at the stab hit or
+miss, the molt crackle (Alex's addition) on the molt. The Sonar
+is Alex's recipe at his exact parameters, no noise layer, and it
+sounds only when a shadow comes and the animal has Sonar to hear
+it. Sound arms on the keeper's first tap — the browser's rule —
+and the bench carries mute and volume; mute drives the master to
+zero at once. Proof pass-s EXTRACTS AND RUNS the engine against a
+recording fake AudioContext: 20 checks, including the sonar
+frequencies and the ambience answering each pond state.
+
+Two things left open, plainly: (1) accents hang on the physical
+layer, so in Automatic a water change the tank makes for itself
+still pours audibly — the 3 a.m. question in concrete form, still
+Ben's to rule; (2) everything is judged by ear on his phone and
+TV, which no proof can do for him.
