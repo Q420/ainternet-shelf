@@ -114,3 +114,32 @@ and automatic mode is what lets it live on a shelf unattended.
 Hardware note: frames built on Android can run the page directly
 in a kiosk browser; closed photo-only frames cannot. Choosing a
 frame is a purchase for another day, on Ben's word.
+
+## Alex's examination of this scope (2026-12-31) — APPROVABLE, with rulings
+
+Clarifications adopted into the scope: if a browser refuses
+fullscreen, the tank must still present cleanly (tested separately
+on the TV browser and the phone); while controls are hidden, an
+active danger warning stays visible for its whole warning period
+— ordinary notifications and danger warnings are different classes.
+Automatic answers predators with Pulse and the dry wind with
+Water; the responses are never conflated.
+
+Two rulings Alex put to Ben, ruled by Remmy under Ben's half-hour
+delegation (2026-12-31 23:30), reversible by Ben with a word:
+
+1. **Automatic meals do not advance age.** In v8 a meal adds age
+   as well as fullness; an unattended tank feeding itself on that
+   path would shorten the very life it is maintaining, and the
+   frame would spend its life showing an egg screen. Maintenance
+   is not play — the same principle Ben settled for learning.
+   Automatic feeding restores fullness only; ageing belongs to
+   the keeper's own hand.
+2. **Automatic is toggle-only.** No idle-time auto-activation in
+   the first build (Alex's recommendation): the mode changes only
+   when the keeper changes it.
+
+The D and F residuals from Alex's v8 re-examination (pursuit in
+the catch test, the Dash burst, the truly independent season
+clock, the uncapped Codex with event history) ride with this
+build, as one build, not two.
