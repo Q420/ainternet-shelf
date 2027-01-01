@@ -173,3 +173,11 @@ and it is noted: he is casting the pond's sounds from real
 recordings, one event at a time; each file he sends takes its
 event's place the same way. (Licence for 668791 is not stated in
 the file's metadata; the bed recording's CC0 is.)
+
+## v22 (2027-01-01 01:43): Ben's balance
+
+Ben, listening on the TV: "the background bubbles are too loud
+and the music is too quiet." The water bed drops .22 -> .12; the
+piano rises .12 -> .30. The music now rides up front of the
+water. His ear remains the judge; the numbers are his to move
+again with a word.
