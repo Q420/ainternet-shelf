@@ -232,3 +232,35 @@ panel's empty areas dismisses; capping the panel's height so the
 tank always shows beneath it; a swipe-up dismiss. This goes to
 Alex for examination with the present-mode design whole, against
 his earlier landscape clarifications.
+
+## Alex's examination of present mode (read back first-hand, 2027-01-01 00:06)
+
+Alex examined the v11 source itself. Rulings: tank fills fullscreen
+PASS; normal layout restored on exit PASS by design; panel summoned
+by tank tap PASS. Four defects, all confirmed in the source:
+
+1. DISMISSAL (Ben's defect): adopt a combination — a dedicated
+   always-visible Close control at the panel's top; a height cap of
+   ~70–75% of the viewport so the tank stays visible beneath; tap
+   the exposed tank to dismiss. NOT empty-area taps inside the
+   panel (ambiguous on a TV). Swipe optional, never required. The
+   6-second timeout measures inactivity; using controls restarts it.
+2. FULLSCREEN REFUSAL: goFull() swallows a refusal and its callers
+   enter present mode anyway — against the agreed clarification.
+   Presentation must wait for fullscreen success; a refusal leaves
+   the layout untouched.
+3. WARNINGS BEHIND THE PANEL: the panel (z-index 8) can cover the
+   warning toast inside the tank. A danger warning must stay
+   visible above the panel for its whole warning period; ordinary
+   notifications keep their ordinary lifetime.
+4. SHORT-SCREEN CLIPPING: panel max-height 100dvh + overflow hidden
+   means bottom controls can vanish. The height cap plus a
+   scrollable panel solves it.
+TV attention items: controls keyboard-focusable with visible
+focus; closed-panel controls inert (not focusable); a stationary
+remote cursor must not hold the panel open; panel geometry from
+the actual viewport (overscan).
+His recommendation: retain present mode exactly as Ben approved
+it; correct these defects; no new features, no redesign. TV
+acceptance remains a real-device test — his review cannot certify
+it. NO BUILD ORDERED: the fixes wait for Ben's word.

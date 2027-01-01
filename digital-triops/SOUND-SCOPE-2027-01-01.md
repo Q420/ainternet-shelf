@@ -1,0 +1,51 @@
+# Digital Triops — generative sound: scope for examination
+
+Ben's ask, verbatim (2027-01-01 00:05 MST): "I like you and Alex to
+scope out a generative sound system for sound effects."
+
+## The frame
+
+The tank is a single HTML file with no assets; its whole look is
+drawn in code, not photographed. Sound gets the same treatment:
+no audio files, no samples — every sound synthesized live with the
+Web Audio API (oscillators, filtered noise, envelopes). Where it
+plays matters: the phone, and the TV / picture-frame presentation.
+Sound is part of the tank being a presence in the room.
+
+## The event inventory (from the game as built)
+
+Ambience (water movement, faint fizz) · food dropping · eating ·
+the bubble stream · the Sonar ping · the Pulse · Habitat planting ·
+a Water change pouring · the shadow's warning · the strike's
+warning and splash · the dry wind rising · a hatch · a life ending
+and eggs laid · panel and button taps · the egg screen's quiet.
+
+## Principles
+
+- Sound follows the ecology. A warning you can HEAR buys reaction
+  time, the way Sonar buys warning in sight. Each danger should be
+  knowable by ear from another room.
+- Every sound is a recipe — a small set of synth parameters in one
+  engine, the way the pond's plants are drawing functions. Alex is
+  invited to author recipes in the engine's language (the eelgrass
+  method), starting with the Sonar ping as the style test.
+- Sound never lies: a sound means the event happened. No
+  decorative noise dressed as information.
+- One master chain, a volume and a mute in the panel, per-event
+  voices kept few and cheap — a mid-range phone runs this all day.
+
+## Hard constraints and open questions
+
+- Browsers refuse audio before a keeper's gesture: sound arms on
+  the first tap, never starts unbidden.
+- THE 3 A.M. QUESTION (Ben's alone to rule): an unattended tank in
+  Automatic, on a frame or TV — should it make noise at 3 a.m.?
+  Ambience? Warnings? Nothing? Undecided, recorded as his.
+- For Alex: the engine shape; the inventory (what should speak,
+  what should stay silent); warning sounds distinct without being
+  startling; TV browser quirks; performance.
+
+## Acceptance, in Ben's terms
+
+On the TV you can hear the pond living. A warning reaches you from
+the kitchen. Mute is one tap in the panel.
