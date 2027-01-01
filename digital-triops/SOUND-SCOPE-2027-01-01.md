@@ -146,3 +146,19 @@ and the bed itself is Ben's to replace: he is finding a real tank
 ambience recording, and when it arrives it takes the bed's place
 (the duck/fizz/wind behaviours ride on its gain), retiring the
 synthesized layers. Proof pass-s: 27 checks.
+
+## v19 (2027-01-01 01:14): Ben's recording is the bed
+
+Ben sent the ambience himself: Sadiquecat, "SFX Underwater"
+(Freesound 766536, CC0) — a real underwater field recording,
+2:19, embedded whole (Opus 32 kbps, ~550 KB; the file is ~800 KB
+now and still one file). His rulings on it, verbatim in effect:
+make it quieter, it should be subtle; it "should not be based on
+the feed button — it should just play." So the bed is a steady,
+quiet, crossfade-looped recording, tied to nothing: the
+responsive-bed behaviours from Alex's examination (hush, fizz,
+wind-lift, egg-settle) are superseded by the keeper's word and
+are out. The synthesized noise layers are retired; every accent
+stays tonal and its own. Proof pass-s runs the engine: 28 checks,
+including the bed holding one steady level through danger and
+eggs alike — his ruling, encoded. Judged, as ever, by his ear.
