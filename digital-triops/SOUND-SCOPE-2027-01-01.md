@@ -49,3 +49,21 @@ and eggs laid · panel and button taps · the egg screen's quiet.
 
 On the TV you can hear the pond living. A warning reaches you from
 the kitchen. Mute is one tap in the panel.
+
+## Correction — Ben's ruling (2027-01-01 00:09 MST), supersedes the framing above
+
+Ben, verbatim: "No not an abrasive warning I'm talking about like
+water noises and and trickles and stuff like things to make it
+sound alive." And: "I don't want a big siren."
+
+The centre of this system is AMBIENCE: a living water bed —
+trickles, bubbles, soft movement — generated continuously and tied
+to what the pond is doing (livelier when the animal is active,
+fizzing when the bubbles run, quiet at the egg screen). Event
+sounds are small, natural accents. Danger cues, if sounded at
+all, are natural sounds — a hush, a ripple — never an alarm,
+never abrasive. Where the paper above leads with warnings
+("reaches you from the kitchen"), this correction governs: the
+acceptance that counts is that the pond SOUNDS ALIVE on the TV.
+The 3 a.m. question now asks about the ambience bed, and it is
+still Ben's alone to rule.
