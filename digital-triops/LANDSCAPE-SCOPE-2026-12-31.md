@@ -264,3 +264,17 @@ His recommendation: retain present mode exactly as Ben approved
 it; correct these defects; no new features, no redesign. TV
 acceptance remains a real-device test — his review cannot certify
 it. NO BUILD ORDERED: the fixes wait for Ben's word.
+
+## The four defects fixed (v13, 2027-01-01 00:16, Ben's word: "get this working properly")
+
+Built exactly to Alex's examination, nothing added: a Close
+control in a sticky bar at the panel's top; the panel capped at
+74% of the viewport height and scrollable, the tank always visible
+beneath it; tapping the exposed tank dismisses; a closed panel is
+inert; the 6-second close measures inactivity; present mode now
+follows fullscreen itself (the fullscreenchange event), so a
+refused request changes nothing; a danger warning rides fixed
+above the panel for its whole warning period. Proof: 44 landscape
+checks, all earlier proofs still green. Sent to Alex for
+examination against his own four defects. Ben's TV test is the
+acceptance: open the menu, close it three ways.
