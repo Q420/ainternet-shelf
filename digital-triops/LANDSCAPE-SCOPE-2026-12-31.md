@@ -2,6 +2,10 @@
 
 Status: DRAFT, drafted by Remmy 2026-12-31. For Alex's examination,
 then Ben's approval. No build is authorised by this paper.
+Working ruling (Remmy, under Ben's half-hour delegation of his
+calls on this project, 2026-12-31 23:30): point 5's recommendation
+is adopted — portrait stays the phone fallback view. Ben can
+reverse it with a word; until then the scope is written that way.
 Base: `Digital_Triops_tanks_7.html` (SPEC-2026-12-31, passes A–F).
 
 ## Ben's orders, in his words
